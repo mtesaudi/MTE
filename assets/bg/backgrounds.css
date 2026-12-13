@@ -1,0 +1,30 @@
+/* Section backgrounds. To remove them all, delete the <link> to this file in index.html. */
+:root{--pat:.13;--grey:#0d1538}
+:root[data-mode="light"]{--pat:.11;--grey:#f3f5fa}
+#about,#work,#how,#contact{position:relative;isolation:isolate}
+#about::before,#work::before,#how::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--pat)}
+
+/* about: isometric grid fading out around the hub */
+#about::before{background:url(iso-grid.svg) center/96px;-webkit-mask:radial-gradient(ellipse 50% 70% at 30% 50%,#000 30%,transparent 100%);mask:radial-gradient(ellipse 50% 70% at 30% 50%,#000 30%,transparent 100%)}
+
+/* challenges: plain grey so the three cards stand out */
+#about+.band{background:var(--grey)}
+
+/* services: soft glow that stays behind the changing graphic while you scroll */
+#services .stage{isolation:isolate}
+#services .stage::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-12% -18%;background:radial-gradient(closest-side,rgb(72 120 255/.22),rgb(34 211 238/.10) 55%,transparent)}
+
+/* work: geometric pattern in the top left corner */
+#work::before{background:url(geometric.svg) 0 0/88px;opacity:calc(var(--pat)*2);-webkit-mask:radial-gradient(ellipse 46% 52% at 0 0,#000,transparent 100%);mask:radial-gradient(ellipse 46% 52% at 0 0,#000,transparent 100%)}
+
+/* how we work: blueprint */
+#how::before{background:url(blueprint.svg) center top/120px;opacity:calc(var(--pat)*1.8)}
+
+/* partners stay plain white / navy */
+
+/* contact: night skyline on navy, in both modes. Add assets/bg/riyadh.jpg to use a real photo. */
+#contact.band{--fg:#eef2ff;--muted:#b9c4e8;--head:#ffffff;--card:#121a3d;--line:#34437f;--cyan:#22d3ee;--chip:#c9f6ff;--chip-bg:#1b2a66;--btn:#22d3ee;--btn-fg:#08102c;
+ --top:#2a3d86;--sideL:#223579;--sideR:#131f4f;--plinth:#16235a;--pill:#121a3d;--pill-line:#34437f;color:var(--fg);color-scheme:dark;
+ background:linear-gradient(180deg,rgb(8 14 42/.94),rgb(10 18 56/.82) 60%,rgb(10 18 56/.55)),url(riyadh.jpg) center bottom/cover no-repeat,url(skyline.svg) center bottom/max(100%,1100px) auto no-repeat,#0a112e}
+#contact .wrap{padding-bottom:170px}
+

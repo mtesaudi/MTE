@@ -1,0 +1,5 @@
+# Archives & OS clutter
+*.rar
+*.zip
+.DS_Store
+Thumbs.db
