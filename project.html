@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>تفاصيل المشروع — تمكين التقنيات الحديثة (MTE)</title>
+    <title>تفاصيل العمل — تمكين التقنيات الحديثة (MTE)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -146,6 +146,7 @@
         }
 
         #mode {
+            display: none;
             font: 500 .88rem var(--body);
             padding: 8px 14px;
             border-radius: 999px;
@@ -717,7 +718,7 @@
                 <a href="index.html#partners">شركاؤنا</a>
             </nav>
             <div class="bar-actions">
-                <button id="mode" type="button">☾ الوضع الداكن</button>
+                <button id="mode" type="button" hidden>☾ الوضع الداكن</button>
                 <a class="btn" href="index.html#contact">تواصل معنا</a>
             </div>
         </div>
@@ -732,7 +733,7 @@
                     <span>/</span>
                     <a href="index.html#work">أعمالنا</a>
                     <span>/</span>
-                    <strong id="crumb-name">المشروع</strong>
+                    <strong id="crumb-name">العمل</strong>
                 </div>
                 <div class="hero-grid">
                     <div>
@@ -763,14 +764,14 @@
         <section class="showcase">
             <div class="wrap">
                 <h2 class="sec-title">البوابة الإلكترونية وتجربة المستخدم</h2>
-                <p class="sec-lead">استعراض لأبرز الشاشات والمزايا المصممة لتحقيق أهداف المشروع وتسهيل تجربة المستفيدين.</p>
+                <p class="sec-lead">استعراض لأبرز الشاشات والمزايا المصممة لتحقيق أهداف العمل وتسهيل تجربة المستفيدين.</p>
                 <div id="rows" class="rows"></div>
             </div>
         </section>
 
         <section class="other">
             <div class="wrap">
-                <h2 class="sec-title">مشاريع أخرى</h2>
+                <h2 class="sec-title">أعمال أخرى</h2>
                 <div id="other-grid" class="other-grid"></div>
             </div>
         </section>
@@ -932,24 +933,26 @@
             }
         };
 
-        // Sync dark/light mode with index.html
+        // Lock to light mode (dark mode toggle is hidden)
         const root = document.documentElement;
         const mb = document.getElementById('mode');
         let mode = 'light';
         try {
-            if (localStorage.getItem('mte-mode') === 'dark') mode = 'dark';
+            localStorage.removeItem('mte-mode');
         } catch (e) { }
 
         function setMode(m) {
             mode = m;
             root.dataset.mode = m;
-            mb.textContent = m === 'dark' ? '☀ الوضع الفاتح' : '☾ الوضع الداكن';
+            if (mb) mb.textContent = m === 'dark' ? '☀ الوضع الفاتح' : '☾ الوضع الداكن';
         }
-        mb.onclick = () => {
-            setMode(mode === 'dark' ? 'light' : 'dark');
-            try { localStorage.setItem('mte-mode', mode); } catch (e) { }
-        };
-        setMode(mode);
+        if (mb) {
+            mb.onclick = () => {
+                setMode(mode === 'dark' ? 'light' : 'dark');
+                try { localStorage.setItem('mte-mode', mode); } catch (e) { }
+            };
+        }
+        setMode('light');
 
         // Resolve requested project
         const params = new URLSearchParams(location.search);
@@ -998,8 +1001,8 @@
                     <img src="${p.clientLogo}" alt="شعار ${p.clientName}">
                     <div><small>${p.clientLabel}</small><strong>${p.clientName}</strong></div>
                 </div>
-                <span class="work-more" aria-hidden="true">عرض تفاصيل المشروع</span>
-                <a class="go" href="project.html?id=${p.id}" aria-label="عرض تفاصيل مشروع ${p.title}">
+                <span class="work-more" aria-hidden="true">عرض تفاصيل العمل</span>
+                <a class="go" href="project.html?id=${p.id}" aria-label="عرض تفاصيل عمل ${p.title}">
                     <span class="go-ico">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 16V7h9" /></svg>
                     </span>
