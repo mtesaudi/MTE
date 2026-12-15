@@ -1,0 +1,198 @@
+/* Shared styles for PDPL Privacy Policy and Terms of Use pages (AR & EN) */
+:root {
+    --bg: #ffffff;
+    --band: #f4f7fc;
+    --fg: #101c4a;
+    --muted: #4c5678;
+    --card: #ffffff;
+    --line: #e1e7f5;
+    --cyan: #0b7fae;
+    --royal: #233d91;
+    --display: 'Alexandria MTE', 'Plex MTE', Tahoma, sans-serif;
+    --body: 'Plex MTE', Tahoma, sans-serif;
+    color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--band);
+    color: var(--fg);
+    font: 400 16px/1.85 var(--body);
+}
+
+/* Floating Glass Capsule Header */
+header {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top, 0px));
+    inset-inline: 0;
+    z-index: 40;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px));
+    pointer-events: none;
+    --logo-a: #fff;
+    --logo-b: #dbe8ff;
+}
+header.scrolled { --logo-a: #233d91; --logo-b: #111d6c; }
+header .bar {
+    pointer-events: auto;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 8px 14px 8px 10px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgb(8 14 40 / .58);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / .14);
+    box-shadow: 0 12px 34px rgb(4 8 24 / .32);
+    transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+header.scrolled .bar {
+    background: rgb(255 255 255 / .88);
+    border-color: rgb(16 28 74 / .09);
+    box-shadow: 0 12px 32px rgb(10 17 46 / .09);
+}
+header .logo { width: 68px; height: auto; display: block; margin-inline-start: 6px; }
+header .logo .la { fill: var(--logo-a); transition: fill .28s ease; }
+header .logo .lb { fill: var(--logo-b); transition: fill .28s ease; }
+nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .06);
+    border: 1px solid rgb(255 255 255 / .08);
+    font-size: .9rem;
+    font-weight: 500;
+}
+header.scrolled nav { background: rgb(16 28 74 / .04); border-color: rgb(16 28 74 / .06); }
+nav a {
+    color: rgb(238 242 255 / .84);
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: color .2s, background-color .2s;
+}
+nav a:hover { color: #fff; background: rgb(255 255 255 / .12); }
+header.scrolled nav a { color: #424e73; }
+header.scrolled nav a:hover { color: #101c4a; background: rgb(16 28 74 / .06); }
+.bar-actions { display: flex; align-items: center; gap: 8px; }
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / .22);
+    background: rgb(255 255 255 / .08);
+    color: #fff;
+    font: 600 .84rem var(--body);
+    text-decoration: none;
+    transition: background-color .2s, border-color .2s, color .2s;
+}
+.lang-switch:hover { background: rgb(255 255 255 / .18); }
+header.scrolled .lang-switch {
+    border-color: rgb(16 28 74 / .14);
+    background: rgb(16 28 74 / .05);
+    color: #101c4a;
+}
+header.scrolled .lang-switch:hover { border-color: var(--cyan); color: var(--cyan); }
+header .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 .88rem var(--body);
+    padding: 9px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+    color: #06122e;
+    box-shadow: 0 4px 16px rgb(34 211 238 / .28);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+header .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgb(34 211 238 / .42); }
+
+/* Hero banner */
+.legal-hero {
+    background: radial-gradient(ellipse 70% 80% at 25% 15%, rgb(34 211 238 / .18), transparent 60%),
+                linear-gradient(180deg, #0a112e 0%, #101d4f 100%);
+    color: #fff;
+    padding: 132px 24px 64px;
+}
+.legal-hero .inner { max-width: 880px; margin: 0 auto; }
+.legal-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgb(34 211 238 / .14);
+    border: 1px solid rgb(34 211 238 / .34);
+    color: #a5f3fc;
+    font-size: .85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+.legal-hero h1 {
+    position: relative;
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+    margin: 0 0 18px;
+    padding-bottom: 16px;
+    line-height: 1.35;
+}
+.legal-hero h1::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: 0;
+    width: 64px;
+    height: 4px;
+    border-radius: 999px;
+    background: #22d3ee;
+}
+.legal-hero p { margin: 0; color: #c7d4f6; max-width: 62ch; font-size: 1.02rem; }
+.legal-meta { margin-top: 18px; font-size: .88rem; color: #94a6d4; }
+
+/* Main Document Card */
+.legal-main { max-width: 880px; margin: -28px auto 72px; padding: 0 20px; position: relative; z-index: 2; }
+.legal-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(24px, 4vw, 48px);
+    box-shadow: 0 12px 34px rgb(10 17 46 / .07);
+}
+.legal-card h2 {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    color: var(--fg);
+    margin: 32px 0 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+.legal-card h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.legal-card p { margin: 0 0 14px; color: var(--muted); }
+.legal-card ul { margin: 0 0 16px; padding-inline-start: 22px; color: var(--muted); }
+.legal-card li { margin-bottom: 8px; }
+.legal-card strong { color: var(--fg); }
+.legal-card a { color: var(--cyan); font-weight: 600; text-decoration: none; }
+.legal-card a:hover { text-decoration: underline; }
+.legal-callout {
+    background: #f4f7fc;
+    border: 1px solid var(--line);
+    border-inline-start: 4px solid #22d3ee;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 20px 0;
+}
+.legal-callout p { margin: 0; color: var(--fg); font-size: .95rem; }
+
+@media (max-width: 900px) {
+    nav { display: none; }
+    .legal-hero { padding: 112px 18px 54px; }
+}
+

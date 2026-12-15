@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-mode="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Case Study — Modern Technologies Empowerment (MTE)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @media (prefers-reduced-motion: no-preference) {
+            @view-transition {
+                navigation: auto;
+            }
+        }
+
+        :root {
+            --bg: #0a112e;
+            --glow: #162a7a;
+            --fg: #eef2ff;
+            --muted: #aeb8dd;
+            --card: #121a3d;
+            --line: #2b376b;
+            --royal: #2f4dbb;
+            --cyan: #22d3ee;
+            --bar: rgb(10 17 46/.88);
+            --band: #0d1538;
+            --btn: #2f4dbb;
+            --btn-fg: #ffffff;
+            --logo-a: #ffffff;
+            --logo-b: #dbe8ff;
+            --head: #ffffff;
+            --display: 'Alexandria', Tahoma, sans-serif;
+            --body: 'IBM Plex Sans Arabic', 'Alexandria', Tahoma, sans-serif;
+            color-scheme: dark;
+        }
+
+        :root[data-mode="light"] {
+            --bg: #ffffff;
+            --glow: #eaf1ff;
+            --fg: #101c4a;
+            --muted: #4c5678;
+            --card: #ffffff;
+            --line: #e1e7f5;
+            --cyan: #0b7fae;
+            --bar: rgb(255 255 255/.92);
+            --band: #f7f9fe;
+            --btn: #233d91;
+            --btn-fg: #ffffff;
+            --logo-a: #233d91;
+            --logo-b: #111d6c;
+            --head: #101c4a;
+            color-scheme: light;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: var(--body);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+                /* Header: Adaptive Floating Glass Capsule (matches index.html) */
+        header {
+            position: fixed;
+            top: max(14px, env(safe-area-inset-top, 0px));
+            inset-inline: 0;
+            z-index: 40;
+            padding-inline: max(16px, env(safe-area-inset-left, 0px));
+            pointer-events: none;
+            --logo-a: #fff;
+            --logo-b: #dbe8ff;
+        }
+
+        header.scrolled {
+            --logo-a: #233d91;
+            --logo-b: #111d6c;
+        }
+
+        .bar {
+            pointer-events: auto;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 8px 14px 8px 10px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: rgb(8 14 40/.58);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgb(255 255 255/.14);
+            box-shadow: 0 12px 34px rgb(4 8 24/.32), inset 0 1px 0 rgb(255 255 255/.09);
+            transition: background-color .32s ease, border-color .32s ease, box-shadow .32s ease;
+        }
+
+        header.scrolled .bar {
+            background: rgb(255 255 255/.86);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            backdrop-filter: blur(18px) saturate(180%);
+            border-color: rgb(16 28 74/.09);
+            box-shadow: 0 12px 32px rgb(10 17 46/.09), inset 0 1px 0 rgb(255 255 255/.85);
+        }
+
+        .logo {
+            width: 68px;
+            height: auto;
+            display: block;
+            margin-inline-start: 6px;
+        }
+
+        .logo .la {
+            fill: var(--logo-a);
+            transition: fill .28s ease;
+        }
+
+        .logo .lb {
+            fill: var(--logo-b);
+            transition: fill .28s ease;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            padding: 4px;
+            border-radius: 999px;
+            background: rgb(255 255 255/.06);
+            border: 1px solid rgb(255 255 255/.08);
+            font-size: .9rem;
+            font-weight: 500;
+            transition: background-color .28s ease, border-color .28s ease;
+        }
+
+        header.scrolled nav {
+            background: rgb(16 28 74/.04);
+            border-color: rgb(16 28 74/.06);
+        }
+
+        nav a {
+            color: rgb(238 242 255/.84);
+            padding: 7px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: color .2s, background-color .2s, box-shadow .2s;
+        }
+
+        nav a:hover {
+            color: #fff;
+            background: rgb(255 255 255/.12);
+        }
+
+        nav a.active {
+            color: #06122e;
+            background: #22d3ee;
+            font-weight: 600;
+            box-shadow: 0 2px 12px rgb(34 211 238/.32);
+        }
+
+        header.scrolled nav a {
+            color: #424e73;
+        }
+
+        header.scrolled nav a:hover {
+            color: #101c4a;
+            background: rgb(16 28 74/.06);
+        }
+
+        header.scrolled nav a.active {
+            color: #fff;
+            background: #1c3282;
+            box-shadow: 0 4px 12px rgb(28 50 130/.24);
+        }
+
+        .bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1px solid rgb(255 255 255/.22);
+            background: rgb(255 255 255/.08);
+            color: #fff;
+            font: 600 .84rem var(--body);
+            transition: background-color .2s, border-color .2s, color .2s;
+        }
+        .lang-switch:hover { background: rgb(255 255 255/.18); }
+        header.scrolled .lang-switch { border-color: rgb(16 28 74/.14); background: rgb(16 28 74/.05); color: #101c4a; }
+        header.scrolled .lang-switch:hover { border-color: var(--cyan); color: var(--cyan); }
+
+        #mode {
+            display: none;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font: 600 .92rem var(--body);
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: var(--btn);
+            color: var(--btn-fg);
+            border: 1px solid transparent;
+            transition: transform .2s, background-color .2s, box-shadow .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            background: var(--royal);
+        }
+
+        header .btn {
+            font: 700 .88rem var(--body);
+            padding: 9px 20px;
+            background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+            color: #06122e;
+            border-color: rgb(255 255 255/.14);
+            box-shadow: 0 4px 16px rgb(34 211 238/.28);
+        }
+
+        header .btn:hover {
+            background: linear-gradient(135deg, #4ae1f7 0%, #56ccf9 100%);
+            box-shadow: 0 8px 24px rgb(34 211 238/.42);
+        }
+
+        header.scrolled .btn {
+            background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+            color: #06122e;
+            border-color: rgb(6 18 46/.08);
+            box-shadow: 0 6px 18px rgb(34 211 238/.28);
+        }
+
+        header.scrolled .btn:hover {
+            background: linear-gradient(135deg, #4ae1f7 0%, #56ccf9 100%);
+            box-shadow: 0 10px 24px rgb(34 211 238/.42);
+        }
+
+        #nav-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: 999px;
+            border: 1px solid rgb(255 255 255/.18);
+            background: rgb(255 255 255/.08);
+            color: #fff;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header.scrolled #nav-toggle {
+            border-color: rgb(16 28 74/.12);
+            background: rgb(16 28 74/.05);
+            color: #101c4a;
+        }
+
+        #nav-toggle svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            fill: none;
+        }
+
+        .mobile-nav {
+            pointer-events: auto;
+            max-width: 1120px;
+            margin: 10px auto 0;
+            padding: 12px;
+            border-radius: 24px;
+            display: grid;
+            gap: 4px;
+            background: rgb(8 14 40/.88);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgb(255 255 255/.14);
+            box-shadow: 0 20px 44px rgb(4 8 24/.42);
+        }
+
+        header.scrolled .mobile-nav {
+            background: rgb(255 255 255/.94);
+            border-color: rgb(16 28 74/.1);
+            box-shadow: 0 20px 44px rgb(10 17 46/.14);
+        }
+
+        .mobile-nav[hidden] {
+            display: none;
+        }
+
+        .mobile-nav a {
+            padding: 11px 16px;
+            border-radius: 14px;
+            color: #eef2ff;
+            font: 500 .96rem var(--body);
+        }
+
+        header.scrolled .mobile-nav a {
+            color: #101c4a;
+        }
+
+        .mobile-nav .mobile-cta {
+            margin-top: 6px;
+            text-align: center;
+            font-weight: 700;
+            background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+            color: #06122e;
+        }
+
+        header.scrolled .mobile-nav .mobile-cta {
+            background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+            color: #06122e;
+        }
+
+        .proj-hero {
+            padding-top: 104px !important;
+        }
+
+        .btn-ghost {
+            background: rgb(255 255 255/.1);
+            color: #fff;
+            border-color: rgb(255 255 255/.24);
+        }
+
+        .btn-ghost:hover {
+            background: rgb(255 255 255/.18);
+        }
+
+        /* Project Hero Banner (compact, transparent showcase of platform image) */
+        .proj-hero {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: #0b1436;
+            color: #eef2ff;
+            padding: 28px 0 34px;
+            border-bottom: 1px solid rgb(255 255 255/.14);
+        }
+
+        .proj-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            opacity: .72;
+            filter: saturate(1.06);
+        }
+
+        .proj-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(270deg, rgb(8 14 42/.86) 0%, rgb(10 18 52/.56) 52%, rgb(8 14 42/.26) 100%);
+        }
+
+        .crumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .84rem;
+            color: #cfd8f6;
+            margin-bottom: 12px;
+        }
+
+        .crumb a:hover {
+            color: #67e8f9;
+        }
+
+        .crumb span {
+            opacity: .55;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr);
+            gap: 28px;
+            align-items: end;
+        }
+
+        .proj-hero h1 {
+            font-family: var(--display);
+            font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+            line-height: 1.25;
+            margin: 0 0 8px;
+            color: #fff;
+            text-shadow: 0 2px 12px rgb(6 11 34/.45);
+        }
+
+        .proj-hero .lead {
+            margin: 0 0 16px;
+            color: #e4ebff;
+            font-size: .96rem;
+            line-height: 1.7;
+            max-width: 58ch;
+            text-shadow: 0 1px 8px rgb(6 11 34/.4);
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .meta-card {
+            background: rgb(10 17 46/.62);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgb(255 255 255/.18);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .meta-card img {
+            width: 68px;
+            height: 54px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 10px;
+            padding: 6px;
+            flex: none;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 20px;
+            flex: 1;
+        }
+
+        .meta-item small {
+            display: block;
+            color: #9fb0df;
+            font-size: .78rem;
+            margin-bottom: 2px;
+        }
+
+        .meta-item strong {
+            display: block;
+            color: #fff;
+            font-size: .92rem;
+            line-height: 1.5;
+        }
+
+        /* Alternating Showcase Section */
+        .showcase {
+            padding: 76px 0;
+        }
+
+        .sec-title {
+            font-family: var(--display);
+            font-size: clamp(1.45rem, 2.4vw, 2rem);
+            margin: 0 0 8px;
+            color: var(--head);
+        }
+
+        .sec-title::after {
+            content: "";
+            display: block;
+            width: 44px;
+            height: 5px;
+            border-radius: 3px;
+            background: var(--cyan);
+            margin-top: 8px;
+        }
+
+        .sec-lead {
+            margin: 0 0 48px;
+            color: var(--muted);
+        }
+
+        .rows {
+            display: grid;
+            gap: 64px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr);
+            gap: 44px;
+            align-items: center;
+        }
+
+        .row:nth-child(even) .row-copy {
+            order: 2;
+        }
+
+        .row:nth-child(even) .row-media {
+            order: 1;
+        }
+
+        .row-copy h3 {
+            font-family: var(--display);
+            font-size: 1.35rem;
+            margin: 0 0 12px;
+            color: var(--head);
+        }
+
+        .row-copy p {
+            margin: 0 0 16px;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .row-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .row-tags li {
+            font-size: .84rem;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--band);
+            border: 1px solid var(--line);
+            color: var(--fg);
+        }
+
+        .row-media {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 10px;
+            box-shadow: 0 18px 42px rgb(6 11 34/.16);
+            overflow: hidden;
+        }
+
+        .row-media img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        /* Other Projects Section */
+        .other {
+            background: var(--band);
+            border-top: 1px solid var(--line);
+            padding: 72px 0;
+        }
+
+        .other-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .work {
+            --tint: #111a42;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: var(--tint);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 32px 24px 88px;
+            transition: transform .3s, box-shadow .3s, border-color .3s;
+        }
+
+        .work.star {
+            --tint: linear-gradient(155deg, #0b1644 0%, #152b73 100%);
+            color: #eef2ff;
+            border-color: rgb(34 211 238/.28);
+        }
+
+        .work.star h3,
+        .work.star .client strong {
+            color: #fff;
+        }
+
+        .work.star .sub {
+            color: #22d3ee;
+        }
+
+        .work.star .desc,
+        .work.star .client small {
+            color: #c7d4f6;
+            border-bottom-color: rgb(255 255 255/.16);
+        }
+
+        .work.star .go .go-ico {
+            background: #22d3ee;
+        }
+
+        .work.star .go svg {
+            stroke: #08102c;
+        }
+
+        .work.mint {
+            --tint: linear-gradient(145deg, #0f1f4a 0%, #152d68 100%);
+        }
+
+        .work.sand {
+            --tint: linear-gradient(145deg, #0c2438 0%, #11354f 100%);
+        }
+
+        :root[data-mode="light"] .work {
+            --tint: #ffffff;
+            border-color: var(--line);
+            box-shadow: 0 8px 24px rgb(10 17 46/.05);
+        }
+
+        :root[data-mode="light"] .work.star {
+            --tint: linear-gradient(155deg, #0b1644 0%, #162e7a 100%);
+            border-color: rgb(22 46 122/.35);
+            box-shadow: 0 18px 40px rgb(11 22 68/.18);
+        }
+
+        :root[data-mode="light"] .work.mint,
+        :root[data-mode="light"] .work.sand {
+            --tint: #ffffff;
+            border-color: var(--line);
+            box-shadow: 0 8px 24px rgb(10 17 46/.05);
+        }
+
+        .work:hover,
+        .work:focus-within {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgb(6 11 34/.26);
+            border-color: var(--cyan);
+        }
+
+        .work-media {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: inherit;
+        }
+
+        .work-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            opacity: 0;
+            transition: opacity .38s ease;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .work-media img {
+                transform: scale(1.07);
+                transition: opacity .42s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+            }
+        }
+
+        .work-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            background: linear-gradient(180deg, rgb(8 14 42/.86) 0%, rgb(8 14 42/.38) 48%, rgb(8 14 42/.92) 100%);
+            transition: opacity .38s ease;
+        }
+
+        .work:hover .work-media img,
+        .work:focus-within .work-media img {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .work:hover .work-media::after,
+        .work:focus-within .work-media::after {
+            opacity: 1;
+        }
+
+        .work h3,
+        .work .sub,
+        .work .desc,
+        .work .client {
+            position: relative;
+            z-index: 1;
+        }
+
+        .work h3 {
+            font-family: var(--display);
+            font-size: 1.35rem;
+            margin: 0;
+        }
+
+        .work .sub {
+            margin: 2px 0 0;
+            color: var(--cyan);
+            font-weight: 600;
+            font-size: .92rem;
+        }
+
+        .work .desc {
+            margin: 12px 0 20px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line);
+            color: var(--muted);
+            font-size: .95rem;
+        }
+
+        .client {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .client img {
+            width: 72px;
+            height: 56px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 12px;
+            padding: 6px;
+            flex: none;
+        }
+
+        .client small {
+            display: block;
+            color: var(--muted);
+            font-size: .78rem;
+        }
+
+        .client strong {
+            display: block;
+            font-size: .95rem;
+            line-height: 1.5;
+        }
+
+        .work:hover h3,
+        .work:focus-within h3,
+        .work:hover .client strong,
+        .work:focus-within .client strong {
+            color: #fff;
+        }
+
+        .work:hover .sub,
+        .work:focus-within .sub {
+            color: #67e8f9;
+        }
+
+        .work:hover .desc,
+        .work:focus-within .desc,
+        .work:hover .client small,
+        .work:focus-within .client small {
+            color: #dbe6ff;
+            border-color: rgb(255 255 255/.24);
+        }
+
+        .work-more {
+            position: absolute;
+            left: 76px;
+            bottom: 30px;
+            z-index: 3;
+            font-size: .86rem;
+            font-weight: 600;
+            color: #a5f3fc;
+            opacity: 0;
+            transition: opacity .3s ease;
+            pointer-events: none;
+        }
+
+        .work:hover .work-more,
+        .work:focus-within .work-more {
+            opacity: 1;
+        }
+
+        .work > .go {
+            position: static;
+            display: block;
+            width: auto;
+            height: auto;
+            background: none;
+        }
+
+        .work > .go::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+
+        .work > .go .go-ico {
+            position: absolute;
+            left: 20px;
+            bottom: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--btn);
+            transition: transform .22s ease, background-color .25s ease;
+            z-index: 3;
+        }
+
+        .work > .go svg {
+            width: 20px;
+            fill: none;
+            stroke: var(--btn-fg);
+            stroke-width: 2.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .work:hover > .go .go-ico,
+        .work:focus-within > .go .go-ico {
+            transform: scale(1.08);
+            background: var(--cyan);
+        }
+
+        .work:hover > .go svg,
+        .work:focus-within > .go svg {
+            stroke: #0a112e;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 36px 0;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .foot-in {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .foot-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .foot-links a:hover {
+            color: var(--cyan);
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                display: none;
+            }
+
+            #nav-toggle {
+                display: inline-flex;
+            }
+
+            .hero-grid,
+            .row,
+            .other-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .row:nth-child(even) .row-copy,
+            .row:nth-child(even) .row-media {
+                order: initial;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../assets/footer/footer.css">
+</head>
+
+<body>
+    <header id="site-header">
+        <div class="bar">
+            <a href="index.html#top" aria-label="Modern Technologies Empowerment">
+                <svg class="logo" viewBox="45 525 1845 880" role="img" aria-label="MTE"><path class="la" d="M106 760H282C340 758 402 772 426 860C455 955 506 1089 506 1089L675 920Q760 840 862 838H968L802 1400H639L750 1040L440 1361L319 1014L207 1400H45L218 820Q196 785 106 760Z"/><path class="la" d="M671 846C700 730 770 625 890 625H1385C1420 627 1515 618 1590 531C1575 630 1505 768 1340 770H1213L1088 1196C1060 1300 990 1395 864 1401L1055 771H840C770 771 708 796 671 846Z"/><path class="la" d="M1553 757H1887C1820 905 1690 903 1675 902H1440Q1400 902 1394 935L1374 1005L1727 1007C1650 1155 1525 1149 1515 1149L1330 1148L1295 1257H1740C1660 1400 1555 1400 1545 1400H1022Q1045 1380 1083 1352C1125 1320 1170 1130 1183 1105C1200 1050 1230 850 1365 837Q1510 825 1553 757Z"/><path class="lb" d="M218 820C270 840 312 990 319 1014L207 1400H45Z"/><path class="lb" d="M750 1040Q830 955 928 975L802 1400H639Z"/><path class="lb" d="M1727 1007C1650 1155 1525 1149 1515 1149L1330 1148L1295 1257H1740C1660 1400 1555 1400 1545 1400H1022Q1045 1380 1083 1352Q1110 1332 1140 1244C1215 1090 1320 1062 1465 1070Q1620 1082 1720 1007Z"/></svg>
+            </a>
+            <nav aria-label="Main Navigation">
+                <a href="index.html#about">About</a>
+                <a href="index.html#work" class="active">Work</a>
+                <a href="index.html#products">Products</a>
+                <a href="index.html#how">Process</a>
+                <a href="index.html#partners">Partners</a>
+            </nav>
+            <div class="bar-actions">
+                <button id="mode" type="button" hidden>☾ Dark</button>
+                <a class="lang-switch" id="lang-ar-link" href="../project.html" lang="ar" aria-label="النسخة العربية">عربي</a>
+                <a class="btn" href="index.html#contact">Contact Us</a>
+                <button id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+            </div>
+        </div>
+        <div class="mobile-nav" id="mobile-nav" hidden>
+            <a href="index.html#about">About</a>
+            <a href="index.html#work" class="active">Work</a>
+            <a href="index.html#products">Products</a>
+            <a href="index.html#how">Process</a>
+            <a href="index.html#partners">Partners</a>
+            <a id="lang-ar-mobile" href="../project.html" lang="ar">النسخة العربية (AR)</a>
+            <a class="mobile-cta" href="index.html#contact">Contact Us</a>
+        </div>
+    </header>
+
+    <main id="app">
+        <section class="proj-hero">
+            <img id="hero-bg" class="proj-hero-bg" alt="">
+            <div class="wrap">
+                <div class="crumb">
+                    <a href="index.html#top">Home</a>
+                    <span>/</span>
+                    <a href="index.html#work">Work</a>
+                    <span>/</span>
+                    <strong id="crumb-name">Project</strong>
+                </div>
+                <div class="hero-grid">
+                    <div>
+                        <h1 id="proj-title"></h1>
+                        <p id="proj-summary" class="lead"></p>
+                        <div class="hero-ctas">
+                            <a id="proj-live" class="btn" target="_blank" rel="noopener">Visit Live Platform ↗</a>
+                            <a class="btn btn-ghost" href="index.html#work">← Back to Our Work</a>
+                        </div>
+                    </div>
+                    <div class="meta-card">
+                        <img id="client-logo" alt="">
+                        <div class="meta-grid">
+                            <div class="meta-item">
+                                <small id="client-label">Client</small>
+                                <strong id="client-name"></strong>
+                            </div>
+                            <div class="meta-item">
+                                <small>Solution Type</small>
+                                <strong id="proj-type"></strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="showcase">
+            <div class="wrap">
+                <h2 class="sec-title">Digital Portal &amp; User Experience</h2>
+                <p class="sec-lead">Key interfaces and capabilities engineered to achieve operational goals and elevate user experience.</p>
+                <div id="rows" class="rows"></div>
+            </div>
+        </section>
+
+        <section class="other">
+            <div class="wrap">
+                <h2 class="sec-title">More Case Studies</h2>
+                <div id="other-grid" class="other-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-foot">
+<!-- Social links: replace each href="#" with your account address.
+     Icons: Font Awesome Free 6 (CC BY 4.0), fontawesome.com -->
+<div class="foot-wrap">
+<div class="foot-top">
+<div class="foot-brand"><svg class="foot-mark" viewBox="45 525 1845 880" role="img" aria-label="MTE"><path class="la" d="M106 760H282C340 758 402 772 426 860C455 955 506 1089 506 1089L675 920Q760 840 862 838H968L802 1400H639L750 1040L440 1361L319 1014L207 1400H45L218 820Q196 785 106 760Z"/><path class="la" d="M671 846C700 730 770 625 890 625H1385C1420 627 1515 618 1590 531C1575 630 1505 768 1340 770H1213L1088 1196C1060 1300 990 1395 864 1401L1055 771H840C770 771 708 796 671 846Z"/><path class="la" d="M1553 757H1887C1820 905 1690 903 1675 902H1440Q1400 902 1394 935L1374 1005L1727 1007C1650 1155 1525 1149 1515 1149L1330 1148L1295 1257H1740C1660 1400 1555 1400 1545 1400H1022Q1045 1380 1083 1352C1125 1320 1170 1130 1183 1105C1200 1050 1230 850 1365 837Q1510 825 1553 757Z"/><path class="lb" d="M218 820C270 840 312 990 319 1014L207 1400H45Z"/><path class="lb" d="M750 1040Q830 955 928 975L802 1400H639Z"/><path class="lb" d="M1727 1007C1650 1155 1525 1149 1515 1149L1330 1148L1295 1257H1740C1660 1400 1555 1400 1545 1400H1022Q1045 1380 1083 1352Q1110 1332 1140 1244C1215 1090 1320 1062 1465 1070Q1620 1082 1720 1007Z"/></svg><p class="foot-name">Modern Technologies Empowerment</p>
+<p class="foot-about">End-to-end technology solutions, from consulting to operations.</p>
+<ul class="foot-social" aria-label="Social Media"><li><a href="https://x.com/MTESaudi" target="_blank" rel="noopener noreferrer" data-social="x" aria-label="X" title="X"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a></li><li><a href="https://www.linkedin.com/company/modern-technologies-empowerment/" target="_blank" rel="noopener noreferrer" data-social="linkedin" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></li><li><a href="#" data-social="instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li><li><a href="#" data-social="youtube" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a></li><li><a href="#" data-social="tiktok" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a></li><li><a href="#" data-social="snapchat" aria-label="Snapchat" title="Snapchat"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M496.926,366.6c-3.373-9.176-9.8-14.086-17.112-18.153-1.376-.806-2.641-1.451-3.72-1.947-2.182-1.128-4.414-2.22-6.634-3.373-22.8-12.09-40.609-27.341-52.959-45.42a102.889,102.889,0,0,1-9.089-16.12c-1.054-3.013-1-4.724-.248-6.287a10.221,10.221,0,0,1,2.914-3.038c3.918-2.591,7.96-5.22,10.7-6.993,4.885-3.162,8.754-5.667,11.246-7.44,9.362-6.547,15.909-13.5,20-21.278a42.371,42.371,0,0,0,2.1-35.191c-6.2-16.318-21.613-26.449-40.287-26.449a55.543,55.543,0,0,0-11.718,1.24c-1.029.224-2.059.459-3.063.72.174-11.16-.074-22.94-1.066-34.534-3.522-40.758-17.794-62.123-32.674-79.16A130.167,130.167,0,0,0,332.1,36.443C309.515,23.547,283.91,17,256,17S202.6,23.547,180,36.443a129.735,129.735,0,0,0-33.281,26.783c-14.88,17.038-29.152,38.44-32.673,79.161-.992,11.594-1.24,23.435-1.079,34.533-1-.26-2.021-.5-3.051-.719a55.461,55.461,0,0,0-11.717-1.24c-18.687,0-34.125,10.131-40.3,26.449a42.423,42.423,0,0,0,2.046,35.228c4.105,7.774,10.652,14.731,20.014,21.278,2.48,1.736,6.361,4.24,11.246,7.44,2.641,1.711,6.5,4.216,10.28,6.72a11.054,11.054,0,0,1,3.3,3.311c.794,1.624.818,3.373-.36,6.6a102.02,102.02,0,0,1-8.94,15.785c-12.077,17.669-29.363,32.648-51.434,44.639C32.355,348.608,20.2,352.75,15.069,366.7c-3.868,10.528-1.339,22.506,8.494,32.6a49.137,49.137,0,0,0,12.4,9.387,134.337,134.337,0,0,0,30.342,12.139,20.024,20.024,0,0,1,6.126,2.741c3.583,3.137,3.075,7.861,7.849,14.78a34.468,34.468,0,0,0,8.977,9.127c10.019,6.919,21.278,7.353,33.207,7.811,10.776.41,22.989.881,36.939,5.481,5.778,1.91,11.78,5.605,18.736,9.92C194.842,480.951,217.707,495,255.973,495s61.292-14.123,78.118-24.428c6.907-4.24,12.872-7.9,18.489-9.758,13.949-4.613,26.163-5.072,36.939-5.481,11.928-.459,23.187-.893,33.206-7.812a34.584,34.584,0,0,0,10.218-11.16c3.434-5.84,3.348-9.919,6.572-12.771a18.971,18.971,0,0,1,5.753-2.629A134.893,134.893,0,0,0,476.02,408.71a48.344,48.344,0,0,0,13.019-10.193l.124-.149C498.389,388.5,500.708,376.867,496.926,366.6Zm-34.013,18.277c-20.745,11.458-34.533,10.23-45.259,17.137-9.114,5.865-3.72,18.513-10.342,23.076-8.134,5.617-32.177-.4-63.239,9.858-25.618,8.469-41.961,32.822-88.038,32.822s-62.036-24.3-88.076-32.884c-31-10.255-55.092-4.241-63.239-9.858-6.609-4.563-1.24-17.211-10.341-23.076-10.739-6.907-24.527-5.679-45.26-17.075-13.206-7.291-5.716-11.8-1.314-13.937,75.143-36.381,87.133-92.552,87.666-96.719.645-5.046,1.364-9.014-4.191-14.148-5.369-4.96-29.189-19.7-35.8-24.316-10.937-7.638-15.748-15.264-12.2-24.638,2.48-6.485,8.531-8.928,14.879-8.928a27.643,27.643,0,0,1,5.965.67c12,2.6,23.659,8.617,30.392,10.242a10.749,10.749,0,0,0,2.48.335c3.6,0,4.86-1.811,4.612-5.927-.768-13.132-2.628-38.725-.558-62.644,2.84-32.909,13.442-49.215,26.04-63.636,6.051-6.932,34.484-36.976,88.857-36.976s82.88,29.92,88.931,36.827c12.611,14.421,23.225,30.727,26.04,63.636,2.071,23.919.285,49.525-.558,62.644-.285,4.327,1.017,5.927,4.613,5.927a10.648,10.648,0,0,0,2.48-.335c6.745-1.624,18.4-7.638,30.4-10.242a27.641,27.641,0,0,1,5.964-.67c6.386,0,12.4,2.48,14.88,8.928,3.546,9.374-1.24,17-12.189,24.639-6.609,4.612-30.429,19.343-35.8,24.315-5.568,5.134-4.836,9.1-4.191,14.149.533,4.228,12.511,60.4,87.666,96.718C468.629,373.011,476.119,377.524,462.913,384.877Z"/></svg></a></li><li><a href="https://wa.me/966501457671" target="_blank" rel="noopener noreferrer" data-social="whatsapp" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a></li><li><a href="#" data-social="email" aria-label="Email" title="Email"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg></a></li></ul></div>
+<div class="foot-col" role="navigation" aria-label="Quick Links"><h2>Quick Links</h2><ul><li><a href="index.html#about">About</a></li><li><a href="index.html#work">Work</a></li><li><a href="index.html#products">Products</a></li><li><a href="index.html#how">Process</a></li><li><a href="index.html#partners">Partners</a></li></ul></div><div class="foot-col" role="navigation" aria-label="Services"><h2>Services</h2><ul><li><a href="index.html#contact">Custom Software</a></li><li><a href="index.html#contact">IT Solutions</a></li><li><a href="index.html#contact">Tech Consulting</a></li><li><a href="index.html#contact">Cloud Services</a></li><li><a href="index.html#contact">Artificial Intelligence</a></li></ul></div>
+<div class="foot-col foot-cta"><h2>Start Your Project</h2><p>Tell us what you need and our team will reach out.</p><a class="foot-btn" href="index.html#contact">Contact Us</a></div>
+</div>
+<div class="foot-badges">
+<!-- Official logo files: assets/footer/vision-2030.svg and assets/footer/year-of-ai.svg -->
+<figure class="foot-badge"><img src="../assets/footer/vision-2030.svg" alt="Saudi Vision 2030" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"><figcaption>Saudi Vision 2030</figcaption></figure><figure class="foot-badge"><img src="../assets/footer/year-of-ai.svg" alt="Year of AI 2026" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"><figcaption>Year of AI 2026</figcaption></figure>
+</div>
+<div class="foot-creds" aria-label="Registrations & Verification">
+<div class="foot-cred"><span class="foot-cred-ico"><img src="../assets/footer/commercial-register.png" alt="Commercial Registration" loading="lazy" decoding="async"></span><div class="foot-cred-txt"><small>Commercial Registration</small><strong>7053292673</strong></div></div>
+<div class="foot-cred"><span class="foot-cred-ico"><img src="../assets/footer/tax.png" alt="Tax Number (VAT)" loading="lazy" decoding="async"></span><div class="foot-cred-txt"><small>Tax Number (VAT)</small><strong>314544268700003</strong></div></div>
+<div class="foot-cred" hidden><span class="foot-cred-ico"><img src="../assets/footer/sbc-logo.webp" alt="Verified by Saudi Business Center" loading="lazy" decoding="async"></span><div class="foot-cred-txt"><small>Saudi Business Center</small><strong>0000000000</strong></div></div>
+</div>
+<div class="foot-bottom"><span>© 2026 Modern Technologies Empowerment (MTE). All rights reserved.</span><div class="foot-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div></div>
+</div>
+<script>document.querySelectorAll('.foot-social a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))</script>
+</footer>
+
+    <script>
+        const PROJECTS = {
+            'qimam-alharamain': {
+                id: 'qimam-alharamain',
+                title: 'Qimam Al-Haramain Platform',
+                sub: 'Bilisān Mubīn Initiative',
+                shortDesc: 'A comprehensive language-training platform for Authority staff, featuring interactive text, conversation, audio, and video modules.',
+                summary: 'An integrated language-training platform built for staff at the General Authority for the Care of the Affairs of the Grand Mosque and the Prophet’s Mosque, delivering interactive text, dialogue, audio, and video lessons to elevate service to pilgrims.',
+                url: 'https://qimamalharamain.com/',
+                clientLabel: 'Client',
+                clientName: 'General Authority for the Care of the Two Holy Mosques',
+                clientLogo: '../assets/projects/logo-haramain.png',
+                type: 'Enterprise Language Training Platform',
+                themeClass: 'star',
+                cover: '../assets/projects/qimam-alharamain.jpg',
+                rows: [
+                    {
+                        title: 'Main Learner Portal for Bilisān Mubīn',
+                        text: 'A clear, structured workspace placing trainees directly in front of their learning path with rapid access to exercises, comprehensive exams, quizzes, and live practice rooms.',
+                        image: '../assets/projects/qimam-alharamain.jpg',
+                        tags: ['RTL Arabic Experience', 'Fast Track Access', 'Real-Time Notifications']
+                    },
+                    {
+                        title: 'Complete Language Toolkit & Performance KPIs',
+                        text: 'Combines pronunciation coaching, smart drills, 10-language support, KPI tracking, points and rewards, and leaderboards to sustain learner engagement.',
+                        image: '../assets/projects/haramain-features.jpg',
+                        tags: ['Pronunciation Coaching', 'Smart Exercises', 'Points & Rewards', 'Leaderboard']
+                    },
+                    {
+                        title: 'Trainee Activity & 30-Day Analytics',
+                        text: 'A live management dashboard tracking pronunciation drills, conversation sessions, and daily progress through interactive charts for decision-makers.',
+                        image: '../assets/projects/haramain-analytics.jpg',
+                        tags: ['30-Day Analytics', 'Pronunciation Tracking', 'Interactive Charts']
+                    },
+                    {
+                        title: '10 Global Languages Serving Pilgrims',
+                        text: 'Equips staff with practical communication skills across 10 world languages tailored to everyday hospitality scenarios in the Two Holy Mosques.',
+                        image: '../assets/projects/haramain-langs.jpg',
+                        tags: ['10 Global Languages', 'Structured Lessons', 'Pilgrim Hospitality']
+                    }
+                ]
+            },
+            'qimam-academy': {
+                id: 'qimam-academy',
+                title: 'Qimam Academy Platform',
+                sub: 'Qimam Al-Uloom Language Institute',
+                shortDesc: 'An institute platform showcasing programs and upcoming cohorts with online registration for in-person and remote tracks.',
+                summary: 'An end-to-end digital platform for Qimam Al-Uloom Language Institute enabling learners to explore programs, upcoming cohorts, and register effortlessly for on-campus or online learning—from foundations through STEP and IELTS prep.',
+                url: 'https://qimam.academy/',
+                clientLabel: 'Client',
+                clientName: 'Qimam Al-Uloom Language Institute',
+                clientLogo: '../assets/projects/logo-qimam.png',
+                type: 'Educational Institute & Cohort Platform',
+                themeClass: 'mint net',
+                cover: '../assets/projects/qimam-academy.jpg',
+                rows: [
+                    {
+                        title: 'Program & Cohort Discovery Experience',
+                        text: 'A modern educational storefront uniting institute identity with instant browsing of upcoming cohorts, program details, cart checkout, and learner login.',
+                        image: '../assets/projects/qimam-academy.jpg',
+                        tags: ['Cohort Browsing', 'In-Person & Remote', 'Enrollment Portal']
+                    },
+                    {
+                        title: 'Complete Learning Environment Built for Results',
+                        text: 'Highlights the institute’s equipped classrooms, specialized instructors, and flexible hybrid learning options.',
+                        image: '../assets/projects/academy-env.jpg',
+                        tags: ['Interactive Classes', 'Specialized Instructors', 'Flexible Learning']
+                    },
+                    {
+                        title: 'Interactive Proficiency Roadmap',
+                        text: 'A visual level progression map guiding learners step-by-step from foundation to mastery while keeping milestones visible.',
+                        image: '../assets/projects/academy-levels.jpg',
+                        tags: ['Level Progression', 'Progress Tracking', 'Clear Roadmap']
+                    },
+                    {
+                        title: 'Track Selection, Cohorts & Placement Test',
+                        text: 'Direct access to English, STEP, and IELTS preparation cohorts paired with an automated online placement assessment.',
+                        image: '../assets/projects/academy-cohorts.jpg',
+                        tags: ['STEP & IELTS', 'Cohort Booking', 'Placement Test']
+                    },
+                    {
+                        title: 'Fluent Communication for Pilgrim Services',
+                        text: 'Dedicated showcase for practical language empowerment tracks serving hospitality and pilgrim-facing teams.',
+                        image: '../assets/projects/academy-guests.jpg',
+                        tags: ['Empowerment Initiative', 'Practical Communication', 'Pilgrim Services']
+                    }
+                ]
+            },
+            'zomala': {
+                id: 'zomala',
+                title: 'Zomala',
+                sub: 'Interactive Learning Community',
+                shortDesc: 'A collaborative peer learning platform connecting students to share notes, request help, and grow inside a safe community.',
+                summary: 'A peer-to-peer educational community connecting students to exchange knowledge, study summaries, competitions, opportunities, and success stories inside a safe, structured environment.',
+                url: 'https://zomala.net/',
+                clientLabel: 'Platform',
+                clientName: 'Zomala',
+                clientLogo: '../assets/projects/logo-zomala.png',
+                type: 'Peer Learning Community Platform',
+                themeClass: 'sand dots',
+                cover: '../assets/projects/zomala.jpg',
+                rows: [
+                    {
+                        title: 'Learning Together — Knowledge Made Closer',
+                        text: 'A welcoming hero introducing Zomala’s mission with clear actions to join, discuss questions, and publish study summaries.',
+                        image: '../assets/projects/zomala.jpg',
+                        tags: ['Quick Onboarding', 'Q&A Discussions', 'Study Summaries']
+                    },
+                    {
+                        title: 'Collaborative Peer Knowledge Exchange',
+                        text: 'Interactive pillars illustrating how peers share expertise, request support, and build trusted educational content together.',
+                        image: '../assets/projects/zomala-collab.jpg',
+                        tags: ['Peer Learning', 'Knowledge Sharing', 'Community Support']
+                    },
+                    {
+                        title: 'Unified Educational Ecosystem',
+                        text: 'Connects students, educators, and academic partners within one structured environment designed for lasting learning impact.',
+                        image: '../assets/projects/zomala-ecosystem.jpg',
+                        tags: ['Unified Ecosystem', 'Safe Environment', 'Educational Impact']
+                    },
+                    {
+                        title: 'Interactive Map of Competitions & Opportunities',
+                        text: 'Explore nationwide academic competitions and opportunities across Saudi regions with fast filtering and search.',
+                        image: '../assets/projects/zomala-map.jpg',
+                        tags: ['Saudi Regions Map', 'Competitions', 'Smart Filtering']
+                    },
+                    {
+                        title: 'Success Stories from the Zomala Community',
+                        text: 'Showcases authentic student journeys and real testimonials highlighting the platform’s impact on academic growth.',
+                        image: '../assets/projects/zomala-stories.jpg',
+                        tags: ['Success Stories', 'Student Voices', 'Supportive Community']
+                    }
+                ]
+            }
+        };
+
+        // Lock to light mode (dark mode toggle is hidden)
+        const root = document.documentElement;
+        const mb = document.getElementById('mode');
+        let mode = 'light';
+        try {
+            localStorage.removeItem('mte-mode');
+        } catch (e) { }
+
+        function setMode(m) {
+            mode = m;
+            root.dataset.mode = m;
+            if (mb) mb.textContent = m === 'dark' ? '☀ Light' : '☾ Dark';
+        }
+        if (mb) {
+            mb.onclick = () => {
+                setMode(mode === 'dark' ? 'light' : 'dark');
+                try { localStorage.setItem('mte-mode', mode); } catch (e) { }
+            };
+        }
+        setMode('light');
+
+        {
+            const hdr = document.getElementById('site-header');
+            const hero = document.querySelector('.proj-hero');
+            const navToggle = document.getElementById('nav-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            const updateHdr = () => {
+                if (!hdr) return;
+                const threshold = hero ? Math.max(60, hero.offsetHeight - 90) : 60;
+                hdr.classList.toggle('scrolled', window.scrollY > threshold);
+            };
+            window.addEventListener('scroll', updateHdr, { passive: true });
+            window.addEventListener('resize', updateHdr, { passive: true });
+            updateHdr();
+            if (navToggle && mobileNav) {
+                const closeMenu = () => { mobileNav.hidden = true; navToggle.setAttribute('aria-expanded', 'false'); };
+                navToggle.addEventListener('click', () => { const open = mobileNav.hidden; mobileNav.hidden = !open; navToggle.setAttribute('aria-expanded', String(open)); });
+                mobileNav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+                document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+                document.addEventListener('click', e => { if (!mobileNav.hidden && !hdr.contains(e.target)) closeMenu(); });
+            }
+        }
+
+        // Resolve requested project
+        const params = new URLSearchParams(location.search);
+        const key = params.get('id') || location.hash.replace('#', '') || 'qimam-alharamain';
+        ['lang-ar-link', 'lang-ar-mobile'].forEach(id => { const el = document.getElementById(id); if (el) el.href = '../project.html?id=' + encodeURIComponent(key); });
+        const proj = PROJECTS[key] || PROJECTS['qimam-alharamain'];
+
+        document.title = `${proj.title} — Work | Modern Technologies Empowerment`;
+        document.getElementById('crumb-name').textContent = proj.title;
+        document.getElementById('proj-title').textContent = proj.title;
+        document.getElementById('proj-summary').textContent = proj.summary;
+        document.getElementById('proj-live').href = proj.url;
+        document.getElementById('hero-bg').src = proj.cover;
+        document.getElementById('client-logo').src = proj.clientLogo;
+        document.getElementById('client-logo').alt = `${proj.clientName} logo`;
+        document.getElementById('client-label').textContent = proj.clientLabel;
+        document.getElementById('client-name').textContent = proj.clientName;
+        document.getElementById('proj-type').textContent = proj.type;
+
+        // Render alternating showcase rows
+        const rowsEl = document.getElementById('rows');
+        rowsEl.innerHTML = proj.rows.map(r => `
+            <article class="row">
+                <div class="row-copy">
+                    <h3>${r.title}</h3>
+                    <p>${r.text}</p>
+                    <ul class="row-tags">${r.tags.map(t => `<li>${t}</li>`).join('')}</ul>
+                </div>
+                <div class="row-media">
+                    <img src="${r.image}" alt="${r.title}" loading="lazy" decoding="async">
+                </div>
+            </article>
+        `).join('');
+
+        // Render other 2 projects
+        const otherEl = document.getElementById('other-grid');
+        const others = Object.values(PROJECTS).filter(p => p.id !== proj.id);
+        otherEl.innerHTML = others.map(p => `
+            <article class="work ${p.themeClass}">
+                <div class="work-media" aria-hidden="true">
+                    <img src="${p.cover}" loading="lazy" decoding="async" alt="">
+                </div>
+                <h3>${p.title}</h3>
+                <p class="sub">${p.sub}</p>
+                <p class="desc">${p.shortDesc}</p>
+                <div class="client">
+                    <img src="${p.clientLogo}" alt="${p.clientName} logo">
+                    <div><small>${p.clientLabel}</small><strong>${p.clientName}</strong></div>
+                </div>
+                <span class="work-more" aria-hidden="true">View Case Study</span>
+                <a class="go" href="project.html?id=${p.id}" aria-label="View ${p.title} case study">
+                    <span class="go-ico">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 16V7h9" /></svg>
+                    </span>
+                </a>
+            </article>
+        `).join('');
+    </script>
+</body>
+
+</html>
+
