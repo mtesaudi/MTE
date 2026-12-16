@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-mode="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>شركاؤنا — تمكين التقنيات الحديثة (MTE)</title>
+    <meta name="description" content="شركاء النجاح الذين تعتز تمكين التقنيات الحديثة (MTE) بالتعاون معهم في القطاعين الحكومي والخاص.">
+    <link rel="alternate" hreflang="en" href="en/partners.html">
+    <link rel="stylesheet" href="assets/shared/page.css">
+    <link rel="stylesheet" href="assets/footer/footer.css">
+</head>
+<body data-page="partners">
+    <div id="mte-header"></div>
+
+    <section class="sub-hero">
+        <div class="wrap">
+            <nav class="crumb" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span>/</span><span>شركاؤنا</span></nav>
+            <h1>شراكات مبنية على الثقة والأثر التقني المستدام</h1>
+            <p class="lead">نفخر بثقة الجهات الحكومية والمؤسسات التعليمية والمنشآت التي نشاركها بناء منصاتها الرقمية وتحقيق مستهدفاتها.</p>
+        </div>
+    </section>
+
+    <section class="sec">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="sec-kicker">شركاؤنا</div>
+                <h2 class="sec-title">جهات نعتز بالعمل معها</h2>
+                <p class="sec-lead">نستثمر في علاقات طويلة الأمد ترتكز على الوضوح والتكامل وتحقيق قيمة ملموسة للمستفيدين.</p>
+            </div>
+            <div class="partner-grid" id="partners-grid"></div>
+        </div>
+    </section>
+
+    <section class="sec sec--tint">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="sec-kicker">نطاقات الشراكة</div>
+                <h2 class="sec-title">القطاعات التي نمكّنها</h2>
+                <p class="sec-lead">خبرات متعددة القطاعات تتكيف مع متطلبات الحوكمة والتشغيل وتجربة المستفيد لكل جهة.</p>
+            </div>
+            <div class="sector-grid" id="sectors-grid"></div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="wrap">
+            <h2>هل تبحث عن شريك تقني موثوق؟</h2>
+            <p>نسعد بالتعاون معكم في المشاريع التقنية، المبادرات الوطنية، وبناء الحلول الرقمية المشتركة.</p>
+            <div class="cta-actions">
+                <a class="btn" href="index.html#contact">كن شريكاً معنا ←</a>
+                <a class="btn-outline" href="about.html">تعرّف أكثر على MTE</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="mte-footer"></div>
+    <script src="assets/shared/data.js"></script>
+    <script src="assets/shared/shell.js"></script>
+    <script>
+        (function () {
+            const pGrid = document.getElementById('partners-grid');
+            const sGrid = document.getElementById('sectors-grid');
+            const data = window.MTE_DATA && window.MTE_DATA.ar;
+            if (!data) return;
+            if (pGrid) {
+                pGrid.innerHTML = data.partners.map(p => `
+                    <article class="partner-feature">
+                        <div class="partner-top">
+                            <div class="partner-logo"><img src="${p.logo}" alt="${p.name}" loading="lazy" decoding="async"></div>
+                            <div>
+                                <span class="prod-badge" style="margin-bottom:4px">${p.sector}</span>
+                                <h3>${p.name}</h3>
+                            </div>
+                        </div>
+                        <p>${p.desc}</p>
+                        ${p.projectId ? `<a class="card-link" href="project.html?id=${p.projectId}">${p.projectLabel}</a>` : ''}
+                    </article>`).join('');
+            }
+            if (sGrid) {
+                sGrid.innerHTML = data.sectors.map(s => `
+                    <article class="vmv-card">
+                        <h3>${s.title}</h3>
+                        <p>${s.desc}</p>
+                    </article>`).join('');
+            }
+        })();
+    </script>
+</body>
+</html>
+

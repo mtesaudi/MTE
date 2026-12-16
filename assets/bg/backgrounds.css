@@ -2,7 +2,7 @@
 :root{--surface-tint:#0d1538}
 :root[data-mode="light"]{--surface-tint:#f4f7fc}
 
-#work,#products,#how,#partners,#contact{position:relative;isolation:isolate}
+#work,#products,#how,#partners,#news,#contact{position:relative;isolation:isolate}
 
 /* Alternating White <-> Soft Cool Slate rhythm:
    Hero (Navy) -> About (White) -> Challenges (Slate) -> Work (White) ->
@@ -12,7 +12,8 @@
 #partners{background:var(--surface-tint)}
 
 #work,
-#how{background:var(--bg)}
+#how,
+#news{background:var(--bg)}
 
 /* Contact: Deep Navy closing bookend with subtle Riyadh skyline silhouette */
 #contact.band{--fg:#eef2ff;--muted:#b9c4e8;--head:#ffffff;--card:#121a3d;--line:#34437f;--cyan:#22d3ee;--chip:#c9f6ff;--chip-bg:#1b2a66;--btn:#22d3ee;--btn-fg:#08102c;

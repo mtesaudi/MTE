@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-mode="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Our Partners — Modern Technologies Empowerment (MTE)</title>
+    <meta name="description" content="Trusted partnerships across public institutions, education, and private enterprises in Saudi Arabia.">
+    <link rel="alternate" hreflang="ar" href="../partners.html">
+    <link rel="stylesheet" href="../assets/shared/page.css">
+    <link rel="stylesheet" href="../assets/footer/footer.css">
+</head>
+<body data-page="partners">
+    <div id="mte-header"></div>
+
+    <section class="sub-hero">
+        <div class="wrap">
+            <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Our Partners</span></nav>
+            <h1>Partnerships Built on Trust and Lasting Digital Impact</h1>
+            <p class="lead">We are proud to partner with leading public authorities, educational institutions, and organizations shaping Saudi Arabia’s digital future.</p>
+        </div>
+    </section>
+
+    <section class="sec">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="sec-kicker">Featured Partners</div>
+                <h2 class="sec-title">Organizations We Are Proud to Empower</h2>
+                <p class="sec-lead">We invest in long-term relationships centered on clarity, collaboration, and tangible outcomes for beneficiaries.</p>
+            </div>
+            <div class="partner-grid" id="partners-grid"></div>
+        </div>
+    </section>
+
+    <section class="sec sec--tint">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="sec-kicker">Where We Deliver</div>
+                <h2 class="sec-title">Sectors We Serve</h2>
+                <p class="sec-lead">Cross-sector capabilities adapted to each organization’s governance, security, and operational reality.</p>
+            </div>
+            <div class="sector-grid" id="sectors-grid"></div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="wrap">
+            <h2>Looking for a Dependable Technology Partner?</h2>
+            <p>Let’s collaborate on enterprise platforms, national initiatives, and joint digital products.</p>
+            <div class="cta-actions">
+                <a class="btn" href="index.html#contact">Partner With Us →</a>
+                <a class="btn-outline" href="about.html">Learn More About MTE</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="mte-footer"></div>
+    <script src="../assets/shared/data.js"></script>
+    <script src="../assets/shared/shell.js"></script>
+    <script>
+        (function () {
+            const pGrid = document.getElementById('partners-grid');
+            const sGrid = document.getElementById('sectors-grid');
+            const data = window.MTE_DATA && window.MTE_DATA.en;
+            if (!data) return;
+            if (pGrid) {
+                pGrid.innerHTML = data.partners.map(p => `
+                    <article class="partner-feature">
+                        <div class="partner-top">
+                            <div class="partner-logo"><img src="${p.logo}" alt="${p.name}" loading="lazy" decoding="async"></div>
+                            <div>
+                                <span class="prod-badge" style="margin-bottom:4px">${p.sector}</span>
+                                <h3>${p.name}</h3>
+                            </div>
+                        </div>
+                        <p>${p.desc}</p>
+                        ${p.projectId ? `<a class="card-link" href="project.html?id=${p.projectId}">${p.projectLabel}</a>` : ''}
+                    </article>`).join('');
+            }
+            if (sGrid) {
+                sGrid.innerHTML = data.sectors.map(s => `
+                    <article class="vmv-card">
+                        <h3>${s.title}</h3>
+                        <p>${s.desc}</p>
+                    </article>`).join('');
+            }
+        })();
+    </script>
+</body>
+</html>
+

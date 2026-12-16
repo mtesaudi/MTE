@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-mode="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Our Work — Modern Technologies Empowerment (MTE)</title>
+    <meta name="description" content="Explore live digital platforms and initiatives engineered by Modern Technologies Empowerment (MTE) for leading Saudi institutions.">
+    <link rel="alternate" hreflang="ar" href="../work.html">
+    <link rel="stylesheet" href="../assets/shared/page.css">
+    <link rel="stylesheet" href="../assets/footer/footer.css">
+</head>
+<body data-page="work">
+    <div id="mte-header"></div>
+
+    <section class="sub-hero">
+        <div class="wrap">
+            <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Our Work</span></nav>
+            <h1>From Vision to Live Platforms with Measurable Impact</h1>
+            <p class="lead">Real enterprise platforms and national initiatives engineered side-by-side with our partners, blending clear user experience with reliable scale.</p>
+        </div>
+    </section>
+
+    <section class="sec">
+        <div class="wrap">
+            <div class="work-grid" id="work-grid"></div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="wrap">
+            <h2>Planning Your Next Digital Platform?</h2>
+            <p>Share your goals and we’ll work with you to design, build, and operate a solution built for lasting impact.</p>
+            <div class="cta-actions">
+                <a class="btn" href="index.html#contact">Start Your Project →</a>
+                <a class="btn-outline" href="products.html">Explore Our Products</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="mte-footer"></div>
+    <script src="../assets/shared/data.js"></script>
+    <script src="../assets/shared/shell.js"></script>
+    <script>
+        (function () {
+            const grid = document.getElementById('work-grid');
+            const list = (window.MTE_DATA && window.MTE_DATA.en.projects) || [];
+            if (!grid) return;
+            grid.innerHTML = list.map(p => `
+                <article class="work-card ${p.palette}${p.featured ? ' is-featured' : ''}">
+                    <div class="work-card-media" aria-hidden="true"><img src="${p.image}" alt="" loading="lazy" decoding="async"></div>
+                    <div class="work-card-body">
+                        <div class="work-card-meta">${p.tags.map(t => `<span class="work-tag">${t}</span>`).join('')}</div>
+                        <h3>${p.title}</h3>
+                        <p class="sub">${p.sub}</p>
+                        <p class="desc">${p.desc}</p>
+                    </div>
+                    <div class="work-card-foot">
+                        <div class="work-client">
+                            <img src="${p.logo}" alt="${p.clientName}" loading="lazy" decoding="async">
+                            <div><small>${p.clientLabel}</small><strong>${p.clientName}</strong></div>
+                        </div>
+                        <a class="btn" href="project.html?id=${p.id}">View Case Study →</a>
+                    </div>
+                </article>`).join('');
+        })();
+    </script>
+</body>
+</html>
+

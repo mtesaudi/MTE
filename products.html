@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-mode="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>منتجاتنا — تمكين التقنيات الحديثة (MTE)</title>
+    <meta name="description" content="استكشف منتجات تمكين التقنيات الحديثة الرقمية: إدارة الأسطول، عمليات العمرة، المساعد الرهيب، سوبر قدرات، ومبادرة التمكين اللغوي.">
+    <link rel="alternate" hreflang="en" href="en/products.html">
+    <link rel="stylesheet" href="assets/shared/page.css">
+    <link rel="stylesheet" href="assets/footer/footer.css">
+</head>
+<body data-page="products">
+    <div id="mte-header"></div>
+
+    <section class="sub-hero">
+        <div class="wrap">
+            <nav class="crumb" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span>/</span><span>منتجاتنا</span></nav>
+            <h1>منتجات مبتكرة جاهزة لتمكين أعمالك</h1>
+            <p class="lead">حلول ومنصات رقمية متخصصة طوّرناها بعناية لتسريع التشغيل ورفع الكفاءة في قطاعات النقل، العمرة، التعليم، وخدمات الأفراد بالذكاء الاصطناعي.</p>
+            <div class="hero-pills" id="prod-pills"></div>
+        </div>
+    </section>
+
+    <section class="sec sec--tint">
+        <div class="wrap">
+            <div class="prod-list" id="prod-list"></div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="wrap">
+            <h2>هل تود تجربة أحد منتجاتنا أو تخصيصه لمنشأتك؟</h2>
+            <p>احجز جلسة عرض توضيحي مع فريقنا لنستعرض معك الإمكانات ونوائم المنتج مع احتياجك الفعلي.</p>
+            <div class="cta-actions">
+                <a class="btn" href="index.html#contact">اطلب عرضاً توضيحياً ←</a>
+                <a class="btn-outline" href="work.html">تصفح أعمالنا</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="mte-footer"></div>
+    <script src="assets/shared/data.js"></script>
+    <script src="assets/shared/shell.js"></script>
+    <script>
+        (function () {
+            const pills = document.getElementById('prod-pills');
+            const listEl = document.getElementById('prod-list');
+            const items = (window.MTE_DATA && window.MTE_DATA.ar.products) || [];
+            if (pills) pills.innerHTML = items.map(p => `<a class="hero-pill" href="#${p.id}">${p.title}</a>`).join('');
+            if (listEl) {
+                listEl.innerHTML = items.map(p => `
+                    <article class="prod-row" id="${p.id}">
+                        <div class="prod-art-box">
+                            ${p.image
+                                ? `<img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async">`
+                                : `<svg data-prod="${p.scene}" viewBox="0 0 320 190" role="img" aria-label="${p.title}"></svg>`}
+                        </div>
+                        <div class="prod-info">
+                            <h2>${p.title}</h2>
+                            <p>${p.desc}</p>
+                            <ul class="check-list">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+                            <div class="prod-actions">
+                                <a class="btn btn-navy" href="index.html#contact">اطلب عرضاً للمنتج ←</a>
+                            </div>
+                        </div>
+                    </article>`).join('');
+                listEl.querySelectorAll('svg[data-prod]').forEach(svg => {
+                    const fn = window.MTE_PROD_ART && window.MTE_PROD_ART[svg.dataset.prod];
+                    if (fn) fn(svg);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
+

@@ -1014,9 +1014,10 @@
                 display: none !important
             }
 
-            #scene .hub-btn {
-                cursor: pointer
-            }
+            #scene .hub-btn { cursor: pointer; outline: none; transition: filter .25s ease }
+            #scene .hub-btn:focus { outline: none }
+            #scene .hub-btn:hover { filter: drop-shadow(0 0 8px rgb(34 211 238/.45)) }
+            #scene .hub-btn:focus-visible { filter: drop-shadow(0 0 12px rgb(34 211 238/.85)) }
 
             #about {
                 background: radial-gradient(ellipse 75% 70% at 32% 45%, var(--glow), var(--bg) 100%)
@@ -2654,16 +2655,42 @@
                 font-size: 1rem
             }
 
-            .products-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-                gap: 24px;
-                margin-top: 36px
+            #products .wrap {
+                padding-bottom: 24px
+            }
+
+            .products-marquee {
+                position: relative;
+                overflow: hidden;
+                padding: 20px 0 28px;
+                -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+                mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent)
+            }
+
+            .products-track {
+                display: flex;
+                width: max-content;
+                animation: products-scroll 38s linear infinite;
+                will-change: transform
+            }
+
+            .products-marquee:hover .products-track,
+            .products-marquee:focus-within .products-track {
+                animation-play-state: paused
+            }
+
+            .products-group {
+                display: flex;
+                align-items: stretch;
+                gap: 22px;
+                padding-inline-end: 22px
             }
 
             .product-card {
                 box-sizing: border-box;
-                width: 100%;
+                direction: ltr;
+                width: 315px;
+                flex: none;
                 background: var(--card);
                 border: 1px solid var(--line);
                 border-radius: var(--card-r, 20px);
@@ -2917,7 +2944,7 @@
             .partners-marquee {
                 position: relative;
                 overflow: hidden;
-                padding: 26px 0 72px;
+                padding: 26px 0 28px;
                 -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
                 mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent)
             }
@@ -3101,6 +3128,432 @@
                 border-color: var(--cyan)
             }
 
+            /* Unified Centered Section Footer CTA */
+            #about .wrap.about {
+                padding-bottom: 32px
+            }
+
+            .sec-footer {
+                display: flex;
+                justify-content: center;
+                margin-top: 40px
+            }
+
+            .sec-footer--about {
+                margin-top: 0;
+                padding: 8px 16px 72px
+            }
+
+            .sec-footer--marquee {
+                margin-top: 0;
+                padding: 12px 16px 72px
+            }
+
+            .sec-more {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                padding: 12px 26px;
+                min-height: 48px;
+                border-radius: 999px;
+                border: 1px solid rgb(28 50 130/.26);
+                background: linear-gradient(135deg, #233d91 0%, #142462 100%);
+                color: #ffffff;
+                font: 700 .94rem var(--body);
+                text-decoration: none;
+                white-space: nowrap;
+                box-shadow: 0 10px 24px rgb(16 28 74/.20);
+                transition: transform .22s ease, background .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease
+            }
+
+            .sec-more .sec-arrow {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: rgb(34 211 238/.18);
+                color: #67e8f9;
+                font-size: .92rem;
+                line-height: 1;
+                transition: transform .22s ease, background-color .22s ease, color .22s ease
+            }
+
+            .sec-more:hover,
+            .sec-more:focus-visible {
+                background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+                border-color: #22d3ee;
+                color: #06122e;
+                transform: translateY(-2px);
+                box-shadow: 0 14px 28px rgb(34 211 238/.34);
+                outline: none
+            }
+
+            .sec-more:hover .sec-arrow,
+            .sec-more:focus-visible .sec-arrow {
+                background: rgb(6 18 46/.14);
+                color: #06122e;
+                transform: translateX(3px)
+            }
+            /* News Section (أخبارنا — ported from SectorExperience layered deck + autoplay) */
+            #news {
+                border-top: 1px solid var(--line)
+            }
+
+            .news-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                gap: 20px;
+                flex-wrap: wrap
+            }
+
+            .news-kicker {
+                font-size: .88rem;
+                font-weight: 700;
+                color: var(--cyan);
+                margin-bottom: 6px
+            }
+
+            .news-title {
+                position: relative;
+                display: inline-block;
+                padding-bottom: 12px;
+                margin: 0 0 12px
+            }
+
+            .news-lead {
+                margin: 0;
+                max-width: 680px;
+                font-size: 1rem
+            }
+
+            .news-tabs {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin-top: 28px
+            }
+
+            .news-tab {
+                font: 600 .88rem var(--body);
+                padding: 10px 18px;
+                min-height: 44px;
+                border-radius: 999px;
+                cursor: pointer;
+                border: 1px solid var(--line);
+                background: var(--card);
+                color: var(--fg);
+                transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease
+            }
+
+            .news-tab:hover {
+                border-color: var(--cyan);
+                color: var(--cyan)
+            }
+
+            .news-tab[aria-selected="true"] {
+                background: #101c4a;
+                border-color: #101c4a;
+                color: #fff;
+                font-weight: 700
+            }
+
+            :root:not([data-mode="light"]) .news-tab[aria-selected="true"] {
+                background: #22d3ee;
+                border-color: #22d3ee;
+                color: #06122e
+            }
+
+            .news-stage {
+                margin-top: 32px;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+                gap: 36px;
+                align-items: center
+            }
+
+            .news-deck {
+                position: relative;
+                height: 410px;
+                perspective: 1200px;
+                display: flex;
+                align-items: center;
+                justify-content: center
+            }
+
+            .news-card {
+                font-family: var(--body);
+                position: absolute;
+                width: min(100%, 420px);
+                height: 330px;
+                padding: 0;
+                border: 1px solid rgb(255 255 255/.22);
+                border-radius: 18px;
+                overflow: hidden;
+                background: #0c1640;
+                color: #fff;
+                text-align: start;
+                cursor: pointer;
+                box-shadow: 0 14px 30px -18px rgb(6 14 42/.42);
+                transition: transform 600ms cubic-bezier(.22, 1, .36, 1), opacity 600ms cubic-bezier(.22, 1, .36, 1), box-shadow 600ms cubic-bezier(.22, 1, .36, 1), border-color 300ms ease
+            }
+
+            .news-card.is-front {
+                border: 2px solid #22d3ee;
+                cursor: default;
+                box-shadow: 0 28px 56px -22px rgb(6 14 42/.58)
+            }
+
+            .news-card img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover
+            }
+
+            .news-card-scrim {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(180deg, rgb(8 14 40/.22) 0%, rgb(12 22 64/.66) 55%, rgb(8 14 40/.96) 100%)
+            }
+
+            .news-card-inner {
+                position: relative;
+                z-index: 2;
+                height: 100%;
+                box-sizing: border-box;
+                padding: 22px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between
+            }
+
+            .news-card-top {
+                display: flex;
+                justify-content: flex-start;
+                align-items: center
+            }
+
+            .news-card-ico {
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
+                background: rgb(10 20 58/.84);
+                border: 1px solid rgb(34 211 238/.48);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                color: #22d3ee
+            }
+
+            .news-card-ico svg {
+                width: 22px;
+                height: 22px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round
+            }
+
+            .news-card-num {
+                font-size: .78rem;
+                font-weight: 700;
+                color: #7fe6fa;
+                background: rgb(8 14 40/.82);
+                padding: 5px 12px;
+                border-radius: 999px;
+                font-variant-numeric: tabular-nums;
+                direction: ltr
+            }
+
+            .news-card-title {
+                font: 700 1.25rem/1.42 var(--display);
+                color: #fff
+            }
+
+            .news-panel {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: 0 20px 44px -28px rgb(10 17 46/.22)
+            }
+
+            .news-progress {
+                height: 3px;
+                width: 100%;
+                background: rgb(16 28 74/.08);
+                overflow: hidden
+            }
+
+            :root:not([data-mode="light"]) .news-progress {
+                background: rgb(255 255 255/.08)
+            }
+
+            .news-progress i {
+                display: block;
+                height: 100%;
+                width: 100%;
+                background: linear-gradient(90deg, #22d3ee, #38bdf8);
+                transform-origin: left center;
+                transform: scaleX(0);
+                will-change: transform
+            }
+
+            .news-panel-body {
+                padding: 28px 26px
+            }
+
+            .news-panel-top {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 12px
+            }
+
+            .news-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 6px 14px;
+                border-radius: 999px;
+                font-size: .82rem;
+                font-weight: 700;
+                color: var(--cyan);
+                background: rgb(34 211 238/.11);
+                border: 1px solid rgb(34 211 238/.25)
+            }
+
+            .news-arrows {
+                display: inline-flex;
+                gap: 8px
+            }
+
+            .news-arrow {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                border: 1px solid var(--line);
+                background: var(--surface-tint, #f4f7fc);
+                color: var(--head);
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                transition: border-color .2s, color .2s, background-color .2s
+            }
+
+            .news-arrow:hover {
+                border-color: var(--cyan);
+                color: var(--cyan)
+            }
+
+            .news-arrow svg {
+                width: 18px;
+                height: 18px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2.2;
+                stroke-linecap: round;
+                stroke-linejoin: round
+            }
+
+            .news-panel-title {
+                margin: 18px 0 0;
+                font: 700 1.45rem/1.4 var(--display);
+                color: var(--head)
+            }
+
+            .news-panel-desc {
+                margin: 12px 0 0;
+                font-size: .97rem;
+                line-height: 1.85;
+                color: var(--muted)
+            }
+
+            .news-tags-wrap {
+                margin-top: 20px
+            }
+
+            .news-tags-lbl {
+                font-size: .84rem;
+                font-weight: 700;
+                color: var(--head);
+                margin-bottom: 10px
+            }
+
+            .news-tags {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap
+            }
+
+            .news-tags span {
+                font-size: .82rem;
+                font-weight: 600;
+                color: var(--cyan);
+                background: rgb(34 211 238/.10);
+                padding: 6px 13px;
+                border-radius: 999px
+            }
+
+            .news-meta-box {
+                margin-top: 20px;
+                padding: 14px 16px;
+                border-radius: 10px;
+                background: var(--surface-tint, #f4f7fc);
+                border: 1px solid var(--line);
+                font-size: .86rem;
+                color: var(--muted);
+                line-height: 1.7
+            }
+
+            .news-meta-box strong {
+                color: var(--head)
+            }
+
+            .news-actions {
+                margin-top: 22px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                flex-wrap: wrap
+            }
+
+            .news-actions .btn {
+                padding: 11px 22px;
+                font-size: .92rem
+            }
+
+            @media (max-width:600px) {
+                .news-deck {
+                    height: 340px
+                }
+
+                .news-card {
+                    height: 270px
+                }
+
+                .news-panel-body {
+                    padding: 22px 18px
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .news-card {
+                    transition: none
+                }
+
+                .news-progress {
+                    display: none
+                }
+            }
+
             html,
             body {
                 overflow-anchor: none;
@@ -3116,7 +3569,7 @@
                 <div class="bar"><a class="brand-link" href="#top" aria-label="Modern Technologies Empowerment"><svg
                             class="logo" viewBox="45 525 1845 880"></svg></a>
                     <nav aria-label="Main Navigation"><a href="#about">About</a><a href="#work">Work</a><a
-                            href="#products">Products</a><a href="#how">Process</a><a href="#partners">Partners</a>
+                            href="#products">Products</a><a href="#how">Process</a><a href="#partners">Partners</a><a href="#news">News</a>
                     </nav>
                     <div class="bar-actions"><button id="mode" type="button" hidden>☾ Dark</button><a
                             class="lang-switch" href="../index.html" lang="ar" aria-label="النسخة العربية">عربي</a><a
@@ -3128,7 +3581,7 @@
                 </div>
                 <div class="mobile-nav" id="mobile-nav" hidden>
                     <a href="#about">About</a><a href="#work">Work</a><a href="#products">Products</a><a
-                        href="#how">Process</a><a href="#partners">Partners</a><a href="../index.html" lang="ar">النسخة
+                        href="#how">Process</a><a href="#partners">Partners</a><a href="#news">News</a><a href="../index.html" lang="ar">النسخة
                         العربية (AR)</a><a class="mobile-cta" href="#contact">Contact Us</a>
                 </div>
             </header>
@@ -3161,6 +3614,7 @@
                     </div>
                     <svg id="scene" viewBox="-15 0 930 600" role="group" aria-label="MTE Capabilities"></svg>
                 </div>
+                <div class="sec-footer sec-footer--about"><a class="sec-more" href="about.html"><span>Learn More About MTE</span><span class="sec-arrow" aria-hidden="true">→</span></a></div>
             </section>
             <section class="band">
                 <div class="wrap">
@@ -3300,6 +3754,7 @@
                                     </svg></span></a>
                         </article>
                     </div>
+                    <div class="sec-footer"><a class="sec-more" href="work.html"><span>View All Work</span><span class="sec-arrow" aria-hidden="true">→</span></a></div>
                 </div>
             </section>
             <section id="products">
@@ -3307,8 +3762,11 @@
                     <h2 class="title products-title">Our Products</h2>
                     <p class="muted products-lead">Purpose-built digital products engineered to empower operations and
                         efficiency</p>
-                    <div class="products-grid" id="products-track" aria-label="Our Digital Products"></div>
                 </div>
+                <div class="products-marquee" dir="ltr" aria-label="Our Digital Products">
+                    <div class="products-track" id="products-track"></div>
+                </div>
+                <div class="sec-footer sec-footer--marquee"><a class="sec-more" href="products.html"><span>Explore All Products</span><span class="sec-arrow" aria-hidden="true">→</span></a></div>
             </section>
             <section class="band" id="how">
                 <div class="wrap">
@@ -3351,6 +3809,35 @@
                 </div>
                 <div class="partners-marquee" dir="ltr" aria-label="Success Partners">
                     <div class="partners-track" id="partners-track"></div>
+                </div>
+                <div class="sec-footer sec-footer--marquee"><a class="sec-more" href="partners.html"><span>View All Partners</span><span class="sec-arrow" aria-hidden="true">→</span></a></div>
+            </section>
+            <section id="news" aria-labelledby="news-heading">
+                <div class="wrap">
+                    <div class="news-head">
+                        <div>
+                            <div class="news-kicker">Latest News</div>
+                            <h2 class="title news-title" id="news-heading">Our News &amp; Updates</h2>
+                            <p class="muted news-lead">Follow the latest announcements, milestones, and digital initiatives at Modern Technologies Empowerment.</p>
+                        </div>
+                    </div>
+                    <div class="news-stage" id="news-stage">
+                        <div class="news-deck" id="news-deck" aria-label="Interactive news cards"></div>
+                        <div class="news-panel" id="news-panel" role="tabpanel">
+                            <div class="news-progress" aria-hidden="true"><i id="news-bar"></i></div>
+                            <div class="news-panel-body">
+                                <div class="news-panel-top">
+                                    <div class="news-arrows">
+                                        <button type="button" class="news-arrow" id="news-prev" aria-label="Previous news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+                                        <button type="button" class="news-arrow" id="news-next" aria-label="Next news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                                    </div>
+                                </div>
+                                <h3 class="news-panel-title" id="news-panel-title"></h3>
+                                <p class="news-panel-desc" id="news-panel-desc"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sec-footer"><a class="sec-more" href="news.html"><span>View All News</span><span class="sec-arrow" aria-hidden="true">→</span></a></div>
                 </div>
             </section>
             <section class="band" id="contact">
@@ -3486,11 +3973,12 @@
                         <div class="foot-col" role="navigation" aria-label="Quick Links">
                             <h2>Quick Links</h2>
                             <ul>
-                                <li><a href="#about">About</a></li>
-                                <li><a href="#work">Work</a></li>
-                                <li><a href="#products">Products</a></li>
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="work.html">Work</a></li>
+                                <li><a href="products.html">Products</a></li>
                                 <li><a href="#how">Process</a></li>
-                                <li><a href="#partners">Partners</a></li>
+                                <li><a href="partners.html">Partners</a></li>
+                                <li><a href="news.html">News</a></li>
                             </ul>
                         </div>
                         <div class="foot-col" role="navigation" aria-label="Services">
@@ -3661,7 +4149,7 @@
             };
             let swapTimer = null, displayedIdx = -1;
             function updateAboutCopy(i) {
-                if (i === displayedIdx) return;
+                if (i === displayedIdx) { aboutReset.hidden = locked < 0; return }
                 displayedIdx = i;
                 const next = i >= 0
                     ? { kicker: 'Our Practice', title: services[i].t, desc: services[i].d }
@@ -3704,7 +4192,8 @@
                 updateAboutCopy(locked);
                 if (locked >= 0) stopAboutAuto(); else scheduleAboutAuto(2400);
             };
-            aboutReset.addEventListener('click', () => { locked = -1; aboutStep = -1; show(-1); updateAboutCopy(-1); scheduleAboutAuto(2600) });
+            const resetAbout = () => { locked = -1; aboutStep = -1; show(-1); updateAboutCopy(-1); scheduleAboutAuto(2600) };
+            aboutReset.addEventListener('click', resetAbout);
             if (aboutCopy) {
                 aboutCopy.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { aboutCopyHovered = true; stopAboutAuto() } });
                 aboutCopy.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { aboutCopyHovered = false; scheduleAboutAuto(1800) } });
@@ -3719,8 +4208,10 @@
             };
             function addHub() {
                 const g = el('g', { class: 'enter hub-btn', tabindex: 0, role: 'button', 'aria-label': 'Back to MTE overview' }), x = hub.x, y = hub.y, k = el('g', { transform: `translate(${x} ${y}) scale(.85) translate(${-x} ${-y})` }, g);
-                g.onclick = () => { if (locked !== -1) { locked = -1; aboutStep = -1; show(-1); updateAboutCopy(-1); scheduleAboutAuto(2600) } };
-                g.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && locked !== -1) { e.preventDefault(); locked = -1; aboutStep = -1; show(-1); updateAboutCopy(-1); scheduleAboutAuto(2600) } };
+                g.onclick = resetAbout;
+                g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); resetAbout() } };
+                g.onpointerenter = e => { if (e.pointerType === 'mouse') { aboutHovered = true; stopAboutAuto(); aboutStep = -1; show(-1); updateAboutCopy(-1) } };
+                g.onpointerleave = e => { if (e.pointerType === 'mouse') { aboutHovered = false; if (locked >= 0) { show(locked); updateAboutCopy(locked) } else scheduleAboutAuto(2200) } };
                 box(k, x, y + 45, 220, 220, 14, ['var(--plinth)', '#22d3ee', '#0e8fb0']);
                 box(k, x, y + 25, 180, 180, 112, ['url(#gt)', 'url(#gl)', 'url(#gr)']);
                 const rim = el('g', { transform: `matrix(.866 .5 -.866 .5 ${x} ${y - 87})`, fill: 'none' }, k);
@@ -3873,7 +4364,7 @@
                 updateHdr();
 
                 if ('IntersectionObserver' in window) {
-                    const tracked = ['about', 'work', 'products', 'how', 'partners']
+                    const tracked = ['about', 'work', 'products', 'how', 'partners', 'news']
                         .map(id => document.getElementById(id)).filter(Boolean);
                     const spy = new IntersectionObserver(entries => {
                         entries.forEach(en => {
@@ -3974,7 +4465,7 @@
                         [0, 1].forEach(j => el('circle', { class: 'led', cx: hub[0] - 28 + j * 10, cy: hub[1] - 6 + j * 6, r: 3 }, s));
                         const q = el('g', { class: 'p' }, s);
                         el('circle', { cx: 214, cy: 52, r: 24, fill: 'var(--warn)' }, q);
-                        const qt = el('text', { x: 214, y: 61, 'text-anchor': 'middle', fill: '#fff', 'font-size': 28, 'font-weight': 800, 'font-family': 'var(--head-f)' }, q);
+                        const qt = el('text', { x: 214, y: 61, 'text-anchor': 'middle', fill: '#fff', 'font-size': 28, 'font-weight': 800, 'font-family': 'var(--display)' }, q);
                         qt.textContent = '?';
                         const ok = el('g', { class: 's late' }, s);
                         el('path', { class: 'draw late', pathLength: 1, d: 'M136 116l10 10l19-20', stroke: '#67e8f9', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, ok);
@@ -4465,11 +4956,12 @@
                             </div>
                             <p class="product-desc">${p.desc}</p>
                             <div class="product-foot">
-                                <a class="product-link" href="${p.href}"><span>Explore Product</span><span class="arrow" aria-hidden="true">→</span></a>
+                                <a class="product-link" href="products.html#${p.scene}"><span>Explore Product</span><span class="arrow" aria-hidden="true">→</span></a>
                             </div>
                         </div>
                     </article>`;
-                    pTrack.innerHTML = PRODUCTS.map(cardHTML).join('');
+                    const items = PRODUCTS.map(cardHTML).join('');
+                    pTrack.innerHTML = `<div class="products-group">${items}</div><div class="products-group" aria-hidden="true">${items}</div>`;
                     pTrack.querySelectorAll('svg[data-prod]').forEach(svg => {
                         const fn = prodScenes[svg.dataset.prod];
                         if (fn) fn(svg);
@@ -4555,6 +5047,193 @@
                         idx = (idx + 1) % PHRASES.length;
                         scrambleTo(PHRASES[idx]);
                     }, 4000);
+                }
+            }
+            /* News — edit the NEWS array below (title, summary, image, tags) and the interactive showcase updates automatically */
+            {
+                const NEWS = [
+                    {
+                        id: 'news-1',
+                        tab: 'Platform Launch',
+                        badge: 'Tech News • 01',
+                        title: 'Lorem Ipsum: Launching Our Next-Generation Enterprise Platform',
+                        summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Replace this placeholder text with your real company announcement.',
+                        tags: ['Digital Transformation', 'Custom Software', 'User Experience'],
+                        metaLabel: 'Date & Location: ',
+                        metaValue: 'Lorem Ipsum — Riyadh, Saudi Arabia • 2026',
+                        image: '../assets/bg/svc-software.jpg',
+                        iconPath: 'M4 5h16v11H4zM8 20h8M12 16v4',
+                        href: '#contact'
+                    },
+                    {
+                        id: 'news-2',
+                        tab: 'Strategic Partnership',
+                        badge: 'Partnerships • 02',
+                        title: 'Lorem Ipsum: New Strategic Alliance for Scalable Cloud Solutions',
+                        summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+                        tags: ['Cloud Services', 'Partnerships', 'Enterprise Infrastructure'],
+                        metaLabel: 'Date & Location: ',
+                        metaValue: 'Lorem Ipsum — Kingdom of Saudi Arabia • 2026',
+                        image: '../assets/bg/svc-cloud.jpg',
+                        iconPath: 'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z',
+                        href: '#contact'
+                    },
+                    {
+                        id: 'news-3',
+                        tab: 'AI Initiative',
+                        badge: 'Innovation • 03',
+                        title: 'Lorem Ipsum: Applied AI Initiative to Accelerate Digital Operations',
+                        summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                        tags: ['Artificial Intelligence', 'Automation', 'Data Analytics'],
+                        metaLabel: 'Date & Location: ',
+                        metaValue: 'Lorem Ipsum — Year of AI • 2026',
+                        image: '../assets/bg/services-bg.jpg',
+                        iconPath: 'M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 7h10v10H7z',
+                        href: '#contact'
+                    },
+                    {
+                        id: 'news-4',
+                        tab: 'Events & Summits',
+                        badge: 'Events • 04',
+                        title: 'Lorem Ipsum: MTE Showcases Enterprise Solutions at Tech Summit',
+                        summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                        tags: ['Tech Exhibitions', 'Cybersecurity', 'Consulting'],
+                        metaLabel: 'Date & Location: ',
+                        metaValue: 'Lorem Ipsum — Exhibition & Convention Center • 2026',
+                        image: '../assets/bg/svc-consulting.jpg',
+                        iconPath: 'M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z',
+                        href: '#contact'
+                    }
+                ];
+                const sec = document.getElementById('news');
+                const tabsEl = document.getElementById('news-tabs');
+                const deckEl = document.getElementById('news-deck');
+                const stageEl = document.getElementById('news-stage');
+                const panelEl = document.getElementById('news-panel');
+                const barEl = document.getElementById('news-bar');
+                const pillEl = document.getElementById('news-pill');
+                const titleEl = document.getElementById('news-panel-title');
+                const descEl = document.getElementById('news-panel-desc');
+                const tagsEl = document.getElementById('news-tags');
+                const metaEl = document.getElementById('news-meta');
+                const ctaEl = document.getElementById('news-cta');
+                const prevBtn = document.getElementById('news-prev');
+                const nextBtn = document.getElementById('news-next');
+                if (sec && deckEl) {
+                    const count = NEWS.length;
+                    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    const isRtl = getComputedStyle(sec).direction === 'rtl';
+                    const dirSign = isRtl ? -1 : 1;
+                    const INTERVAL = 8000;
+                    let activeIdx = 0, isHovered = false, isFocused = false, isInView = false, elapsed = 0, lastFrame = null, rafId = 0, touchStartX = null;
+
+                    if (tabsEl) tabsEl.innerHTML = NEWS.map((n, i) => `<button type="button" role="tab" class="news-tab" id="news-tab-${n.id}" aria-selected="${i === 0}" aria-controls="news-panel" data-idx="${i}">${n.tab}</button>`).join('');
+                    deckEl.innerHTML = NEWS.map((n, i) => `
+                        <button type="button" class="news-card" data-idx="${i}" aria-pressed="${i === 0}">
+                            <img src="${n.image}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                            <div class="news-card-scrim" aria-hidden="true"></div>
+                            <div class="news-card-inner">
+                                <div class="news-card-top">
+                                    <span class="news-card-num" aria-hidden="true">0${i + 1} / 0${count}</span>
+                                </div>
+                                <div class="news-card-title">${n.title}</div>
+                            </div>
+                        </button>`).join('');
+
+                    const tabBtns = tabsEl ? [...tabsEl.querySelectorAll('.news-tab')] : [];
+                    const deckCards = [...deckEl.querySelectorAll('.news-card')];
+
+                    function render() {
+                        const item = NEWS[activeIdx];
+                        tabBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === activeIdx)));
+                        deckCards.forEach((c, i) => {
+                            const offset = (i - activeIdx + count) % count;
+                            const isFront = offset === 0;
+                            const scale = 1 - offset * 0.06;
+                            const opacity = isFront ? 1 : Math.max(0.45, 0.9 - offset * 0.16);
+                            c.classList.toggle('is-front', isFront);
+                            c.setAttribute('aria-pressed', String(isFront));
+                            c.style.zIndex = String(count - offset);
+                            c.style.opacity = String(opacity);
+                            c.style.transform = reduced
+                                ? (isFront ? 'none' : `translateY(${offset * 8}px) scale(${scale})`)
+                                : `translate3d(${offset * 22 * dirSign}px, ${offset * 14}px, 0) scale(${scale}) rotate(${offset * 2.2 * dirSign}deg)`;
+                        });
+                        panelEl.setAttribute('aria-labelledby', `news-tab-${item.id}`);
+                        if (pillEl) pillEl.textContent = item.badge;
+                        titleEl.textContent = item.title;
+                        descEl.textContent = item.summary;
+                        if (tagsEl) tagsEl.innerHTML = item.tags.map(t => `<span>${t}</span>`).join('');
+                    }
+
+                    function resetTimer() {
+                        elapsed = 0;
+                        lastFrame = null;
+                        if (barEl) barEl.style.transform = 'scaleX(0)';
+                    }
+                    function selectIndex(idx) {
+                        resetTimer();
+                        activeIdx = ((idx % count) + count) % count;
+                        render();
+                    }
+                    const goNext = () => selectIndex(activeIdx + 1);
+                    const goPrev = () => selectIndex(activeIdx - 1);
+
+                    function canRun() {
+                        return count > 1 && !reduced && !isHovered && !isFocused && isInView && !document.hidden;
+                    }
+                    function tick(now) {
+                        rafId = 0;
+                        if (!canRun()) { lastFrame = null; return }
+                        if (lastFrame === null) lastFrame = now;
+                        elapsed += now - lastFrame;
+                        lastFrame = now;
+                        if (elapsed >= INTERVAL) {
+                            elapsed = 0;
+                            activeIdx = (activeIdx + 1) % count;
+                            render();
+                        }
+                        if (barEl) barEl.style.transform = `scaleX(${(elapsed / INTERVAL).toFixed(4)})`;
+                        rafId = requestAnimationFrame(tick);
+                    }
+                    function syncRun() {
+                        if (canRun()) { if (!rafId) rafId = requestAnimationFrame(tick) }
+                        else { if (rafId) { cancelAnimationFrame(rafId); rafId = 0 } lastFrame = null }
+                    }
+
+                    tabBtns.forEach(b => b.addEventListener('click', () => selectIndex(Number(b.dataset.idx))));
+                    deckCards.forEach(c => c.addEventListener('click', () => selectIndex(Number(c.dataset.idx))));
+                    if (prevBtn) prevBtn.addEventListener('click', goPrev);
+                    if (nextBtn) nextBtn.addEventListener('click', goNext);
+
+                    const onKey = e => {
+                        if (e.key === 'ArrowLeft') { e.preventDefault(); isRtl ? goNext() : goPrev() }
+                        else if (e.key === 'ArrowRight') { e.preventDefault(); isRtl ? goPrev() : goNext() }
+                    };
+                    if (tabsEl) tabsEl.addEventListener('keydown', onKey);
+                    stageEl.addEventListener('keydown', onKey);
+
+                    stageEl.addEventListener('touchstart', e => { touchStartX = e.touches[0]?.clientX ?? null }, { passive: true });
+                    stageEl.addEventListener('touchend', e => {
+                        if (touchStartX === null) return;
+                        const delta = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+                        touchStartX = null;
+                        if (Math.abs(delta) < 40) return;
+                        if (delta < 0) goNext(); else goPrev();
+                    }, { passive: true });
+
+                    [deckEl, panelEl].filter(Boolean).forEach(el => {
+                        el.addEventListener('mouseenter', () => { isHovered = true; syncRun() });
+                        el.addEventListener('mouseleave', () => { isHovered = false; syncRun() });
+                    });
+                    sec.addEventListener('focusin', () => { isFocused = true; syncRun() });
+                    sec.addEventListener('focusout', e => { if (!sec.contains(e.relatedTarget)) { isFocused = false; syncRun() } });
+                    document.addEventListener('visibilitychange', syncRun);
+                    if ('IntersectionObserver' in window) {
+                        new IntersectionObserver(([en]) => { isInView = en.isIntersecting; syncRun() }, { threshold: .35 }).observe(sec);
+                    } else { isInView = true; syncRun() }
+
+                    render();
                 }
             }
         </script>

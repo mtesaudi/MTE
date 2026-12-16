@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-mode="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Our Products — Modern Technologies Empowerment (MTE)</title>
+    <meta name="description" content="Explore MTE’s digital products: Fleet Management, Umrah Operations, Al-Musa’id Al-Raheeb AI Assistant, Super Qudurat, and Linguistic Empowerment.">
+    <link rel="alternate" hreflang="ar" href="../products.html">
+    <link rel="stylesheet" href="../assets/shared/page.css">
+    <link rel="stylesheet" href="../assets/footer/footer.css">
+</head>
+<body data-page="products">
+    <div id="mte-header"></div>
+
+    <section class="sub-hero">
+        <div class="wrap">
+            <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Our Products</span></nav>
+            <h1>Purpose-Built Products Ready to Empower Your Operations</h1>
+            <p class="lead">Specialized digital suites engineered by MTE to accelerate operations and elevate efficiency across logistics, Umrah hospitality, education, and applied AI.</p>
+            <div class="hero-pills" id="prod-pills"></div>
+        </div>
+    </section>
+
+    <section class="sec sec--tint">
+        <div class="wrap">
+            <div class="prod-list" id="prod-list"></div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="wrap">
+            <h2>Want a Live Demo or Custom Deployment?</h2>
+            <p>Book a walkthrough with our team to explore features and tailor any product to your exact operational needs.</p>
+            <div class="cta-actions">
+                <a class="btn" href="index.html#contact">Request a Demo →</a>
+                <a class="btn-outline" href="work.html">Browse Our Work</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="mte-footer"></div>
+    <script src="../assets/shared/data.js"></script>
+    <script src="../assets/shared/shell.js"></script>
+    <script>
+        (function () {
+            const pills = document.getElementById('prod-pills');
+            const listEl = document.getElementById('prod-list');
+            const items = (window.MTE_DATA && window.MTE_DATA.en.products) || [];
+            if (pills) pills.innerHTML = items.map(p => `<a class="hero-pill" href="#${p.id}">${p.title}</a>`).join('');
+            if (listEl) {
+                listEl.innerHTML = items.map(p => `
+                    <article class="prod-row" id="${p.id}">
+                        <div class="prod-art-box">
+                            ${p.image
+                                ? `<img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async">`
+                                : `<svg data-prod="${p.scene}" viewBox="0 0 320 190" role="img" aria-label="${p.title}"></svg>`}
+                        </div>
+                        <div class="prod-info">
+                            <h2>${p.title}</h2>
+                            <p>${p.desc}</p>
+                            <ul class="check-list">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+                            <div class="prod-actions">
+                                <a class="btn btn-navy" href="index.html#contact">Request Product Demo →</a>
+                            </div>
+                        </div>
+                    </article>`).join('');
+                listEl.querySelectorAll('svg[data-prod]').forEach(svg => {
+                    const fn = window.MTE_PROD_ART && window.MTE_PROD_ART[svg.dataset.prod];
+                    if (fn) fn(svg);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
+

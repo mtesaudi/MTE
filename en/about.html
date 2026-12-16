@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-mode="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>About Us — Modern Technologies Empowerment (MTE)</title>
+    <meta name="description" content="Learn about Modern Technologies Empowerment (MTE): our vision, mission, values, and six integrated technology practices in Saudi Arabia.">
+    <link rel="alternate" hreflang="ar" href="../about.html">
+    <link rel="stylesheet" href="../assets/shared/page.css">
+    <link rel="stylesheet" href="../assets/footer/footer.css">
+</head>
+<body data-page="about">
+    <div id="mte-header"></div>
+
+    <section class="sub-hero">
+        <div class="wrap">
+            <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>About Us</span></nav>
+            <h1>Your Technology Partner from Idea to Sustained Operations</h1>
+            <p class="lead">A Saudi technology solutions and services company empowering organizations and individuals to turn ideas into practical digital reality across six connected disciplines.</p>
+        </div>
+    </section>
+
+    <section class="sec">
+        <div class="wrap">
+            <div class="story-grid">
+                <div class="story-box">
+                    <div class="sec-kicker">Our Story &amp; Approach</div>
+                    <h2 class="sec-title">Engineering Technology That Delivers Real Impact</h2>
+                    <p>At Modern Technologies Empowerment (MTE), we believe meaningful digital transformation starts long before the first line of code — with a clear understanding of your operations, priorities, and users.</p>
+                    <p>We work alongside you as one team: aligning on scope and architecture first, prototyping and shipping in transparent increments we test together, and staying with you post-launch to monitor and evolve live performance.</p>
+                    <p>From national initiatives and institutional platforms to purpose-built digital products, our work aligns directly with Saudi Vision 2030 and the Year of AI 2026.</p>
+                </div>
+                <div class="story-visual">
+                    <img src="../assets/bg/about-bg.jpg" alt="Modern Technologies Empowerment workspace" loading="lazy" decoding="async">
+                    <div class="story-caption">Consulting, design, cloud engineering, and dependable operations under one roof.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec sec--tint">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="sec-kicker">Who We Are</div>
+                <h2 class="sec-title">Vision, Mission &amp; Values</h2>
+                <p class="sec-lead">The principles guiding our engineering and operational decisions in every engagement.</p>
+            </div>
+            <div class="vmv-grid">
+                <article class="vmv-card">
+                    <span class="vmv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                    <h3>Our Vision</h3>
+                    <p>To be Saudi Arabia’s most trusted technology partner for building practical digital platforms and products that generate measurable, lasting impact.</p>
+                </article>
+                <article class="vmv-card">
+                    <span class="vmv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg></span>
+                    <h3>Our Mission</h3>
+                    <p>To empower organizations and individuals with cohesive, dependable digital solutions through transparent collaboration from initial consulting through live operations.</p>
+                </article>
+                <article class="vmv-card">
+                    <span class="vmv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                    <h3>Our Values</h3>
+                    <p>True partnership and transparency, engineering rigor, security-first reliability, and practical innovation focused on outcomes over complexity.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="sec-kicker">What We Do</div>
+                <h2 class="sec-title">Six Integrated Practice Areas</h2>
+                <p class="sec-lead">Full-lifecycle capabilities covering every stage of your digital platform without vendor fragmentation.</p>
+            </div>
+            <div class="svc-grid" id="about-services"></div>
+        </div>
+    </section>
+
+    <section class="sec sec--tint">
+        <div class="wrap">
+            <div class="sec-head">
+                <div class="sec-kicker">At a Glance</div>
+                <h2 class="sec-title">Key Highlights</h2>
+            </div>
+            <div class="kpi-strip">
+                <div class="kpi-card"><strong>6</strong><span>Integrated Tech Practices</span></div>
+                <div class="kpi-card"><strong>5+</strong><span>Proprietary Digital Products</span></div>
+                <div class="kpi-card"><strong>100%</strong><span>Vision 2030 Digital Alignment</span></div>
+                <div class="kpi-card"><strong>24/7</strong><span>Ongoing Monitoring &amp; Support</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="wrap">
+            <h2>Have an Idea or Digital Challenge?</h2>
+            <p>Connect with our specialists to align on goals and architect the right solution for your organization.</p>
+            <div class="cta-actions">
+                <a class="btn" href="index.html#contact">Contact Us →</a>
+                <a class="btn-outline" href="work.html">Explore Our Work</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="mte-footer"></div>
+    <script src="../assets/shared/data.js"></script>
+    <script src="../assets/shared/shell.js"></script>
+    <script>
+        (function () {
+            const box = document.getElementById('about-services');
+            if (!box || !window.MTE_DATA) return;
+            box.innerHTML = window.MTE_DATA.en.services.map(s => `
+                <article class="svc-card">
+                    <h3>${s.title}</h3>
+                    <p>${s.desc}</p>
+                    <ul class="check-list">${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+                    <a class="card-link" href="index.html#contact">Request this service →</a>
+                </article>`).join('');
+        })();
+    </script>
+</body>
+</html>
+
