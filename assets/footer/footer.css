@@ -10,9 +10,11 @@
 .foot-mark .la{fill:#fff}.foot-mark .lb{fill:#dbe8ff}
 .foot-name{margin:0;color:#fff;font-weight:600;font-size:1.05rem}
 .foot-about{margin:4px 0 20px}
-.site-foot .foot-social{display:grid;grid-template-columns:repeat(4,40px);gap:10px}
+.site-foot .foot-social{display:grid;grid-template-columns:repeat(5,40px);gap:10px}
 .foot-social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #2b376b;background:rgb(255 255 255/.04);color:#dbe6ff;transition:background-color .2s,color .2s,transform .2s,border-color .2s}
 .foot-social svg{width:17px;height:17px;fill:currentColor}
+.site-foot .foot-email{display:inline-block;margin-top:14px;color:#dbe6ff;font-size:.95rem;font-weight:500;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate;transition:color .2s}
+.site-foot .foot-email:hover,.site-foot .foot-email:focus-visible{color:#22d3ee}
 .foot-social a:hover,.foot-social a:focus-visible{background:#22d3ee;border-color:#22d3ee;color:#08102c;transform:translateY(-3px)}
 .foot-col h2{margin:0 0 16px;color:#fff;font-size:1rem;font-weight:600;line-height:1.6}
 .foot-col li+li{margin-top:8px}
