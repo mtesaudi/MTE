@@ -3916,11 +3916,11 @@
                 const ENDPOINT = '';
                 const $ = id => document.getElementById(id), f = $('f'), boxes = [0, 1, 2, 3, 4, 5].map(i => $('s' + i)), art = document.querySelector('.ask');
                 /* small cube with the six service icons around it */
-                const hubAt = { x: 220, y: 205 }, spots = [[360, 128], [380, 268], [60, 268], [80, 128], [300, 64], [140, 64]], NS = 'http://www.w3.org/2000/svg';
+                const hubAt = { x: 220, y: 205 }, spots = [[376, 146], [358, 276], [82, 276], [64, 146], [288, 56], [152, 56]], NS = 'http://www.w3.org/2000/svg';
                 const nodes = spots.map(([x, y], i) => {
-                    const g = el('g', { class: 'node2' }, art), dx = (x - hubAt.x) / C, dy = (y - hubAt.y) * 2, a = (dy + dx) / 2, b = (dy - dx) / 2, n = x === hubAt.x ? 2 : 1, p = [[x, y]];
+                    const g = el('g', { class: 'node2' }, art), dx = (x - hubAt.x) / C, dy = (y - hubAt.y) * 2, a = (dy + dx) / 2, b = (dy - dx) / 2, n = y < 100 ? 2 : 1, steps = x > hubAt.x ? [[b / n, -C], [a / n, C]] : [[a / n, C], [b / n, -C]];
                     /* path runs from the service into the cube */
-                    const q = [[hubAt.x, hubAt.y]]; for (let k = 0; k < n; k++) [[a / n, C], [b / n, -C]].forEach(([len, ux]) => { const l = q[q.length - 1]; q.push([l[0] + len * ux, l[1] + len / 2]) });
+                    const q = [[hubAt.x, hubAt.y]]; for (let k = 0; k < n; k++) steps.forEach(([len, ux]) => { const l = q[q.length - 1]; q.push([l[0] + len * ux, l[1] + len / 2]) });
                     const d = 'M' + q.reverse().map(v => v.join(' ')).join('L'); el('path', { class: 'track', d }, g); el('path', { class: 'live', pathLength: 1, d }, g); return { g, d, x, y }
                 });
                 const front = el('g', {}, art);
