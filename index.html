@@ -631,25 +631,18 @@
             nav {
                 display: flex;
                 align-items: center;
-                gap: 2px;
-                padding: 4px;
-                border-radius: 999px;
-                background: rgb(255 255 255/.06);
-                border: 1px solid rgb(255 255 255/.08);
-                font-size: .9rem;
-                font-weight: 500;
-                transition: background-color .28s ease, border-color .28s ease
-            }
-
-            header.scrolled nav {
-                background: rgb(16 28 74/.04);
-                border-color: rgb(16 28 74/.06)
+                gap: 14px;
+                padding: 0;
+                background: transparent;
+                border: 0;
+                font-size: .92rem;
+                font-weight: 500
             }
 
             nav a {
                 color: rgb(238 242 255/.84);
                 text-decoration: none;
-                padding: 7px 14px;
+                padding: 8px 16px;
                 border-radius: 999px;
                 white-space: nowrap;
                 transition: color .2s ease, background-color .2s ease, box-shadow .2s ease
@@ -3384,6 +3377,29 @@
                 box-shadow: 0 20px 44px -28px rgb(10 17 46/.22)
             }
 
+            :root[data-mode="light"] .news-panel {
+                background:
+                    radial-gradient(ellipse 72% 62% at 12% 0%, rgb(34 211 238/.13), transparent 64%),
+                    linear-gradient(155deg, #edf3fc 0%, #dee9f9 100%);
+                border-color: #c4d5ef;
+                box-shadow: 0 22px 44px -26px rgb(16 28 74/.24), inset 0 1px 0 rgb(255 255 255/.78)
+            }
+
+            :root[data-mode="light"] .news-panel .news-arrow {
+                background: #ffffff;
+                border-color: #c4d4ee;
+                box-shadow: 0 2px 8px rgb(16 28 74/.08)
+            }
+
+            :root[data-mode="light"] .news-panel .news-arrow:hover {
+                border-color: var(--cyan);
+                color: var(--cyan)
+            }
+
+            :root[data-mode="light"] .news-panel .news-panel-desc {
+                color: #36446b
+            }
+
             .news-progress {
                 height: 3px;
                 width: 100%;
@@ -3569,7 +3585,7 @@
                 <div class="bar"><a class="brand-link" href="#top" aria-label="تمكين التقنيات الحديثة"><svg class="logo"
                             viewBox="45 525 1845 880"></svg></a>
                     <nav aria-label="التنقل الرئيسي"><a href="#about">من نحن</a><a href="#work">أعمالنا</a><a
-                            href="#products">منتجاتنا</a><a href="#how">كيف نعمل</a><a href="#partners">شركاؤنا</a><a href="#news">أخبارنا</a>
+                            href="#products">منتجاتنا</a><a href="#partners">شركاؤنا</a><a href="#news">أخبارنا</a>
                     </nav>
                     <div class="bar-actions"><button id="mode" type="button" hidden>☾ الوضع الداكن</button><a
                             class="lang-switch" href="en/index.html" lang="en" aria-label="English Version">EN</a><a
@@ -3581,7 +3597,7 @@
                 </div>
                 <div class="mobile-nav" id="mobile-nav" hidden>
                     <a href="#about">من نحن</a><a href="#work">أعمالنا</a><a href="#products">منتجاتنا</a><a
-                        href="#how">كيف نعمل</a><a href="#partners">شركاؤنا</a><a href="#news">أخبارنا</a><a href="en/index.html" lang="en">English
+                        href="#partners">شركاؤنا</a><a href="#news">أخبارنا</a><a href="en/index.html" lang="en">English
                         (EN)</a><a class="mobile-cta" href="#contact">تواصل معنا</a>
                 </div>
             </header>
@@ -4357,7 +4373,7 @@
                 updateHdr();
 
                 if ('IntersectionObserver' in window) {
-                    const tracked = ['about', 'work', 'products', 'how', 'partners', 'news']
+                    const tracked = ['about', 'work', 'products', 'partners', 'news']
                         .map(id => document.getElementById(id)).filter(Boolean);
                     const spy = new IntersectionObserver(entries => {
                         entries.forEach(en => {
@@ -5047,26 +5063,26 @@
                 const NEWS = [
                     {
                         id: 'news-1',
-                        tab: 'إطلاق منصة جديدة',
+                        tab: 'المنصات الرقمية',
                         badge: 'أخبار تقنية • 01',
-                        title: 'لوريم إيبسوم: إطلاق منظومة رقمية جديدة لتمكين الجهات',
-                        summary: 'لوريم إيبسوم دولور سيت أميت، نص تجريبي مؤقت يوضح شكل وتنسيق تفاصيل الخبر في هذه المساحة، ويمكن استبداله لاحقاً بتفاصيل الخبر الفعلي والإنجازات التقنية للشركة.',
+                        title: 'تطوير منظومات ومنصات رقمية متكاملة لتمكين الجهات',
+                        summary: 'تواصل تمكين التقنيات الحديثة بناء منصات ويب وبوابات مؤسسية مخصصة تربط العمليات اليومية بلوحات متابعة لحظية وتجربة مستخدم عالية الكفاءة.',
                         tags: ['التحول الرقمي', 'تطوير البرمجيات', 'تجربة المستخدم'],
                         metaLabel: 'التاريخ والموقع: ',
-                        metaValue: 'لوريم إيبسوم — الرياض، المملكة العربية السعودية • 2026',
+                        metaValue: 'الرياض، المملكة العربية السعودية • 2026',
                         image: 'assets/bg/svc-software.jpg',
                         iconPath: 'M4 5h16v11H4zM8 20h8M12 16v4',
                         href: '#contact'
                     },
                     {
                         id: 'news-2',
-                        tab: 'شراكة استراتيجية',
-                        badge: 'شراكات • 02',
-                        title: 'لوريم إيبسوم: توقيع شراكة تقنية لتوسيع الحلول السحابية',
-                        summary: 'لوريم إيبسوم دولور سيت أميت، كونسيكتيتور أديبيسكينغ إيليت. نص تجريبي مؤقت يستعرض تفاصيل الشراكة الجديدة وأثرها في رفع كفاءة البنية التحتية والخدمات الرقمية.',
-                        tags: ['الحوسبة السحابية', 'شراكات استراتيجية', 'البنية التحتية'],
+                        tab: 'الحلول السحابية',
+                        badge: 'البنية التحتية • 02',
+                        title: 'توسيع قدرات البنية السحابية والتكامل التقني للمنشآت',
+                        summary: 'حلول سحابية مرنة وبنية تحتية مترابطة تمنح المنشآت جاهزية عالية في أوقات الذروة، مع نسخ احتياطي مستمر وكفاءة أفضل في تكاليف التشغيل.',
+                        tags: ['الحوسبة السحابية', 'تكامل الأنظمة', 'البنية التحتية'],
                         metaLabel: 'التاريخ والموقع: ',
-                        metaValue: 'لوريم إيبسوم — المملكة العربية السعودية • 2026',
+                        metaValue: 'المملكة العربية السعودية • 2026',
                         image: 'assets/bg/svc-cloud.jpg',
                         iconPath: 'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z',
                         href: '#contact'
@@ -5075,24 +5091,24 @@
                         id: 'news-3',
                         tab: 'الذكاء الاصطناعي',
                         badge: 'ابتكار • 03',
-                        title: 'لوريم إيبسوم: مبادرة جديدة لتوظيف الذكاء الاصطناعي في الأعمال',
-                        summary: 'لوريم إيبسوم دولور سيت أميت، نص تجريبي يوضح كيفية عرض أخبار الذكاء الاصطناعي والأتمتة الذكية ضمن واجهة تفاعلية حديثة ومتناسقة مع هوية الموقع.',
+                        title: 'توظيف الذكاء الاصطناعي والأتمتة الذكية في خدمة الأعمال والأفراد',
+                        summary: 'تزامناً مع عام الذكاء الاصطناعي 2026، نطوّر مساعدين أذكياء عبر واتساب والقنوات الرقمية وأدوات أتمتة عملية تسرّع الإنجاز وتدعم اتخاذ القرار.',
                         tags: ['الذكاء الاصطناعي', 'أتمتة العمليات', 'تحليل البيانات'],
                         metaLabel: 'التاريخ والموقع: ',
-                        metaValue: 'لوريم إيبسوم — عام الذكاء الاصطناعي • 2026',
+                        metaValue: 'عام الذكاء الاصطناعي • 2026',
                         image: 'assets/bg/services-bg.jpg',
                         iconPath: 'M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 7h10v10H7z',
                         href: '#contact'
                     },
                     {
                         id: 'news-4',
-                        tab: 'فعاليات ومعارض',
-                        badge: 'فعاليات • 04',
-                        title: 'لوريم إيبسوم: مشاركة الشركة في ملتقى الابتكار التقني',
-                        summary: 'لوريم إيبسوم دولور سيت أميت، نص تجريبي مؤقت لتغطية مشاركات تمكين التقنيات الحديثة في المؤتمرات والملتقيات التقنية واستعراض أحدث المنتجات والحلول.',
-                        tags: ['معارض تقنية', 'الأمن السيبراني', 'الاستشارات'],
+                        tab: 'الاستشارات والأمن',
+                        badge: 'حوكمة وأمان • 04',
+                        title: 'منهجية متكاملة للاستشارات التقنية والأمن السيبراني منذ اليوم الأول',
+                        summary: 'نرافق الجهات من تحليل الوضع الراهن ورسم خارطة الطريق الرقمية حتى تحصين الأنظمة ومواءمتها مع ضوابط الأمن السيبراني الوطنية.',
+                        tags: ['الأمن السيبراني', 'الاستشارات التقنية', 'حوكمة الأنظمة'],
                         metaLabel: 'التاريخ والموقع: ',
-                        metaValue: 'لوريم إيبسوم — مركز المعارض والمؤتمرات • 2026',
+                        metaValue: 'المملكة العربية السعودية • 2026',
                         image: 'assets/bg/svc-consulting.jpg',
                         iconPath: 'M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z',
                         href: '#contact'

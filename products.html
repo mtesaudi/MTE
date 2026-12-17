@@ -6,6 +6,7 @@
     <title>منتجاتنا — تمكين التقنيات الحديثة (MTE)</title>
     <meta name="description" content="استكشف منتجات تمكين التقنيات الحديثة الرقمية: إدارة الأسطول، عمليات العمرة، المساعد الرهيب، سوبر قدرات، ومبادرة التمكين اللغوي.">
     <link rel="alternate" hreflang="en" href="en/products.html">
+    <link rel="preload" as="image" href="assets/bg/hero-products.jpg" fetchpriority="high">
     <link rel="stylesheet" href="assets/shared/page.css">
     <link rel="stylesheet" href="assets/footer/footer.css">
 </head>
@@ -14,10 +15,8 @@
 
     <section class="sub-hero">
         <div class="wrap">
-            <nav class="crumb" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span>/</span><span>منتجاتنا</span></nav>
             <h1>منتجات مبتكرة جاهزة لتمكين أعمالك</h1>
             <p class="lead">حلول ومنصات رقمية متخصصة طوّرناها بعناية لتسريع التشغيل ورفع الكفاءة في قطاعات النقل، العمرة، التعليم، وخدمات الأفراد بالذكاء الاصطناعي.</p>
-            <div class="hero-pills" id="prod-pills"></div>
         </div>
     </section>
 
@@ -43,10 +42,8 @@
     <script src="assets/shared/shell.js"></script>
     <script>
         (function () {
-            const pills = document.getElementById('prod-pills');
             const listEl = document.getElementById('prod-list');
             const items = (window.MTE_DATA && window.MTE_DATA.ar.products) || [];
-            if (pills) pills.innerHTML = items.map(p => `<a class="hero-pill" href="#${p.id}">${p.title}</a>`).join('');
             if (listEl) {
                 listEl.innerHTML = items.map(p => `
                     <article class="prod-row" id="${p.id}">

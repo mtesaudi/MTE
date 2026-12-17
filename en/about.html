@@ -6,6 +6,7 @@
     <title>About Us — Modern Technologies Empowerment (MTE)</title>
     <meta name="description" content="Learn about Modern Technologies Empowerment (MTE): our vision, mission, values, and six integrated technology practices in Saudi Arabia.">
     <link rel="alternate" hreflang="ar" href="../about.html">
+    <link rel="preload" as="image" href="../assets/bg/hero-about.jpg" fetchpriority="high">
     <link rel="stylesheet" href="../assets/shared/page.css">
     <link rel="stylesheet" href="../assets/footer/footer.css">
 </head>
@@ -14,7 +15,6 @@
 
     <section class="sub-hero">
         <div class="wrap">
-            <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>About Us</span></nav>
             <h1>Your Technology Partner from Idea to Sustained Operations</h1>
             <p class="lead">A Saudi technology solutions and services company empowering organizations and individuals to turn ideas into practical digital reality across six connected disciplines.</p>
         </div>
@@ -32,7 +32,6 @@
                 </div>
                 <div class="story-visual">
                     <img src="../assets/bg/about-bg.jpg" alt="Modern Technologies Empowerment workspace" loading="lazy" decoding="async">
-                    <div class="story-caption">Consulting, design, cloud engineering, and dependable operations under one roof.</div>
                 </div>
             </div>
         </div>
@@ -46,20 +45,32 @@
                 <p class="sec-lead">The principles guiding our engineering and operational decisions in every engagement.</p>
             </div>
             <div class="vmv-grid">
-                <article class="vmv-card">
-                    <span class="vmv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
-                    <h3>Our Vision</h3>
-                    <p>To be Saudi Arabia’s most trusted technology partner for building practical digital platforms and products that generate measurable, lasting impact.</p>
+                <article class="vmv-card vmv-card--media">
+                    <div class="vmv-media">
+                        <img src="../assets/bg/vmv-vision.jpg" alt="Modern Saudi city skyline at dusk" width="960" height="436" loading="lazy" decoding="async">
+                    </div>
+                    <div class="vmv-body">
+                        <h3>Our Vision</h3>
+                        <p>To be Saudi Arabia’s most trusted technology partner for building practical digital platforms and products that generate measurable, lasting impact.</p>
+                    </div>
                 </article>
-                <article class="vmv-card">
-                    <span class="vmv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg></span>
-                    <h3>Our Mission</h3>
-                    <p>To empower organizations and individuals with cohesive, dependable digital solutions through transparent collaboration from initial consulting through live operations.</p>
+                <article class="vmv-card vmv-card--media">
+                    <div class="vmv-media">
+                        <img src="../assets/bg/vmv-mission.jpg" alt="Engineers and technology consultants collaborating around a screen and whiteboard" width="960" height="436" loading="lazy" decoding="async">
+                    </div>
+                    <div class="vmv-body">
+                        <h3>Our Mission</h3>
+                        <p>To empower organizations and individuals with cohesive, dependable digital solutions through transparent collaboration from initial consulting through live operations.</p>
+                    </div>
                 </article>
-                <article class="vmv-card">
-                    <span class="vmv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
-                    <h3>Our Values</h3>
-                    <p>True partnership and transparency, engineering rigor, security-first reliability, and practical innovation focused on outcomes over complexity.</p>
+                <article class="vmv-card vmv-card--media">
+                    <div class="vmv-media">
+                        <img src="../assets/bg/vmv-values.jpg" alt="Close-up of hands working with precision on a minimalist engineering keyboard" width="960" height="436" loading="lazy" decoding="async">
+                    </div>
+                    <div class="vmv-body">
+                        <h3>Our Values</h3>
+                        <p>True partnership and transparency, engineering rigor, security-first reliability, and practical innovation focused on outcomes over complexity.</p>
+                    </div>
                 </article>
             </div>
         </div>
@@ -72,11 +83,11 @@
                 <h2 class="sec-title">Six Integrated Practice Areas</h2>
                 <p class="sec-lead">Full-lifecycle capabilities covering every stage of your digital platform without vendor fragmentation.</p>
             </div>
-            <div class="svc-grid" id="about-services"></div>
+            <div class="svc-explorer" id="about-services"></div>
         </div>
     </section>
 
-    <section class="sec sec--tint">
+    <section class="sec sec--tint" hidden>
         <div class="wrap">
             <div class="sec-head">
                 <div class="sec-kicker">At a Glance</div>
@@ -108,14 +119,11 @@
     <script>
         (function () {
             const box = document.getElementById('about-services');
-            if (!box || !window.MTE_DATA) return;
-            box.innerHTML = window.MTE_DATA.en.services.map(s => `
-                <article class="svc-card">
-                    <h3>${s.title}</h3>
-                    <p>${s.desc}</p>
-                    <ul class="check-list">${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-                    <a class="card-link" href="index.html#contact">Request this service →</a>
-                </article>`).join('');
+            if (!box || !window.MTE_DATA || !window.MTE_RENDER_SERVICES) return;
+            window.MTE_RENDER_SERVICES(box, window.MTE_DATA.en.services, {
+                ctaLabel: 'Request this service →',
+                ctaHref: 'index.html#contact'
+            });
         })();
     </script>
 </body>

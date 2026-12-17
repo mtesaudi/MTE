@@ -19,10 +19,10 @@
 .foot-col h2{margin:0 0 16px;color:#fff;font-size:1rem;font-weight:600;line-height:1.6}
 .foot-col li+li{margin-top:8px}
 .foot-col a{transition:color .2s}
-.foot-col a:hover{color:#22d3ee}
+.foot-col a:not(.foot-btn):hover{color:#22d3ee}
 .foot-cta p{margin:0 0 18px}
 .site-foot .foot-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 24px;border-radius:999px;background:linear-gradient(135deg,#22d3ee 0%,#38bdf8 100%);color:#06122e;font-weight:700;box-shadow:0 4px 16px rgb(34 211 238/.28);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-.site-foot .foot-btn:hover{transform:translateY(-1px);background:linear-gradient(135deg,#4ae1f7 0%,#56ccf9 100%);box-shadow:0 8px 24px rgb(34 211 238/.42)}
+.site-foot .foot-btn:hover,.site-foot .foot-btn:focus-visible{color:#06122e;transform:translateY(-1px);background:linear-gradient(135deg,#4ae1f7 0%,#56ccf9 100%);box-shadow:0 8px 24px rgb(34 211 238/.42)}
 .site-foot a:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
 .foot-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:32px;padding:18px 0;border-block:1px solid #1d2859}
 .foot-badges{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0;padding:0;border:0}

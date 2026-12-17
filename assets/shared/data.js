@@ -3,31 +3,37 @@ window.MTE_DATA = {
     ar: {
         services: [
             {
+                id: 'software',
                 title: 'تطوير البرمجيات المخصصة',
                 desc: 'نصمم ونبني منصات ويب وتطبيقات أعمال مخصصة تناسب طبيعة عملياتك وتتكامل مع أنظمتك الحالية.',
                 bullets: ['منصات مؤسسية وتطبيقات ويب متكاملة', 'بوابات مستفيدين ولوحات تحكم لحظية', 'تجربة مستخدم مصممة للوضوح والسرعة', 'قابلية توسع وصيانة طويلة الأمد']
             },
             {
+                id: 'it',
                 title: 'حلول ومنتجات تقنية المعلومات',
                 desc: 'نوفّر البنية التحتية الرقمية ونربط أنظمتك المتفرقة لتعمل كمنظومة واحدة آمنة ومستقرة.',
                 bullets: ['تكامل الأنظمة وواجهات الربط البرمجي (APIs)', 'تجهيز البنية التحتية والشبكات المؤسسية', 'أتمتة تدفق البيانات بين الإدارات', 'دعم تشغيلي ومراقبة استمرارية الأعمال']
             },
             {
+                id: 'consulting',
                 title: 'الاستشارات التقنية والتحول الرقمي',
                 desc: 'نشاركك التخطيط قبل التنفيذ لتحويل التحديات والأفكار إلى خارطة طريق عملية وميزانية واضحة.',
                 bullets: ['تحليل الوضع الراهن وتحديد الفجوات التقنية', 'تصميم المعمارية الرقمية واختيار الحل الأنسب', 'إعداد نطاق العمل وخطة الإطلاق المرحلي', 'حوكمة المشاريع وضمان جودة التنفيذ']
             },
             {
+                id: 'cloud',
                 title: 'الخدمات السحابية',
                 desc: 'ننقل أنظمتك إلى بيئة سحابية مرنة تتحمل ذروات الطلب وتخفض تكاليف التشغيل والتوقف.',
                 bullets: ['ترحيل الأنظمة والبيانات إلى السحابة بأمان', 'معمارية مرنة تتوسع تلقائياً مع النمو', 'نسخ احتياطي واستعادة سريعة للكوارث', 'تحسين الأداء وإدارة التكلفة السحابية']
             },
             {
+                id: 'ai',
                 title: 'الذكاء الاصطناعي والأتمتة',
                 desc: 'نطبّق حلول الذكاء الاصطناعي العملية لأتمتة المهام اليومية واستخلاص رؤى فورية من بياناتك.',
                 bullets: ['مساعدون أذكياء عبر واتساب والقنوات الرقمية', 'أتمتة المهام المتكررة وتقارير الأداء الذكية', 'تحليل البيانات لدعم اتخاذ القرار', 'دمج نماذج الذكاء الاصطناعي داخل أنظمتك']
             },
             {
+                id: 'cyber',
                 title: 'الأمن السيبراني',
                 desc: 'نقيّم أنظمتك ونحصّنها ونراقبها باستمرار لحماية بياناتك وموثوقية منصاتك أمام التهديدات المتجددة.',
                 bullets: ['تقييم الثغرات وتحصين التطبيقات والخوادم', 'حماية البيانات وإدارة الصلاحيات والوصول', 'مراقبة أمنية واستجابة سريعة للحوادث', 'المواءمة مع ضوابط الأمن السيبراني الوطنية']
@@ -132,55 +138,52 @@ window.MTE_DATA = {
                 projectLabel: 'استعرض عمل منصة قمم العلوم ←'
             }
         ],
-        sectors: [
-            { title: 'الجهات الحكومية', desc: 'بناء منصات ومبادرات وطنية موثوقة متوافقة مع مستهدفات التحول الرقمي ورؤية السعودية 2030.' },
-            { title: 'الشركات والقطاع الخاص', desc: 'أنظمة تشغيلية مخصصة وحلول سحابية وذكاء اصطناعي لرفع الكفاءة وتسريع نمو الأعمال.' },
-            { title: 'التعليم والتدريب', desc: 'منصات تعليمية وتدريبية تفاعلية وإدارة دفعات ومجتمعات تعلم رقمية عالية الجاهزية.' },
-            { title: 'الضيافة وخدمة ضيوف الرحمن', desc: 'حلول متخصصة لعمليات العمرة والتفويج والتدريب اللغوي وتجربة المستفيدين.' }
-        ],
         news: [
             {
                 id: 'news-1',
                 date: '2026',
-                title: 'لوريم إيبسوم: إطلاق منظومة رقمية جديدة لتمكين الجهات',
-                summary: 'لوريم إيبسوم دولور سيت أميت، نص تجريبي مؤقت يوضح شكل وتنسيق تفاصيل الخبر في هذه المساحة، ويمكن استبداله لاحقاً بتفاصيل الخبر الفعلي والإنجازات التقنية للشركة.',
+                title: 'تطوير منظومات ومنصات رقمية متكاملة لتمكين الجهات',
+                summary: 'تواصل تمكين التقنيات الحديثة بناء منصات ويب وبوابات مؤسسية مخصصة تربط العمليات اليومية بلوحات متابعة لحظية وتجربة مستخدم عالية الكفاءة.',
                 body: [
-                    'لوريم إيبسوم دولور سيت أميت، كونسيكتيتور أديبيسكينغ إيليت. هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، حيث يمكنك كتابة تفاصيل الخبر الصحفي كاملة دون تقييد مساحة الصفحة الرئيسية.',
-                    'تم تصميم هذه الصفحة لتمنح كل خبر مساحة قراءة مريحة وواضحة، مع صورة رئيسية كاملة وإمكانية مشاركة رابط الخبر مباشرة عبر الشبكات الاجتماعية مثل لينكدإن وإكس.',
-                    'لوريم إيبسوم دولور سيت أميت، يمكنك تعديل محتوى هذا الخبر أو إضافة أخبار جديدة بسهولة من ملف البيانات الموحد assets/shared/data.js.'
+                    'تواصل شركة تمكين التقنيات الحديثة (MTE) تطوير منصات وبوابات رقمية مصممة خصيصاً لطبيعة عمل الجهات الحكومية وشركات القطاع الخاص، بما يتيح أتمتة الإجراءات ورفع جودة الخدمات المقدمة للمستفيدين.',
+                    'وتعتمد منهجيتنا الهندسية على فهم سير العمل الفعلي قبل كتابة السطر الأول من الكود، مع بناء واجهات واضحة ولوحات تقارير لحظية وتكامل سلس مع الأنظمة القائمة عبر واجهات برمجية آمنة.',
+                    'وتعكس مشاريعنا القائمة في قطاعات التعليم والتدريب وخدمة ضيوف الرحمن وإدارة العمليات التزامنا بتقديم حلول عملية قابلة للتوسع ومستدامة التشغيل.'
                 ],
                 image: 'assets/bg/svc-software.jpg'
             },
             {
                 id: 'news-2',
                 date: '2026',
-                title: 'لوريم إيبسوم: توقيع شراكة تقنية لتوسيع الحلول السحابية',
-                summary: 'لوريم إيبسوم دولور سيت أميت، كونسيكتيتور أديبيسكينغ إيليت. نص تجريبي مؤقت يستعرض تفاصيل الشراكة الجديدة وأثرها في رفع كفاءة البنية التحتية والخدمات الرقمية.',
+                title: 'توسيع قدرات البنية السحابية والتكامل التقني للمنشآت',
+                summary: 'حلول سحابية مرنة وبنية تحتية مترابطة تمنح المنشآت جاهزية عالية في أوقات الذروة، مع نسخ احتياطي مستمر وكفاءة أفضل في تكاليف التشغيل.',
                 body: [
-                    'لوريم إيبسوم دولور سيت أميت، نص تجريبي يوضح عرض تفاصيل الشراكات الاستراتيجية والاتفاقيات التقنية التي تبرمها تمكين التقنيات الحديثة مع الجهات والشركات.',
-                    'يتيح التصميم الموحّد إبراز أهداف الشراكة ونطاق العمل والمخرجات المتوقعة بصورة مؤسسية مرتبة وواضحة للزوار والشركاء.'
+                    'مع تسارع التحول الرقمي وتزايد الاعتماد على الخدمات الإلكترونية على مدار الساعة، توسّع تمكين التقنيات الحديثة خدماتها في الترحيل السحابي وبناء المعماريات المرنة القادرة على التوسع التلقائي عند ذروات الاستخدام.',
+                    'وتشمل المنظومة ربط الأنظمة المتفرقة عبر بوابات تكامل موثوقة، وتطبيق سياسات النسخ الاحتياطي والاستعادة السريعة للكوارث، إلى جانب تحسين الأداء وإدارة التكلفة السحابية بكفاءة واضحة.',
+                    'ويعمل فريقنا جنباً إلى جنب مع فرق تقنية المعلومات لدى العملاء لضمان انتقال آمن ومستقر دون تعطيل استمرارية الأعمال.'
                 ],
                 image: 'assets/bg/svc-cloud.jpg'
             },
             {
                 id: 'news-3',
                 date: '2026',
-                title: 'لوريم إيبسوم: مبادرة جديدة لتوظيف الذكاء الاصطناعي في الأعمال',
-                summary: 'لوريم إيبسوم دولور سيت أميت، نص تجريبي يوضح كيفية عرض أخبار الذكاء الاصطناعي والأتمتة الذكية ضمن واجهة تفاعلية حديثة ومتناسقة مع هوية الموقع.',
+                title: 'توظيف الذكاء الاصطناعي والأتمتة الذكية في خدمة الأعمال والأفراد',
+                summary: 'تزامناً مع عام الذكاء الاصطناعي 2026، نطوّر مساعدين أذكياء عبر واتساب والقنوات الرقمية وأدوات أتمتة عملية تسرّع الإنجاز وتدعم اتخاذ القرار.',
                 body: [
-                    'لوريم إيبسوم دولور سيت أميت، تزامناً مع عام الذكاء الاصطناعي 2026، يمكنك استعراض مبادرات الشركة ومنتجاتها المعتمدة على الذكاء الاصطناعي بالتفصيل في هذه المساحة.',
-                    'تشمل المساحة إمكانية إضافة عدة فقرات، اقتباسات، أو نتائج ومؤشرات أداء لكل مبادرة فور جاهزيتها.'
+                    'مواكبةً لعام الذكاء الاصطناعي 2026، تركّز تمكين التقنيات الحديثة على تحويل تقنيات الذكاء الاصطناعي من مفاهيم نظرية إلى أدوات عملية ملموسة ترفع كفاءة الفرق وتختصر الوقت في المهام المتكررة.',
+                    'ويبرز ضمن منتجاتنا «المساعد الرهيب» الذي يقدّم تجربة محادثة طبيعية باللغة العربية مباشرة عبر واتساب، إلى جانب حلول أتمتة التقارير وتحليل البيانات ودمج نماذج الذكاء الاصطناعي داخل أنظمة المنشآت.',
+                    'ونحرص في كل تطبيق ذكي على موثوقية المخرجات وحماية خصوصية البيانات ومواءمة الحلول مع الاحتياج التشغيلي الحقيقي للعميل.'
                 ],
                 image: 'assets/bg/services-bg.jpg'
             },
             {
                 id: 'news-4',
                 date: '2026',
-                title: 'لوريم إيبسوم: مشاركة الشركة في ملتقى الابتكار التقني',
-                summary: 'لوريم إيبسوم دولور سيت أميت، نص تجريبي مؤقت لتغطية مشاركات تمكين التقنيات الحديثة في المؤتمرات والملتقيات التقنية واستعراض أحدث المنتجات والحلول.',
+                title: 'منهجية متكاملة للاستشارات التقنية والأمن السيبراني منذ اليوم الأول',
+                summary: 'نرافق الجهات من تحليل الوضع الراهن ورسم خارطة الطريق الرقمية حتى تحصين الأنظمة ومواءمتها مع ضوابط الأمن السيبراني الوطنية.',
                 body: [
-                    'لوريم إيبسوم دولور سيت أميت، مساحة مخصصة لتوثيق حضور تمكين التقنيات الحديثة في المؤتمرات والملتقيات التقنية داخل المملكة وخارجها.',
-                    'يمكنك استبدال الصورة والفقرات بتغطية الفعالية الفعلية وأبرز اللقاءات والمنتجات التي تم استعراضها في الجناح.'
+                    'يبدأ نجاح أي مشروع رقمي بقرارات معمارية وأمنية سليمة قبل بدء التنفيذ؛ لذلك توفّر تمكين التقنيات الحديثة جلسات استشارية عملية لتحليل الوضع الراهن وتحديد الفجوات وبناء خارطة طريق مرحلية واضحة.',
+                    'وبالتوازي مع التخطيط والتطوير، يطبّق فريق الأمن السيبراني اختبارات تقييم الثغرات وتحصين التطبيقات والخوادم وإدارة الصلاحيات، بما يضمن موثوقية المنصات ومواءمتها مع الضوابط الوطنية المعتمدة.',
+                    'ويمنح هذا التكامل بين الاستشارة والتنفيذ والحماية عملاءنا شريكاً تقنياً واحداً يواكب نموهم بثقة واستدامة.'
                 ],
                 image: 'assets/bg/svc-consulting.jpg'
             }
@@ -189,31 +192,37 @@ window.MTE_DATA = {
     en: {
         services: [
             {
+                id: 'software',
                 title: 'Custom Software Engineering',
                 desc: 'We architect and build tailored web platforms and business applications engineered around your workflows.',
                 bullets: ['Enterprise web platforms and operational portals', 'Real-time management dashboards and reporting', 'Clean UX engineered for clarity and speed', 'Maintainable, scalable long-term architecture']
             },
             {
+                id: 'it',
                 title: 'IT Solutions & Integration',
                 desc: 'We connect fragmented tools and supply dependable digital infrastructure so your systems work as one.',
                 bullets: ['System integration and reliable API gateways', 'Enterprise infrastructure and network setup', 'Automated cross-department data flow', 'Ongoing operations and reliability support']
             },
             {
+                id: 'consulting',
                 title: 'Technology Consulting',
                 desc: 'We partner with you before a single line of code is written to turn goals into a clear, practical roadmap.',
                 bullets: ['Current-state assessment and gap analysis', 'Solution architecture and technology selection', 'Clear scope definition and phased delivery plans', 'Technical governance and quality assurance']
             },
             {
+                id: 'cloud',
                 title: 'Cloud Services',
                 desc: 'We migrate and operate your platforms on elastic cloud infrastructure built to handle growth smoothly.',
                 bullets: ['Secure cloud migration with minimal downtime', 'Auto-scaling architecture for peak traffic', 'Automated backups and disaster recovery', 'Performance tuning and cloud cost optimization']
             },
             {
+                id: 'ai',
                 title: 'Artificial Intelligence & Automation',
                 desc: 'We deploy practical AI capabilities to automate repetitive workflows and turn data into instant insight.',
                 bullets: ['Intelligent WhatsApp and digital assistants', 'Workflow automation and smart reporting', 'Actionable analytics for faster decisions', 'Seamless AI integration inside existing tools']
             },
             {
+                id: 'cyber',
                 title: 'Cyber Security',
                 desc: 'We assess, harden, and monitor your systems continuously to safeguard data and platform uptime.',
                 bullets: ['Vulnerability assessments and application hardening', 'Data protection and access control governance', 'Security monitoring and rapid incident response', 'Alignment with national cybersecurity standards']
@@ -318,55 +327,52 @@ window.MTE_DATA = {
                 projectLabel: 'View Qimam Al-Ulum Case Study →'
             }
         ],
-        sectors: [
-            { title: 'Government & Public Sector', desc: 'Dependable national platforms and digital transformation initiatives aligned with Saudi Vision 2030.' },
-            { title: 'Enterprise & Private Sector', desc: 'Custom operational systems, cloud modernization, and applied AI designed for measurable ROI.' },
-            { title: 'Education & Training', desc: 'Interactive learning platforms, cohort administration, and safe peer-to-peer digital communities.' },
-            { title: 'Hospitality & Pilgrim Services', desc: 'Specialized Umrah operations, dispatching, multilingual training, and guest experience systems.' }
-        ],
         news: [
             {
                 id: 'news-1',
                 date: '2026',
-                title: 'Lorem Ipsum: Launching Our Next-Generation Enterprise Platform',
-                summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Replace this placeholder text with your real announcement.',
+                title: 'Building Integrated Digital Platforms for Modern Organizations',
+                summary: 'MTE continues to engineer tailored web platforms and operational portals that unify everyday workflows with real-time dashboards and seamless user experiences.',
                 body: [
-                    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-                    'This dedicated newsroom gives every announcement full reading space without crowding the main landing page, including deep links you can share directly on LinkedIn or X.',
-                    'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Update or add stories anytime inside assets/shared/data.js.'
+                    'Modern Technologies Empowerment (MTE) continues to architect and deliver purpose-built digital platforms and portals for public entities and private enterprises across the Kingdom, streamlining complex workflows and elevating beneficiary experiences.',
+                    'Our engineering approach begins with a deep assessment of operational needs before writing the first line of code—combining intuitive interfaces, real-time executive dashboards, and secure API integrations with existing infrastructure.',
+                    'Across education, language empowerment, hospitality, and fleet operations, our platforms are built for long-term reliability, maintainability, and smooth scalability.'
                 ],
                 image: '../assets/bg/svc-software.jpg'
             },
             {
                 id: 'news-2',
                 date: '2026',
-                title: 'Lorem Ipsum: New Strategic Alliance for Scalable Cloud Solutions',
-                summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+                title: 'Expanding Cloud Modernization & Enterprise Integration Capabilities',
+                summary: 'Elastic cloud architectures and connected infrastructure helping organizations handle peak demand smoothly with continuous backups and optimized operating costs.',
                 body: [
-                    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. This placeholder space is ready for strategic alliance announcements, MOUs, and enterprise partnership stories.',
-                    'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
+                    'As round-the-clock digital services become mission-critical across Saudi Arabia, MTE is expanding its cloud migration, auto-scaling architecture, and enterprise integration practices to keep client platforms fast and resilient.',
+                    'Our capabilities span secure system-to-system API integration, automated backups and disaster recovery, proactive uptime monitoring, and ongoing cloud cost optimization.',
+                    'By working closely alongside internal IT teams, we ensure smooth transitions to modern cloud environments with minimal disruption to live operations.'
                 ],
                 image: '../assets/bg/svc-cloud.jpg'
             },
             {
                 id: 'news-3',
                 date: '2026',
-                title: 'Lorem Ipsum: Applied AI Initiative to Accelerate Digital Operations',
-                summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                title: 'Applying Practical AI & Smart Automation Across Operations',
+                summary: 'Aligned with the Year of AI 2026, MTE builds conversational WhatsApp assistants and workflow automation solutions that accelerate execution and sharpen decision-making.',
                 body: [
-                    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Highlight MTE’s applied AI launches, research milestones, and Year of AI 2026 initiatives with rich multi-paragraph coverage.',
-                    'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.'
+                    'In alignment with Saudi Arabia’s Year of AI 2026, MTE focuses on turning artificial intelligence into practical, measurable tools that remove repetitive bottlenecks and deliver real-time insight.',
+                    'Our work includes Al-Musa’id Al-Raheeb—an intelligent Arabic conversational assistant operating directly over WhatsApp—alongside automated reporting pipelines, predictive analytics, and seamless AI integration within existing enterprise systems.',
+                    'Every deployment prioritizes data privacy, response reliability, and clear operational value tailored to each organization’s goals.'
                 ],
                 image: '../assets/bg/services-bg.jpg'
             },
             {
                 id: 'news-4',
                 date: '2026',
-                title: 'Lorem Ipsum: MTE Showcases Enterprise Solutions at Tech Summit',
-                summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                title: 'End-to-End Tech Consulting & Security-First Engineering',
+                summary: 'We partner with organizations from current-state assessment and digital roadmaps through application hardening and alignment with national cybersecurity standards.',
                 body: [
-                    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Use this template to cover exhibitions, conferences, keynote sessions, and live demos hosted by MTE.',
-                    'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.'
+                    'Lasting digital transformation begins with sound architectural and governance decisions before development starts. MTE’s consulting practice helps leadership evaluate current systems, identify gaps, and establish clear phased delivery roadmaps.',
+                    'In parallel, our cybersecurity specialists conduct vulnerability assessments, harden applications and infrastructure, and implement robust access governance aligned with Saudi Arabia’s national cybersecurity frameworks.',
+                    'Bringing strategy, engineering, and security under one roof gives our clients a dependable long-term partner from initial planning through sustained operations.'
                 ],
                 image: '../assets/bg/svc-consulting.jpg'
             }

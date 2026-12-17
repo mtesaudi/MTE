@@ -18,16 +18,19 @@
         { id: 'about', label: 'About', href: 'about.html' },
         { id: 'work', label: 'Work', href: 'work.html' },
         { id: 'products', label: 'Products', href: 'products.html' },
-        { id: 'how', label: 'Process', href: 'index.html#how' },
         { id: 'partners', label: 'Partners', href: 'partners.html' },
         { id: 'news', label: 'News', href: 'news.html' }
     ] : [
         { id: 'about', label: 'من نحن', href: 'about.html' },
         { id: 'work', label: 'أعمالنا', href: 'work.html' },
         { id: 'products', label: 'منتجاتنا', href: 'products.html' },
-        { id: 'how', label: 'كيف نعمل', href: 'index.html#how' },
         { id: 'partners', label: 'شركاؤنا', href: 'partners.html' },
         { id: 'news', label: 'أخبارنا', href: 'news.html' }
+    ];
+    const FOOTER_NAV = [
+        ...NAV.slice(0, 3),
+        { id: 'how', label: isEn ? 'Process' : 'كيف نعمل', href: 'index.html#how' },
+        ...NAV.slice(3)
     ];
 
     const navLinksHtml = NAV.map(n => `<a href="${n.href}"${n.id === page ? ' class="active" aria-current="page"' : ''}>${n.label}</a>`).join('');
@@ -62,7 +65,7 @@
         const services = isEn
             ? ['Custom Software', 'IT Solutions', 'Tech Consulting', 'Cloud Services', 'Artificial Intelligence', 'Cyber Security']
             : ['تطوير البرمجيات', 'حلول تقنية المعلومات', 'الاستشارات التقنية', 'الخدمات السحابية', 'الذكاء الاصطناعي', 'الأمن السيبراني'];
-        const quickLinks = NAV.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join('');
+        const quickLinks = FOOTER_NAV.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join('');
         const footLogoPaths = LOGO_PATHS.replace(/class="a"/g, 'class="la"').replace(/class="b"/g, 'class="lb"');
         footSlot.outerHTML = `
         <footer class="site-foot">
@@ -212,6 +215,181 @@
             el('rect', { x: -22, y: -14, width: 44, height: 28, rx: 10, fill: '#1c3282' }, t2);
             el('path', { d: 'M-10 0h20M-6-5h12M-6 5h12', stroke: '#67e8f9', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, t2);
         }
+    };
+
+    /* Isometric Service Artwork (matches the homepage hub graphic) */
+    const svcBlue = ['#6690ff', '#416ae8', '#2c49bc'];
+    const svcLight = ['#a5c0ff', '#7598f5', '#5274d8'];
+    const svcBox = (p, cx, cy, w, d, h, c = ['var(--top)', 'var(--sideL)', 'var(--sideR)']) => {
+        const P = (x, y, z = 0) => [cx + (x - y) * C, cy + (x + y) / 2 - z], a = w / 2, b = d / 2;
+        el('polygon', { points: pts([P(-a, b), P(a, b), P(a, b, h), P(-a, b, h)]), fill: c[1] }, p);
+        el('polygon', { points: pts([P(a, b), P(a, -b), P(a, -b, h), P(a, b, h)]), fill: c[2] }, p);
+        return el('polygon', { points: pts([P(-a, -b, h), P(a, -b, h), P(a, b, h), P(-a, b, h)]), fill: c[0], stroke: c === svcBlue || c === svcLight ? '#67e8f9' : '#38bdf8', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, p);
+    };
+    const svcShadow = (g, x, y, rx) => el('ellipse', { cx: x, cy: y, rx, ry: rx * .55, fill: 'rgb(16 28 74/.14)' }, g);
+    const svcSolid = (p, x, y, d, front, side, depth = 12) => {
+        const g = el('g', {}, p);
+        for (let i = depth; i >= 0; i--) el('path', { d, transform: `matrix(.866 -.5 0 1 ${x - i * .866} ${y - i * .5})`, fill: i ? side : front }, g);
+        return el('g', { transform: `matrix(.866 -.5 0 1 ${x} ${y})` }, g);
+    };
+    const drawSvcArt = (svg, key, compact) => {
+        const x = 115, y = 118;
+        const g = el('g', {}, svg);
+        svcBox(g, x, y + 14, 116, 116, 14);
+        const depthScale = compact ? 0.55 : 1;
+        if (key === 'software') {
+            svcShadow(g, x, y + 4, 54);
+            svcBox(g, x, y, 56, 36, 6, svcBlue);
+            svcBox(g, x, y - 6, 12, 12, 16, svcBlue);
+            const s = svcSolid(g, x, y - 20, 'M-48 -66h96v66h-96z', '#3b63e0', '#8fb0ff', Math.round(9 * depthScale));
+            el('rect', { x: -42, y: -60, width: 84, height: 54, fill: '#13215c', stroke: '#67e8f9', 'stroke-width': 1.6 }, s);
+            [[-34, -52, 40, '#22d3ee'], [-24, -40, 50, '#fff'], [-24, -28, 32, '#8fa4ee'], [-34, -16, 24, '#22d3ee']]
+                .forEach(r => el('rect', { x: r[0], y: r[1], width: r[2], height: 5, rx: 2.5, fill: r[3] }, s));
+        } else if (key === 'it') {
+            svcShadow(g, x, y + 8, 60);
+            for (let i = 0; i < 3; i++) {
+                const z = y - i * 27;
+                svcBox(g, x, z, 62, 56, 22, svcBlue);
+                [0, 1].forEach(j => el('circle', { cx: x - 38 + j * 11, cy: z + 1 + j * 6, r: 3.6, fill: j === 0 ? '#22d3ee' : '#e0f2fe' }, g));
+            }
+        } else if (key === 'consulting') {
+            svcShadow(g, x, y + 4, 60);
+            el('ellipse', { cx: x, cy: y - 4, rx: 52, ry: 30, fill: '#2c49bc' }, g);
+            el('ellipse', { cx: x, cy: y - 14, rx: 52, ry: 30, fill: '#5b84fa', stroke: '#67e8f9', 'stroke-width': 2 }, g);
+            el('ellipse', { cx: x, cy: y - 14, rx: 40, ry: 23, fill: '#13215c' }, g);
+            const s = el('g', { transform: `translate(${x} ${y - 14}) scale(1 .58) rotate(28)` }, g);
+            el('polygon', { points: '0,-35 9,0 -9,0', fill: '#22d3ee' }, s);
+            el('polygon', { points: '0,35 9,0 -9,0', fill: '#e0eaff' }, s);
+            el('circle', { r: 4, fill: '#fff' }, s);
+        } else if (key === 'cloud') {
+            svcShadow(g, x, y + 4, 52);
+            const s = svcSolid(g, x + 7, y - 20, 'M-44 0a23 23 0 0 1 3-45a31 31 0 0 1 58-9a27 27 0 0 1 27 54z', '#5b84fa', '#2c49bc', Math.round(16 * depthScale));
+            el('path', { d: 'M0 -10v-36m-13 13l13-13l13 13', fill: 'none', stroke: '#fff', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s);
+            [-30, 24].forEach(dx => el('rect', { x: dx, y: -22, width: 9, height: 12, rx: 2, fill: '#22d3ee' }, s));
+        } else if (key === 'ai') {
+            svcShadow(g, x, y + 6, 62);
+            [-1, 1].forEach(dir => [-18, 0, 18].forEach(o => el('path', { d: `M${x + o * C + dir * 26} ${y - 16 + o / 2 - dir * 15}l${dir * 26} ${-dir * 15}`, stroke: '#0b7fae', 'stroke-width': 3.6, 'stroke-linecap': 'round', fill: 'none' }, g)));
+            svcBox(g, x, y, 72, 72, 16, svcBlue);
+            svcBox(g, x, y - 16, 44, 44, 8, svcLight);
+            const txt = el('text', { transform: `matrix(.866 .5 -.866 .5 ${x} ${y - 24})`, 'text-anchor': 'middle', y: 9, fill: '#fff', 'font-size': 26, 'font-weight': 700, direction: 'ltr' }, g);
+            txt.textContent = 'AI';
+        } else if (key === 'cyber') {
+            svcShadow(g, x, y + 6, 58);
+            svcBox(g, x, y, 64, 64, 10, svcBlue);
+            const s = svcSolid(g, x, y - 14, 'M0 -70L38 -56V-28C38 -6 20 8 0 16C-20 8 -38 -6 -38 -28V-56Z', '#3b63e0', '#8fb0ff', Math.round(10 * depthScale));
+            el('path', { d: 'M0 -60L28 -50V-30C28 -14 14 -4 0 3C-14 -4 -28 -14 -28 -30V-50Z', fill: '#13215c', stroke: '#67e8f9', 'stroke-width': 1.6 }, s);
+            el('path', { d: 'M-11 -32l8 8l15 -17', fill: 'none', stroke: '#22d3ee', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s);
+        }
+    };
+    window.MTE_SVC_ART = drawSvcArt;
+
+    /* Master-Detail (Desktop) + Exclusive Accordion (Mobile) for Services */
+    window.MTE_RENDER_SERVICES = function (container, services, opts) {
+        if (!container || !services || !services.length) return;
+        const cfg = Object.assign({
+            ctaLabel: isEn ? 'Request this service →' : 'اطلب هذه الخدمة ←',
+            ctaHref: 'index.html#contact'
+        }, opts);
+        const checkSvg = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>';
+        const chevSvg = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 7.5L10 12l4.5-4.5"/></svg>';
+
+        container.className = 'svc-explorer';
+        container.style.setProperty('--svc-count', String(services.length));
+        container.innerHTML = services.map((s, i) => {
+            const open = i === 0;
+            const key = s.id || ['software', 'it', 'consulting', 'cloud', 'ai', 'cyber'][i] || 'software';
+            const btnId = `svc-trig-${i}`;
+            const panelId = `svc-panel-${i}`;
+            return `
+            <div class="svc-item${open ? ' is-active' : ''}" data-index="${i}">
+                <h3 class="svc-item-head" style="--svc-row:${i + 1}">
+                    <button type="button" class="svc-trigger" id="${btnId}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="${panelId}">
+                        <span class="svc-trigger-ico" aria-hidden="true"><svg viewBox="10 -2 210 198" data-svc-art="${key}" data-compact="1"></svg></span>
+                        <span class="svc-trigger-title">${s.title}</span>
+                        <span class="svc-trigger-chev" aria-hidden="true">${chevSvg}</span>
+                    </button>
+                </h3>
+                <div class="svc-panel" id="${panelId}" role="region" aria-labelledby="${btnId}"${open ? '' : ' hidden="until-found"'}>
+                    <div class="svc-panel-inner">
+                        <div class="svc-detail-top">
+                            <div class="svc-detail-info">
+                                <p class="svc-detail-title" aria-hidden="true">${s.title}</p>
+                                <p class="svc-detail-desc">${s.desc}</p>
+                            </div>
+                            <div class="svc-detail-art" aria-hidden="true">
+                                <svg viewBox="0 -4 230 202" data-svc-art="${key}"></svg>
+                            </div>
+                        </div>
+                        <ul class="svc-points">${s.bullets.map(b => `<li><span class="svc-point-ico" aria-hidden="true">${checkSvg}</span><span>${b}</span></li>`).join('')}</ul>
+                        <div class="svc-detail-foot">
+                            <a class="btn" href="${cfg.ctaHref}">${cfg.ctaLabel}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+
+        container.querySelectorAll('svg[data-svc-art]').forEach(svg => {
+            drawSvcArt(svg, svg.dataset.svcArt, svg.dataset.compact === '1');
+        });
+
+        const items = [...container.querySelectorAll('.svc-item')];
+        const triggers = items.map(it => it.querySelector('.svc-trigger'));
+        const panels = items.map(it => it.querySelector('.svc-panel'));
+        const mqDesktop = window.matchMedia('(min-width: 861px)');
+        let activeIdx = 0;
+        let lastActive = 0;
+
+        function setActive(idx, opts2 = {}) {
+            const { allowCollapse = false, focusTrigger = false } = opts2;
+            const next = allowCollapse && idx === activeIdx ? -1 : idx;
+            if (next === activeIdx) return;
+            activeIdx = next;
+            if (next >= 0) lastActive = next;
+            items.forEach((it, j) => {
+                const on = j === activeIdx;
+                it.classList.toggle('is-active', on);
+                triggers[j].setAttribute('aria-expanded', on ? 'true' : 'false');
+                if (on) {
+                    panels[j].removeAttribute('hidden');
+                } else {
+                    panels[j].hidden = 'until-found';
+                }
+            });
+            if (focusTrigger && activeIdx >= 0) triggers[activeIdx].focus();
+        }
+
+        triggers.forEach((btn, i) => {
+            btn.addEventListener('click', () => {
+                setActive(i, { allowCollapse: !mqDesktop.matches });
+            });
+            btn.addEventListener('keydown', e => {
+                if (!mqDesktop.matches) return;
+                let target = -1;
+                if (e.key === 'ArrowDown') target = (i + 1) % triggers.length;
+                else if (e.key === 'ArrowUp') target = (i - 1 + triggers.length) % triggers.length;
+                else if (e.key === 'Home') target = 0;
+                else if (e.key === 'End') target = triggers.length - 1;
+                if (target >= 0) {
+                    e.preventDefault();
+                    setActive(target, { focusTrigger: true });
+                }
+            });
+        });
+
+        panels.forEach((panel, i) => {
+            panel.addEventListener('beforematch', () => {
+                setActive(i, { allowCollapse: false });
+            });
+        });
+
+        const ensureDesktopOpen = () => {
+            if (mqDesktop.matches && activeIdx < 0) {
+                setActive(lastActive >= 0 ? lastActive : 0, { allowCollapse: false });
+            }
+        };
+        if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', ensureDesktopOpen);
+        else if (mqDesktop.addListener) mqDesktop.addListener(ensureDesktopOpen);
     };
 })();
 

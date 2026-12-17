@@ -6,6 +6,7 @@
     <title>Our Products — Modern Technologies Empowerment (MTE)</title>
     <meta name="description" content="Explore MTE’s digital products: Fleet Management, Umrah Operations, Al-Musa’id Al-Raheeb AI Assistant, Super Qudurat, and Linguistic Empowerment.">
     <link rel="alternate" hreflang="ar" href="../products.html">
+    <link rel="preload" as="image" href="../assets/bg/hero-products.jpg" fetchpriority="high">
     <link rel="stylesheet" href="../assets/shared/page.css">
     <link rel="stylesheet" href="../assets/footer/footer.css">
 </head>
@@ -14,10 +15,8 @@
 
     <section class="sub-hero">
         <div class="wrap">
-            <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Our Products</span></nav>
             <h1>Purpose-Built Products Ready to Empower Your Operations</h1>
             <p class="lead">Specialized digital suites engineered by MTE to accelerate operations and elevate efficiency across logistics, Umrah hospitality, education, and applied AI.</p>
-            <div class="hero-pills" id="prod-pills"></div>
         </div>
     </section>
 
@@ -43,10 +42,8 @@
     <script src="../assets/shared/shell.js"></script>
     <script>
         (function () {
-            const pills = document.getElementById('prod-pills');
             const listEl = document.getElementById('prod-list');
             const items = (window.MTE_DATA && window.MTE_DATA.en.products) || [];
-            if (pills) pills.innerHTML = items.map(p => `<a class="hero-pill" href="#${p.id}">${p.title}</a>`).join('');
             if (listEl) {
                 listEl.innerHTML = items.map(p => `
                     <article class="prod-row" id="${p.id}">
