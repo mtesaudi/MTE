@@ -20,3 +20,4 @@
  --top:#2a3d86;--sideL:#223579;--sideR:#131f4f;--plinth:#16235a;--pill:#121a3d;--pill-line:#34437f;color:var(--fg);color-scheme:dark;
  background:linear-gradient(180deg,rgb(10 17 46/.96),rgb(10 18 56/.88) 65%,rgb(8 14 40/.72)),url(skyline.svg) center bottom/max(100%,1100px) auto no-repeat,#0a112e}
 #contact .wrap{padding-bottom:170px}
+@media (max-width:820px){#contact .wrap{padding-bottom:96px}}

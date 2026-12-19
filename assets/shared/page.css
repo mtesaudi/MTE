@@ -776,6 +776,7 @@ html[dir="ltr"] .svc-panel-inner {
 /* News Archive + Reader Modal */
 .news-date { font-size: .84rem; color: var(--cyan); font-weight: 600; margin-bottom: 10px; }
 .news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.news-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .news-item {
     position: relative;
     background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
@@ -921,8 +922,10 @@ dialog.article-modal::backdrop { background: rgb(6 12 36/.72); -webkit-backdrop-
 @media (max-width: 960px) {
     .story-grid, .prod-row { grid-template-columns: 1fr; }
     .prod-row:nth-child(even) .prod-art-box { order: 0; }
-    .vmv-grid, .svc-grid, .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc-grid, .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vmv-grid { gap: 16px; }
+    .vmv-body { padding: 20px 18px 24px; }
     .work-grid, .partner-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
@@ -1007,10 +1010,15 @@ dialog.article-modal::backdrop { background: rgb(6 12 36/.72); -webkit-backdrop-
     .svc-detail-art { width: 96px; height: 86px; border-radius: 14px; padding: 4px; }
     .svc-points li { padding: 11px 2px; font-size: .91rem; gap: 11px; }
     .svc-detail-foot { padding-top: 18px; }
+}
+@media (max-width: 520px) {
     .svc-detail-foot .btn { width: 100%; }
 }
 @media (max-width: 520px) {
     .svc-detail-art { display: none; }
+}
+@media (max-width: 768px) {
+    .vmv-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
     .sub-hero { min-height: 320px; padding: 120px 18px 52px; }
