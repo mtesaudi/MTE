@@ -485,11 +485,13 @@
         .award-banner {
             position: relative;
             overflow: hidden;
+            max-width: 920px;
+            margin-inline: auto;
             display: grid;
-            grid-template-columns: auto minmax(0, 1fr) auto;
+            grid-template-columns: auto minmax(0, 1fr);
             align-items: center;
-            gap: 24px 28px;
-            padding: 26px 30px;
+            gap: 24px 32px;
+            padding: 28px 34px;
             border-radius: 22px;
             background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
             border: 1px solid #cbd5e1;
@@ -506,15 +508,19 @@
         }
 
         .award-logo {
-            width: 112px;
-            height: 92px;
-            border-radius: 16px;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            padding: 12px 14px;
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            background: transparent;
+            padding: 0;
             display: grid;
             place-items: center;
-            box-shadow: 0 6px 16px rgb(16 28 74/.06);
+            filter: drop-shadow(0 10px 20px rgb(15 23 42/.20));
+            transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .award-banner:hover .award-logo {
+            transform: scale(1.04) rotate(3deg);
         }
 
         .award-logo img {
@@ -557,34 +563,9 @@
 
         .award-copy p {
             margin: 0;
-            font-size: .92rem;
-            line-height: 1.78;
+            font-size: .95rem;
+            line-height: 1.82;
             color: var(--muted);
-            max-width: 68ch;
-        }
-
-        .award-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 11px 20px;
-            border-radius: 999px;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: var(--head);
-            font: 700 .88rem var(--body);
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgb(16 28 74/.05);
-            transition: border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
-        }
-
-        .award-link:hover,
-        .award-link:focus-visible {
-            border-color: var(--cyan);
-            color: var(--cyan);
-            transform: translateY(-1px);
-            box-shadow: 0 8px 18px rgb(11 127 174/.14);
         }
 
         @media (max-width: 720px) {
@@ -594,9 +575,6 @@
                 justify-items: center;
                 padding: 24px 20px;
                 gap: 16px;
-            }
-            .award-link {
-                width: 100%;
             }
         }
 
@@ -1245,12 +1223,10 @@
                 cover: '../assets/projects/zomala.jpg',
                 award: {
                     kicker: 'Global Recognition',
-                    title: 'Silver Medal at the SAIF Security & Innovation Fair',
-                    desc: 'A global fair and competition organized by the Saudi Ministry of Interior in collaboration with Tuwaiq Academy, in strategic partnership with the Ministry of Education under GSTS—bringing together 1,200+ qualified teams from 55 countries.',
-                    logo: '../assets/projects/logo-saif.png',
-                    logoAlt: 'SAIF Security & Innovation Fair logo',
-                    linkLabel: 'Visit SAIF Website',
-                    url: 'https://saifair.sa/'
+                    title: '2nd Place & Silver Medal at the SAIF Security & Innovation Fair',
+                    desc: 'Zomala earned 2nd place and the Silver Medal at the SAIF Security & Innovation Fair—a global competition organized by the Saudi Ministry of Interior with Tuwaiq Academy, in strategic partnership with the Ministry of Education under GSTS, bringing together 1,200+ qualified teams from 55 countries.',
+                    logo: '../assets/projects/saif-medal-silver.png',
+                    logoAlt: 'Silver Medal — SAIF Security & Innovation Fair'
                 },
                 rows: [
                     {
@@ -1365,7 +1341,6 @@
                             <h2>${a.title}</h2>
                             <p>${a.desc}</p>
                         </div>
-                        <a class="award-link" href="${a.url}" target="_blank" rel="noopener noreferrer">${a.linkLabel} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
                     </div>
                 </div>`;
             awardEl.hidden = false;
