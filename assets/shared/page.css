@@ -748,13 +748,16 @@ html[dir="ltr"] .svc-panel-inner {
 }
 .prod-row:nth-child(even) .prod-art-box { order: 2; }
 .prod-art-box {
+    position: relative;
     aspect-ratio: 16/10; border-radius: 18px; overflow: hidden;
     border: 1px solid var(--line);
     background: radial-gradient(circle at 50% 45%, rgb(34 211 238/.15), transparent 68%), linear-gradient(180deg, #edf3fc 0%, #dce7fa 100%);
     display: grid; place-items: center;
 }
-.prod-art-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.prod-art-box svg { width: 100%; height: 100%; display: block; }
+.prod-art-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.prod-art-box img.is-logo { object-fit: contain; object-position: center; padding: 28px; box-sizing: border-box; filter: drop-shadow(0 8px 18px rgb(16 28 74/.10)); transition: transform .35s ease; }
+.prod-row:hover .prod-art-box img.is-logo { transform: scale(1.04); }
+.prod-art-box svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .prod-badge {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 5px 13px; border-radius: 999px; margin-bottom: 12px;

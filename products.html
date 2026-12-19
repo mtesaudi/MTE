@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>منتجاتنا — تمكين التقنيات الحديثة (MTE)</title>
-    <meta name="description" content="استكشف منتجات تمكين التقنيات الحديثة الرقمية: إدارة الأسطول، عمليات العمرة، المساعد الرهيب، سوبر قدرات، ومبادرة التمكين اللغوي.">
+    <meta name="description" content="استكشف منتجات تمكين التقنيات الحديثة الرقمية: إدارة الأسطول، المساعد الرهيب، سوبر قدرات، ومبادرة التمكين اللغوي.">
     <link rel="alternate" hreflang="en" href="en/products.html">
     <link rel="preload" as="image" href="assets/bg/hero-products.jpg" fetchpriority="high">
     <link rel="stylesheet" href="assets/shared/page.css">
@@ -16,7 +16,7 @@
     <section class="sub-hero">
         <div class="wrap">
             <h1>منتجات مبتكرة جاهزة لتمكين أعمالك</h1>
-            <p class="lead">حلول ومنصات رقمية متخصصة طوّرناها بعناية لتسريع التشغيل ورفع الكفاءة في قطاعات النقل، العمرة، التعليم، وخدمات الأفراد بالذكاء الاصطناعي.</p>
+            <p class="lead">حلول ومنصات رقمية متخصصة طوّرناها بعناية لتسريع التشغيل ورفع الكفاءة في قطاعات النقل، التعليم، وخدمات الأفراد بالذكاء الاصطناعي.</p>
         </div>
     </section>
 
@@ -49,7 +49,7 @@
                     <article class="prod-row" id="${p.id}">
                         <div class="prod-art-box">
                             ${p.image
-                                ? `<img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async">`
+                                ? `<img src="${p.image}"${p.logo ? ' class="is-logo"' : ''} alt="${p.title}" loading="lazy" decoding="async">`
                                 : `<svg data-prod="${p.scene}" viewBox="0 0 320 190" role="img" aria-label="${p.title}"></svg>`}
                         </div>
                         <div class="prod-info">
@@ -57,7 +57,7 @@
                             <p>${p.desc}</p>
                             <ul class="check-list">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
                             <div class="prod-actions">
-                                <a class="btn btn-navy" href="index.html#contact">اطلب عرضاً للمنتج ←</a>
+                                ${p.href ? `<a class="btn btn-navy" href="${p.href}" target="_blank" rel="noopener noreferrer">زيارة المنصة ←</a>` : `<a class="btn btn-navy" href="index.html#contact">اطلب عرضاً للمنتج ←</a>`}
                             </div>
                         </div>
                     </article>`).join('');

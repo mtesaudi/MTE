@@ -86,15 +86,8 @@ window.MTE_DATA = {
                 title: 'نظام إدارة الأسطول المتكامل',
                 desc: 'منظومة رقمية شاملة تمنحك رؤية لحظية كاملة لمركباتك وسائقيك وعملياتك الميدانية، لرفع الكفاءة وتقليل التكاليف التشغيلية وتفادي الأعطال المفاجئة.',
                 features: ['تتبع لحظي للمركبات والمسارات والتنبيهات الفورية', 'إدارة ملفات السائقين والورديات والأداء الميداني', 'جدولة الصيانة الدورية وتنبيهات انتهاء الوثائق', 'تقارير استهلاك الوقود والتكلفة التشغيلية التفصيلية'],
-                image: ''
-            },
-            {
-                id: 'umrah',
-                scene: 'umrah',
-                title: 'نظام إدارة عمليات العمرة',
-                desc: 'حل تقني متكامل صُمم خصيصاً لشركات ومؤسسات العمرة لتنظيم برامج التفويج والسكن والنقل ومتابعة رحلة المعتمر من لحظة الوصول حتى المغادرة بدقة عالية.',
-                features: ['إدارة برامج العمرة وحجوزات السكن والنقل في شاشة واحدة', 'تنظيم خطط التفويج والحافلات وتوزيع المجموعات', 'متابعة ميدانية لحظية لحالة المعتمرين والمشرفين', 'تقارير تشغيلية جاهزة للجهات التنظيمية والإدارة'],
-                image: ''
+                image: 'assets/projects/logo-fleet.png',
+                logo: true
             },
             {
                 id: 'assistant',
@@ -102,7 +95,7 @@ window.MTE_DATA = {
                 title: 'المساعد الرهيب',
                 desc: 'مساعد ذكي مدعوم بالذكاء الاصطناعي يعمل مباشرة عبر واتساب لخدمات الأفراد، يقدّم استجابات فورية ويسهّل إنجاز المهام والطلبات اليومية بأسلوب طبيعي وسريع.',
                 features: ['تفاعل فوري باللغة العربية الطبيعية عبر واتساب دون تطبيق إضافي', 'أتمتة الردود والاستفسارات وتنظيم المهام اليومية', 'ربط مرن مع الخدمات والأنظمة الخارجية حسب الاحتياج', 'متاح على مدار الساعة بسرعة استجابة عالية وموثوقية'],
-                image: ''
+                image: 'assets/projects/prod-assistant.jpg'
             },
             {
                 id: 'qudurat',
@@ -110,7 +103,9 @@ window.MTE_DATA = {
                 title: 'منصة سوبر قدرات',
                 desc: 'منصة تدريبية متقدمة لتأهيل الطلاب لاختبار القدرات العامة عبر اختبارات محاكية للواقع وبنوك أسئلة ذكية وتقارير تحليلية تكشف نقاط القوة والفرص.',
                 features: ['اختبارات تجريبية محاكية لبيئة وتوقيت الاختبار الفعلي', 'تحليل ذكي لأداء الطالب حسب الأقسام والمهارات', 'مسارات تدريب مخصصة للتركيز على نقاط التحسين', 'لوحة متابعة فورية للتقدم والنتائج'],
-                image: ''
+                image: 'assets/projects/logo-qudurat.png',
+                logo: true,
+                href: 'https://superqodrat.com/'
             },
             {
                 id: 'language',
@@ -118,7 +113,9 @@ window.MTE_DATA = {
                 title: 'مبادرة التمكين اللغوي',
                 desc: 'برنامج ومنصة رقمية متخصصة لتطوير المهارات اللغوية والتواصل العملي للجهات والأفراد، عبر مسارات تدريبية تفاعلية مرنة وتقييم مستمر للأثر.',
                 features: ['مسارات لغوية عملية مصممة لبيئات العمل والضيافة', 'تدريبات تفاعلية صوتية ومرئية ونصية متدرجة', 'تقييمات قبلية وبعدية لقياس تطور المستوى بدقة', 'شهادات وتقارير إنجاز للجهات والمستفيدين'],
-                image: ''
+                image: 'assets/projects/logo-tamkeen.png',
+                logo: true,
+                href: 'https://1tamkeen.qimam.academy/'
             }
         ],
         partners: [
@@ -276,15 +273,8 @@ window.MTE_DATA = {
                 title: 'Integrated Fleet Management System',
                 desc: 'An end-to-end operational platform giving you real-time visibility over vehicles, drivers, routes, and maintenance schedules to raise efficiency and cut operating costs.',
                 features: ['Live vehicle tracking, route visibility, and instant alerts', 'Driver profiles, shift assignments, and field performance', 'Preventive maintenance schedules and document reminders', 'Detailed fuel, utilization, and operating cost reports'],
-                image: ''
-            },
-            {
-                id: 'umrah',
-                scene: 'umrah',
-                title: 'Umrah Operations Management System',
-                desc: 'A purpose-built digital suite for Umrah service providers to orchestrate groups, accommodation, transport, and pilgrim journeys smoothly from arrival through departure.',
-                features: ['Unified management of Umrah packages, hotels, and transport', 'Smart group dispatching, bus scheduling, and allocations', 'Real-time field tracking for supervisors and pilgrim groups', 'Compliance-ready operational and executive reporting'],
-                image: ''
+                image: '../assets/projects/logo-fleet.png',
+                logo: true
             },
             {
                 id: 'assistant',
@@ -292,7 +282,7 @@ window.MTE_DATA = {
                 title: 'Al-Musa’id Al-Raheeb',
                 desc: 'An AI-powered assistant over WhatsApp built for individual services, delivering instant natural responses and streamlining everyday tasks without extra apps.',
                 features: ['Natural conversational experience directly inside WhatsApp', 'Automated responses, smart guidance, and task handling', 'Flexible integration with external APIs and services', '24/7 availability with fast, dependable response times'],
-                image: ''
+                image: '../assets/projects/prod-assistant.jpg'
             },
             {
                 id: 'qudurat',
@@ -300,7 +290,9 @@ window.MTE_DATA = {
                 title: 'Super Qudurat Platform',
                 desc: 'An advanced test-prep platform preparing students for aptitude exams through realistic simulations, curated question banks, and smart diagnostic analytics.',
                 features: ['Timed exam simulations mirroring real test conditions', 'Skill-by-skill diagnostic analytics highlighting weak areas', 'Personalized practice pathways to boost scores faster', 'Clear student and mentor progress dashboards'],
-                image: ''
+                image: '../assets/projects/logo-qudurat.png',
+                logo: true,
+                href: 'https://superqodrat.com/'
             },
             {
                 id: 'language',
@@ -308,7 +300,9 @@ window.MTE_DATA = {
                 title: 'Linguistic Empowerment Initiative',
                 desc: 'A specialized digital program designed to elevate practical language and communication skills for organizations and individuals through flexible interactive tracks.',
                 features: ['Practical language curricula tailored to service & workplace settings', 'Interactive audio, video, and dialogue-based drills', 'Pre- and post-assessments measuring tangible progress', 'Completion certificates and institutional impact reports'],
-                image: ''
+                image: '../assets/projects/logo-tamkeen.png',
+                logo: true,
+                href: 'https://1tamkeen.qimam.academy/'
             }
         ],
         partners: [

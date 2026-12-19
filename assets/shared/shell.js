@@ -171,17 +171,6 @@
             el('path', { d: 'M0-14a10 10 0 0 1 10 10c0 7-10 16-10 16S-10 3-10-4a10 10 0 0 1 10-10z', fill: '#22d3ee' }, pin);
             el('circle', { cy: -4, r: 3.8, fill: '#06122e' }, pin);
         },
-        umrah(s) {
-            pCube(s, 160, 148, 170, 120, 12);
-            el('path', { d: 'M98 118 L160 112 L224 118 M160 80 L160 144', fill: 'none', stroke: '#22d3ee', 'stroke-width': 2.5, opacity: .75 }, s);
-            pCube(s, 96, 122, 34, 34, 14, cyanC);
-            pCube(s, 224, 122, 34, 34, 14, cyanC);
-            pCube(s, 160, 124, 52, 52, 54, ['#1b285c', '#101a42', '#0a112e']);
-            const band = el('g', {}, s), P = (a, b, z) => [160 + (a - b) * C, 124 + (a + b) / 2 - z];
-            el('polygon', { fill: '#22d3ee', points: pts([P(-26, 26, 36), P(26, 26, 36), P(26, 26, 43), P(-26, 26, 43)]) }, band);
-            el('polygon', { fill: '#0b7fae', points: pts([P(26, 26, 36), P(26, -26, 36), P(26, -26, 43), P(26, 26, 43)]) }, band);
-            el('circle', { cx: 160, cy: 50, r: 6, fill: '#22d3ee' }, s);
-        },
         assistant(s) {
             pCube(s, 160, 146, 152, 108, 12);
             const scr = el('g', { transform: 'translate(148 122) skewY(-14)' }, s);
