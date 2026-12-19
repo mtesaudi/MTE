@@ -75,7 +75,8 @@ window.MTE_DATA = {
                 clientName: 'زملاء',
                 logo: 'assets/projects/logo-zomala.png',
                 image: 'assets/projects/zomala.jpg',
-                tags: ['مجتمع تفاعلي', 'مشاركة المعرفة', 'تصميم وتجربة مستخدم']
+                tags: ['مجتمع تفاعلي', 'مشاركة المعرفة', 'تصميم وتجربة مستخدم'],
+                award: 'الميدالية الفضية · مسابقة سيف'
             }
         ],
         products: [
@@ -264,7 +265,8 @@ window.MTE_DATA = {
                 clientName: 'Zomala',
                 logo: '../assets/projects/logo-zomala.png',
                 image: '../assets/projects/zomala.jpg',
-                tags: ['Peer Community', 'Knowledge Sharing', 'Product & UX Design']
+                tags: ['Peer Community', 'Knowledge Sharing', 'Product & UX Design'],
+                award: 'Silver Medal · SAIF'
             }
         ],
         products: [

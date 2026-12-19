@@ -709,6 +709,17 @@ html[dir="ltr"] .svc-panel-inner {
     transition: background-color .3s, color .3s, border-color .3s;
 }
 .work-card:hover .work-tag { background: rgb(34 211 238/.18); color: #7fe6fa; border-color: rgb(34 211 238/.35); }
+.work-tag--silver {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    color: #1e293b; border: 1px solid #cbd5e1; font-weight: 700;
+    box-shadow: 0 2px 6px rgb(15 23 42/.06);
+}
+.work-tag--silver svg { width: 14px; height: 14px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.work-card:hover .work-tag--silver {
+    background: linear-gradient(135deg, rgb(241 245 249/.22) 0%, rgb(203 213 225/.18) 100%);
+    color: #f1f5f9; border-color: rgb(226 232 240/.45);
+}
 .work-card h3 { margin: 0 0 6px; font: 700 1.45rem/1.35 var(--display); color: var(--head); transition: color .3s; }
 .work-card .sub { margin: 0 0 12px; font-weight: 600; font-size: .94rem; color: var(--cyan); transition: color .3s; }
 .work-card p.desc { margin: 0 0 22px; color: var(--muted); font-size: .96rem; max-width: 620px; transition: color .3s; }

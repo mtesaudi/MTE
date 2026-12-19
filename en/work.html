@@ -49,7 +49,7 @@
                 <article class="work-card ${p.palette}${p.featured ? ' is-featured' : ''}">
                     <div class="work-card-media" aria-hidden="true"><img src="${p.image}" alt="" loading="lazy" decoding="async"></div>
                     <div class="work-card-body">
-                        <div class="work-card-meta">${p.tags.map(t => `<span class="work-tag">${t}</span>`).join('')}</div>
+                        <div class="work-card-meta">${p.award ? `<span class="work-tag work-tag--silver"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 9.5L7 3h10l-1.5 6.5"/></svg>${p.award}</span>` : ''}${p.tags.map(t => `<span class="work-tag">${t}</span>`).join('')}</div>
                         <h3>${p.title}</h3>
                         <p class="sub">${p.sub}</p>
                         <p class="desc">${p.desc}</p>
