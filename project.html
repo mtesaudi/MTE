@@ -508,6 +508,8 @@
         }
 
         .award-logo {
+            position: relative;
+            z-index: 3;
             width: 108px;
             height: 108px;
             border-radius: 50%;
@@ -515,18 +517,84 @@
             padding: 0;
             display: grid;
             place-items: center;
+            cursor: pointer;
+            text-decoration: none;
+            outline: none;
             filter: drop-shadow(0 10px 20px rgb(15 23 42/.20));
-            transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+            transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .3s ease;
+        }
+
+        .award-logo:focus-visible {
+            box-shadow: 0 0 0 3px #22d3ee;
         }
 
         .award-banner:hover .award-logo {
             transform: scale(1.04) rotate(-3deg);
         }
 
+        .award-logo:hover,
+        .award-logo:focus-visible {
+            transform: scale(1.08) !important;
+            filter: drop-shadow(0 12px 26px rgb(34 211 238/.38));
+        }
+
         .award-logo img {
             width: 100%;
             height: 100%;
             object-fit: contain;
+        }
+
+        .award-tooltip {
+            position: absolute;
+            top: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-4px);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+            border: 1px solid rgb(103 232 249/.35);
+            color: #f8fafc;
+            font-size: .8rem;
+            font-weight: 600;
+            line-height: 1.25;
+            white-space: nowrap;
+            box-shadow: 0 10px 26px rgb(2 6 23/.32);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .22s ease, transform .22s ease;
+        }
+
+        .award-tooltip::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            width: 9px;
+            height: 9px;
+            background: #0f172a;
+            border-left: 1px solid rgb(103 232 249/.35);
+            border-top: 1px solid rgb(103 232 249/.35);
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .award-tooltip svg {
+            width: 13px;
+            height: 13px;
+            flex: none;
+            fill: none;
+            stroke: #67e8f9;
+            stroke-width: 2.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .award-logo:hover .award-tooltip,
+        .award-logo:focus-visible .award-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
         .award-kicker {
@@ -1226,7 +1294,9 @@
                     title: 'المركز الثاني والميدالية الفضية في مسابقة سيف العالمية (SAIF)',
                     desc: 'حققت منصة «زملاء» المركز الثاني ونالت الميدالية الفضية في معرض ومسابقة الأمن والابتكار العالمية «سيف»، التي تنظمها وزارة الداخلية بالتعاون مع أكاديمية طويق وبشراكة إستراتيجية مع وزارة التعليم ضمن القمة العالمية للأمن والتقنية (GSTS)، بمشاركة أكثر من 1,200 فريق متأهل من 55 دولة.',
                     logo: 'assets/projects/saif-medal-silver.png',
-                    logoAlt: 'الميدالية الفضية — معرض ومسابقة سيف العالمية (SAIF)'
+                    logoAlt: 'الميدالية الفضية — معرض ومسابقة سيف العالمية (SAIF)',
+                    href: 'https://saifair.sa/',
+                    tooltip: 'زيارة موقع مسابقة سيف'
                 },
                 rows: [
                     {
@@ -1335,7 +1405,7 @@
             awardEl.innerHTML = `
                 <div class="wrap">
                     <div class="award-banner">
-                        <div class="award-logo"><img src="${a.logo}" alt="${a.logoAlt}" loading="lazy" decoding="async"></div>
+                        <a class="award-logo" href="${a.href || 'https://saifair.sa/'}" target="_blank" rel="noopener noreferrer" aria-label="${a.tooltip || a.logoAlt}"><img src="${a.logo}" alt="${a.logoAlt}" loading="lazy" decoding="async"><span class="award-tooltip" role="tooltip"><span>${a.tooltip || 'زيارة موقع مسابقة سيف'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a>
                         <div class="award-copy">
                             <span class="award-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 9.5L7 3h10l-1.5 6.5"/></svg>${a.kicker}</span>
                             <h2>${a.title}</h2>

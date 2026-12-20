@@ -90,24 +90,6 @@ window.MTE_DATA = {
                 logo: true
             },
             {
-                id: 'assistant',
-                scene: 'assistant',
-                title: 'المساعد الرهيب',
-                desc: 'مساعد ذكي مدعوم بالذكاء الاصطناعي يعمل مباشرة عبر واتساب لخدمات الأفراد، يقدّم استجابات فورية ويسهّل إنجاز المهام والطلبات اليومية بأسلوب طبيعي وسريع.',
-                features: ['تفاعل فوري باللغة العربية الطبيعية عبر واتساب دون تطبيق إضافي', 'أتمتة الردود والاستفسارات وتنظيم المهام اليومية', 'ربط مرن مع الخدمات والأنظمة الخارجية حسب الاحتياج', 'متاح على مدار الساعة بسرعة استجابة عالية وموثوقية'],
-                image: 'assets/projects/prod-assistant.jpg'
-            },
-            {
-                id: 'qudurat',
-                scene: 'qudurat',
-                title: 'منصة سوبر قدرات',
-                desc: 'منصة تدريبية متقدمة لتأهيل الطلاب لاختبار القدرات العامة عبر اختبارات محاكية للواقع وبنوك أسئلة ذكية وتقارير تحليلية تكشف نقاط القوة والفرص.',
-                features: ['اختبارات تجريبية محاكية لبيئة وتوقيت الاختبار الفعلي', 'تحليل ذكي لأداء الطالب حسب الأقسام والمهارات', 'مسارات تدريب مخصصة للتركيز على نقاط التحسين', 'لوحة متابعة فورية للتقدم والنتائج'],
-                image: 'assets/projects/logo-qudurat.png',
-                logo: true,
-                href: 'https://superqodrat.com/'
-            },
-            {
                 id: 'language',
                 scene: 'language',
                 title: 'مبادرة التمكين اللغوي',
@@ -275,24 +257,6 @@ window.MTE_DATA = {
                 features: ['Live vehicle tracking, route visibility, and instant alerts', 'Driver profiles, shift assignments, and field performance', 'Preventive maintenance schedules and document reminders', 'Detailed fuel, utilization, and operating cost reports'],
                 image: '../assets/projects/logo-fleet.png',
                 logo: true
-            },
-            {
-                id: 'assistant',
-                scene: 'assistant',
-                title: 'Al-Musa’id Al-Raheeb',
-                desc: 'An AI-powered assistant over WhatsApp built for individual services, delivering instant natural responses and streamlining everyday tasks without extra apps.',
-                features: ['Natural conversational experience directly inside WhatsApp', 'Automated responses, smart guidance, and task handling', 'Flexible integration with external APIs and services', '24/7 availability with fast, dependable response times'],
-                image: '../assets/projects/prod-assistant.jpg'
-            },
-            {
-                id: 'qudurat',
-                scene: 'qudurat',
-                title: 'Super Qudurat Platform',
-                desc: 'An advanced test-prep platform preparing students for aptitude exams through realistic simulations, curated question banks, and smart diagnostic analytics.',
-                features: ['Timed exam simulations mirroring real test conditions', 'Skill-by-skill diagnostic analytics highlighting weak areas', 'Personalized practice pathways to boost scores faster', 'Clear student and mentor progress dashboards'],
-                image: '../assets/projects/logo-qudurat.png',
-                logo: true,
-                href: 'https://superqodrat.com/'
             },
             {
                 id: 'language',
