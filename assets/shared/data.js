@@ -43,6 +43,8 @@ window.MTE_DATA = {
             {
                 id: 'qimam-alharamain',
                 palette: 'w-ice',
+                cardTheme: 'star',
+                pattern: 'star',
                 featured: true,
                 title: 'منصة قمم الحرمين',
                 sub: 'مبادرة بلسان مبين',
@@ -56,6 +58,8 @@ window.MTE_DATA = {
             {
                 id: 'qimam-academy',
                 palette: 'w-mint',
+                cardTheme: 'mint',
+                pattern: 'net',
                 title: 'منصة قمم العلوم',
                 sub: 'معهد قمم العلوم للغات',
                 desc: 'منصة معهد لغات متكاملة تعرض البرامج والدفعات القادمة وتتيح التسجيل الإلكتروني السلس حضورياً أو عن بُعد، مع إدارة المسارات والمستويات.',
@@ -68,6 +72,8 @@ window.MTE_DATA = {
             {
                 id: 'zomala',
                 palette: 'w-sand',
+                cardTheme: 'sand',
+                pattern: 'dots',
                 title: 'زملاء',
                 sub: 'مجتمع معرفي تفاعلي',
                 desc: 'منصة تعليمية تربط الزملاء ببعضهم لمشاركة المعرفة وطلب الدعم الأكاديمي وصناعة أثر تعليمي إيجابي داخل مجتمع رقمي آمن ومنظم.',
@@ -76,28 +82,51 @@ window.MTE_DATA = {
                 logo: 'assets/projects/logo-zomala.png',
                 image: 'assets/projects/zomala.jpg',
                 tags: ['مجتمع تفاعلي', 'مشاركة المعرفة', 'تصميم وتجربة مستخدم'],
-                award: 'الميدالية الفضية · مسابقة سيف'
-            }
-        ],
-        products: [
+                award: 'الميدالية الفضية · مسابقة سيف',
+                awardBadge: 'المركز الثاني · الميدالية الفضية — سيف العالمية',
+                awardHref: 'https://saifair.sa/',
+                awardTooltip: 'زيارة موقع مسابقة سيف'
+            },
             {
                 id: 'fleet',
-                scene: 'fleet',
+                palette: 'w-ice',
+                cardTheme: 'ice',
+                pattern: 'net',
                 title: 'نظام إدارة الأسطول المتكامل',
+                sub: 'منظومة تشغيل وتتبع ميداني',
                 desc: 'منظومة رقمية شاملة تمنحك رؤية لحظية كاملة لمركباتك وسائقيك وعملياتك الميدانية، لرفع الكفاءة وتقليل التكاليف التشغيلية وتفادي الأعطال المفاجئة.',
-                features: ['تتبع لحظي للمركبات والمسارات والتنبيهات الفورية', 'إدارة ملفات السائقين والورديات والأداء الميداني', 'جدولة الصيانة الدورية وتنبيهات انتهاء الوثائق', 'تقارير استهلاك الوقود والتكلفة التشغيلية التفصيلية'],
-                image: 'assets/projects/logo-fleet.png',
-                logo: true
+                clientLabel: 'النظام',
+                clientName: 'نظام إدارة الأسطول',
+                logo: 'assets/projects/logo-fleet.png',
+                image: 'assets/projects/fleet-dashboard.jpg',
+                tags: ['تتبع لحظي', 'إدارة السائقين', 'صيانة وتقارير'],
+                features: [
+                    'تتبع لحظي للمركبات والمسارات والتنبيهات الفورية',
+                    'إدارة ملفات السائقين والورديات والأداء الميداني',
+                    'جدولة الصيانة الدورية وتنبيهات انتهاء الوثائق',
+                    'تقارير استهلاك الوقود والتكلفة التشغيلية التفصيلية'
+                ]
             },
             {
                 id: 'language',
-                scene: 'language',
+                palette: 'w-mint',
+                cardTheme: 'mint',
+                pattern: 'dots',
                 title: 'مبادرة التمكين اللغوي',
+                sub: 'برنامج تدريبي رقمي تفاعلي',
                 desc: 'برنامج ومنصة رقمية متخصصة لتطوير المهارات اللغوية والتواصل العملي للجهات والأفراد، عبر مسارات تدريبية تفاعلية مرنة وتقييم مستمر للأثر.',
-                features: ['مسارات لغوية عملية مصممة لبيئات العمل والضيافة', 'تدريبات تفاعلية صوتية ومرئية ونصية متدرجة', 'تقييمات قبلية وبعدية لقياس تطور المستوى بدقة', 'شهادات وتقارير إنجاز للجهات والمستفيدين'],
-                image: 'assets/projects/logo-tamkeen.png',
-                logo: true,
-                href: 'https://1tamkeen.qimam.academy/'
+                clientLabel: 'المنصة',
+                clientName: 'مبادرة التمكين اللغوي',
+                logo: 'assets/projects/logo-tamkeen.png',
+                image: 'assets/projects/tamkeen-hero.jpg',
+                liveUrl: 'https://1tamkeen.qimam.academy/',
+                tags: ['مسارات لغوية عملية', 'تدريب تفاعلي', 'تقييم الأثر'],
+                features: [
+                    'مسارات لغوية عملية مصممة لبيئات العمل والضيافة',
+                    'تدريبات تفاعلية صوتية ومرئية ونصية متدرجة',
+                    'تقييمات قبلية وبعدية لقياس تطور المستوى بدقة',
+                    'شهادات وتقارير إنجاز للجهات والمستفيدين'
+                ]
             }
         ],
         partners: [
@@ -212,6 +241,8 @@ window.MTE_DATA = {
             {
                 id: 'qimam-alharamain',
                 palette: 'w-ice',
+                cardTheme: 'star',
+                pattern: 'star',
                 featured: true,
                 title: 'Qimam Al-Haramain Platform',
                 sub: 'Bilisān Mubīn Initiative',
@@ -225,6 +256,8 @@ window.MTE_DATA = {
             {
                 id: 'qimam-academy',
                 palette: 'w-mint',
+                cardTheme: 'mint',
+                pattern: 'net',
                 title: 'Qimam Al-Ulum Platform',
                 sub: 'Qimam Al-Ulum Languages Institute',
                 desc: 'A comprehensive language institute platform showcasing courses, upcoming cohorts, and seamless online registration for both in-person and remote learning tracks.',
@@ -237,6 +270,8 @@ window.MTE_DATA = {
             {
                 id: 'zomala',
                 palette: 'w-sand',
+                cardTheme: 'sand',
+                pattern: 'dots',
                 title: 'Zomala',
                 sub: 'Interactive Peer Learning Community',
                 desc: 'An educational platform connecting peers to share knowledge, request support, and build measurable learning impact inside a safe, well-structured community.',
@@ -245,28 +280,51 @@ window.MTE_DATA = {
                 logo: '../assets/projects/logo-zomala.png',
                 image: '../assets/projects/zomala.jpg',
                 tags: ['Peer Community', 'Knowledge Sharing', 'Product & UX Design'],
-                award: 'Silver Medal · SAIF'
-            }
-        ],
-        products: [
+                award: 'Silver Medal · SAIF',
+                awardBadge: '2nd Place · Silver Medal — SAIF Fair',
+                awardHref: 'https://saifair.sa/',
+                awardTooltip: 'Visit SAIF Fair website'
+            },
             {
                 id: 'fleet',
-                scene: 'fleet',
+                palette: 'w-ice',
+                cardTheme: 'ice',
+                pattern: 'net',
                 title: 'Integrated Fleet Management System',
+                sub: 'Operations & Field Tracking Suite',
                 desc: 'An end-to-end operational platform giving you real-time visibility over vehicles, drivers, routes, and maintenance schedules to raise efficiency and cut operating costs.',
-                features: ['Live vehicle tracking, route visibility, and instant alerts', 'Driver profiles, shift assignments, and field performance', 'Preventive maintenance schedules and document reminders', 'Detailed fuel, utilization, and operating cost reports'],
-                image: '../assets/projects/logo-fleet.png',
-                logo: true
+                clientLabel: 'System',
+                clientName: 'Fleet Management',
+                logo: '../assets/projects/logo-fleet.png',
+                image: '../assets/projects/fleet-dashboard.jpg',
+                tags: ['Live Tracking', 'Driver Operations', 'Maintenance & Reports'],
+                features: [
+                    'Live vehicle tracking, route visibility, and instant alerts',
+                    'Driver profiles, shift assignments, and field performance',
+                    'Preventive maintenance schedules and document reminders',
+                    'Detailed fuel, utilization, and operating cost reports'
+                ]
             },
             {
                 id: 'language',
-                scene: 'language',
+                palette: 'w-mint',
+                cardTheme: 'mint',
+                pattern: 'dots',
                 title: 'Linguistic Empowerment Initiative',
+                sub: 'Interactive Digital Language Program',
                 desc: 'A specialized digital program designed to elevate practical language and communication skills for organizations and individuals through flexible interactive tracks.',
-                features: ['Practical language curricula tailored to service & workplace settings', 'Interactive audio, video, and dialogue-based drills', 'Pre- and post-assessments measuring tangible progress', 'Completion certificates and institutional impact reports'],
-                image: '../assets/projects/logo-tamkeen.png',
-                logo: true,
-                href: 'https://1tamkeen.qimam.academy/'
+                clientLabel: 'Platform',
+                clientName: 'Tamkeen Language',
+                logo: '../assets/projects/logo-tamkeen.png',
+                image: '../assets/projects/tamkeen-hero.jpg',
+                liveUrl: 'https://1tamkeen.qimam.academy/',
+                tags: ['Practical Language Tracks', 'Interactive Drills', 'Impact Measurement'],
+                features: [
+                    'Practical language curricula tailored to service & workplace settings',
+                    'Interactive audio, video, and dialogue-based drills',
+                    'Pre- and post-assessments measuring tangible progress',
+                    'Completion certificates and institutional impact reports'
+                ]
             }
         ],
         partners: [

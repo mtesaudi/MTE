@@ -16,21 +16,19 @@
 
     const NAV = isEn ? [
         { id: 'about', label: 'About', href: 'about.html' },
-        { id: 'work', label: 'Work', href: 'work.html' },
-        { id: 'products', label: 'Products', href: 'products.html' },
+        { id: 'work', label: 'Work & Products', href: 'work.html' },
         { id: 'partners', label: 'Partners', href: 'partners.html' },
         { id: 'news', label: 'News', href: 'news.html' }
     ] : [
         { id: 'about', label: 'من نحن', href: 'about.html' },
-        { id: 'work', label: 'أعمالنا', href: 'work.html' },
-        { id: 'products', label: 'منتجاتنا', href: 'products.html' },
+        { id: 'work', label: 'أعمالنا ومنتجاتنا', href: 'work.html' },
         { id: 'partners', label: 'شركاؤنا', href: 'partners.html' },
         { id: 'news', label: 'أخبارنا', href: 'news.html' }
     ];
     const FOOTER_NAV = [
-        ...NAV.slice(0, 3),
+        ...NAV.slice(0, 2),
         { id: 'how', label: isEn ? 'Process' : 'كيف نعمل', href: 'index.html#how' },
-        ...NAV.slice(3)
+        ...NAV.slice(2)
     ];
 
     const navLinksHtml = NAV.map(n => `<a href="${n.href}"${n.id === page ? ' class="active" aria-current="page"' : ''}>${n.label}</a>`).join('');

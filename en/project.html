@@ -646,6 +646,101 @@
             }
         }
 
+        /* Modular Features Grid & Stats Strip */
+        .features-sec, .stats-sec {
+            padding: 58px 0 58px;
+        }
+        [hidden] { display: none !important; }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 26px;
+        }
+        .feat-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 20px 22px;
+            border-radius: 16px;
+            background: var(--card, #fff);
+            border: 1px solid var(--line);
+            box-shadow: 0 8px 22px rgb(15 23 42/.04);
+        }
+        .feat-ico {
+            flex: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: rgb(11 127 174/.10);
+            color: var(--cyan, #0b7fae);
+        }
+        .feat-ico svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .feat-card p {
+            margin: 3px 0 0;
+            font-size: .98rem;
+            line-height: 1.65;
+            color: var(--head, #0a143c);
+            font-weight: 600;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .stat-card {
+            padding: 22px 20px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0b1644 0%, #152b73 100%);
+            color: #f8fafc;
+            text-align: center;
+        }
+        .stat-card strong {
+            display: block;
+            font-family: var(--display);
+            font-size: 1.9rem;
+            color: #67e8f9;
+            margin-bottom: 4px;
+        }
+        .stat-card span {
+            font-size: .9rem;
+            color: #cbd5e1;
+        }
+        .work.no-media:hover h3,
+        .work.no-media:focus-within h3,
+        .work.no-media:hover .client strong,
+        .work.no-media:focus-within .client strong {
+            color: var(--head, #0a143c);
+        }
+        .work.no-media:hover .sub,
+        .work.no-media:focus-within .sub {
+            color: var(--cyan);
+        }
+        .work.no-media:hover .desc,
+        .work.no-media:focus-within .desc,
+        .work.no-media:hover .client small,
+        .work.no-media:focus-within .client small {
+            color: var(--muted);
+            border-bottom-color: var(--line);
+        }
+        .work.no-media:hover .work-more,
+        .work.no-media:focus-within .work-more {
+            color: var(--head, #0a143c);
+        }
+        @media (max-width: 720px) {
+            .features-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
         /* Alternating Showcase Section */
         .showcase {
             padding: 76px 0;
@@ -1072,6 +1167,8 @@
         }
     </style>
     <link rel="stylesheet" href="../assets/footer/footer.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+    <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
 </head>
 
 <body>
@@ -1082,8 +1179,7 @@
             </a>
             <nav aria-label="Main Navigation">
                 <a href="about.html">About</a>
-                <a href="work.html" class="active">Work</a>
-                <a href="products.html">Products</a>
+                <a href="work.html" class="active">Work &amp; Products</a>
                 <a href="partners.html">Partners</a>
                 <a href="news.html">News</a>
             </nav>
@@ -1096,8 +1192,7 @@
         </div>
         <div class="mobile-nav" id="mobile-nav" hidden>
             <a href="about.html">About</a>
-            <a href="work.html" class="active">Work</a>
-            <a href="products.html">Products</a>
+            <a href="work.html" class="active">Work &amp; Products</a>
             <a href="partners.html">Partners</a>
             <a href="news.html">News</a>
             <a id="lang-ar-mobile" href="../project.html" lang="ar">النسخة العربية (AR)</a>
@@ -1143,8 +1238,10 @@
         </section>
 
         <section id="proj-award" class="award-sec" hidden></section>
+        <section id="proj-features" class="features-sec" hidden></section>
+        <section id="proj-stats" class="stats-sec" hidden></section>
 
-        <section class="showcase">
+        <section class="showcase" id="proj-showcase">
             <div class="wrap">
                 <h2 class="sec-title">Digital Portal &amp; User Experience</h2>
                 <p class="sec-lead">Key interfaces and capabilities engineered to achieve operational goals and elevate user experience.</p>
@@ -1169,7 +1266,7 @@
 <p class="foot-about">End-to-end technology solutions, from consulting to operations.</p>
 <ul class="foot-social" aria-label="Social Media"><li><a href="https://x.com/MTESaudi" target="_blank" rel="noopener noreferrer" data-social="x" aria-label="X" title="X"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a></li><li><a href="https://www.linkedin.com/company/modern-technologies-empowerment/" target="_blank" rel="noopener noreferrer" data-social="linkedin" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></li><li><a href="https://www.instagram.com/mtesaudi/" target="_blank" rel="noopener noreferrer" data-social="instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li><li><a href="#" data-social="tiktok" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a></li><li><a href="https://wa.me/966501457671" target="_blank" rel="noopener noreferrer" data-social="whatsapp" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a></li></ul>
 <a class="foot-email" href="mailto:info@mtesaudi.com" dir="ltr">info@mtesaudi.com</a></div>
-<div class="foot-col" role="navigation" aria-label="Quick Links"><h2>Quick Links</h2><ul><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="products.html">Products</a></li><li><a href="index.html#how">Process</a></li><li><a href="partners.html">Partners</a></li><li><a href="news.html">News</a></li></ul></div><div class="foot-col" role="navigation" aria-label="Services"><h2>Services</h2><ul><li><a href="index.html#contact">Custom Software</a></li><li><a href="index.html#contact">IT Solutions</a></li><li><a href="index.html#contact">Tech Consulting</a></li><li><a href="index.html#contact">Cloud Services</a></li><li><a href="index.html#contact">Artificial Intelligence</a></li></ul></div>
+<div class="foot-col" role="navigation" aria-label="Quick Links"><h2>Quick Links</h2><ul><li><a href="about.html">About</a></li><li><a href="work.html">Work &amp; Products</a></li><li><a href="index.html#how">Process</a></li><li><a href="partners.html">Partners</a></li><li><a href="news.html">News</a></li></ul></div><div class="foot-col" role="navigation" aria-label="Services"><h2>Services</h2><ul><li><a href="index.html#contact">Custom Software</a></li><li><a href="index.html#contact">IT Solutions</a></li><li><a href="index.html#contact">Tech Consulting</a></li><li><a href="index.html#contact">Cloud Services</a></li><li><a href="index.html#contact">Artificial Intelligence</a></li></ul></div>
 <div class="foot-col foot-cta"><h2>Start Your Project</h2><p>Tell us what you need and our team will reach out.</p><a class="foot-btn" href="index.html#contact">Contact Us</a></div>
 </div>
 <div class="foot-strip">
@@ -1330,6 +1427,92 @@
                         tags: ['Success Stories', 'Student Voices', 'Supportive Community']
                     }
                 ]
+            },
+            'fleet': {
+                id: 'fleet',
+                title: 'Integrated Fleet Management System',
+                sub: 'Operations & Field Tracking Suite',
+                summary: 'An end-to-end digital operations suite bringing fleet management together in one place—combining an executive live dashboard, real-time vehicle map, driver, fuel, insurance & maintenance modules, client requests, and a smart official letters engine.',
+                shortDesc: 'Real-time vehicle tracking, driver operations, preventive maintenance scheduling, and field dispatch in one platform.',
+                url: '',
+                clientLabel: 'System',
+                clientName: 'Fleet Management',
+                clientLogo: '../assets/projects/logo-fleet.png',
+                type: 'Fleet Operations Platform',
+                themeClass: 'ice net',
+                cover: '../assets/projects/fleet-dashboard.jpg',
+                rows: [
+                    {
+                        title: 'Executive Dashboard & Live Fleet Map',
+                        text: 'Real-time operational visibility across total vehicles, daily trips, monthly revenue and expenses, safety alerts, and an interactive live map tracking fleet distribution across Saudi Arabia.',
+                        image: '../assets/projects/fleet-dashboard.jpg',
+                        tags: ['Live Fleet Map', 'Financial KPIs', 'Real-Time Monitoring']
+                    },
+                    {
+                        title: 'Vehicles, Drivers & Preventive Maintenance',
+                        text: 'A unified hub connecting vehicle records, driver readiness and licensing, fuel cards, driving authorizations, insurance policies, and scheduled maintenance with proactive expiry alerts.',
+                        image: '../assets/projects/fleet-vehicles.jpg',
+                        tags: ['Vehicles & Drivers', 'Fuel & Insurance', 'Preventive Maintenance']
+                    },
+                    {
+                        title: 'Clients, Requests & Support Operations',
+                        text: 'Structured CRM for corporate and individual clients, intake and triage of incoming requests through completion, and a full communication log to accelerate response times.',
+                        image: '../assets/projects/fleet-clients.jpg',
+                        tags: ['Client Database', 'Request Triage', 'Support Log']
+                    },
+                    {
+                        title: 'Smart Official Letters & Authorization Engine',
+                        text: 'Generate official company letters and driving authorizations in seconds using customizable dynamic templates, backed by a searchable electronic archive for issued and cancelled records.',
+                        image: '../assets/projects/fleet-letters.jpg',
+                        tags: ['Dynamic Templates', 'Instant Issuance', 'Searchable Archive']
+                    }
+                ]
+            },
+            'language': {
+                id: 'language',
+                title: 'Linguistic Empowerment Initiative',
+                sub: 'Interactive Digital Language Program',
+                summary: 'An integrated digital initiative elevating practical communication skills for frontline staff serving pilgrims—combining interactive text, audio, and video lessons with AI pronunciation analysis and live impact tracking.',
+                shortDesc: 'A specialized digital program building practical language and communication mastery through flexible interactive tracks.',
+                url: 'https://1tamkeen.qimam.academy/',
+                clientLabel: 'Platform',
+                clientName: 'Tamkeen Language',
+                clientLogo: '../assets/projects/logo-tamkeen.png',
+                type: 'Language Empowerment Platform',
+                themeClass: 'mint dots',
+                cover: '../assets/projects/tamkeen-hero.jpg',
+                stats: [
+                    { value: '153', label: 'Registered Trainees' },
+                    { value: '70', label: 'Available Drills' },
+                    { value: '798', label: 'Completed Drills' },
+                    { value: '4.5K', label: 'Pronunciation Drills' }
+                ],
+                rows: [
+                    {
+                        title: 'Welcoming Portal & Multimodal Learning Paths',
+                        text: 'A calm, accessible landing experience introducing the initiative with immediate access to three core learning modes: practical reading texts, audio listening drills, and interactive video lessons.',
+                        image: '../assets/projects/tamkeen-hero.jpg',
+                        tags: ['Practical Texts', 'Audio Listening', 'Video Lessons']
+                    },
+                    {
+                        title: 'Smart Language Toolkit & Pronunciation Analysis',
+                        text: 'An interconnected suite featuring instant pronunciation feedback, AI-generated practice drills, hospitality-focused English tracks, performance charts, points, and optional leaderboards.',
+                        image: '../assets/projects/tamkeen-features.jpg',
+                        tags: ['Pronunciation AI', 'Smart Drills', 'Rewards & Leaderboards']
+                    },
+                    {
+                        title: 'Live Progress & Impact Analytics',
+                        text: 'Real-time metrics tracking registered trainees, available and completed exercises, total learning hours, and pronunciation drill activity to measure real program impact transparently.',
+                        image: '../assets/projects/tamkeen-stats.jpg',
+                        tags: ['Live Metrics', 'Learning Hours', 'Pronunciation Tracking']
+                    },
+                    {
+                        title: 'Initiative News & Field Impact Stories',
+                        text: 'A curated news stream documenting program launches, community partnerships, and trainee graduations—reinforcing credibility and visibility with stakeholders.',
+                        image: '../assets/projects/tamkeen-news.jpg',
+                        tags: ['Initiative News', 'Community Partners', 'Impact Stories']
+                    }
+                ]
             }
         };
 
@@ -1386,12 +1569,14 @@
         ['lang-ar-link', 'lang-ar-mobile'].forEach(id => { const el = document.getElementById(id); if (el) el.href = '../project.html?id=' + encodeURIComponent(key); });
         const proj = PROJECTS[key] || PROJECTS['qimam-alharamain'];
 
-        document.title = `${proj.title} — Work | Modern Technologies Empowerment`;
+        document.title = `${proj.title} — Work & Products | Modern Technologies Empowerment`;
         document.getElementById('crumb-name').textContent = proj.title;
         document.getElementById('proj-title').textContent = proj.title;
         document.getElementById('proj-summary').textContent = proj.summary;
-        document.getElementById('proj-live').href = proj.url;
-        document.getElementById('hero-bg').src = proj.cover;
+        const liveBtn = document.getElementById('proj-live');
+        if (proj.url) { liveBtn.href = proj.url; liveBtn.hidden = false; } else { liveBtn.hidden = true; }
+        const heroBg = document.getElementById('hero-bg');
+        if (proj.cover) { heroBg.src = proj.cover; heroBg.hidden = false; } else { heroBg.hidden = true; }
         document.getElementById('client-logo').src = proj.clientLogo;
         document.getElementById('client-logo').alt = `${proj.clientName} logo`;
         document.getElementById('client-label').textContent = proj.clientLabel;
@@ -1416,29 +1601,58 @@
             awardEl.hidden = false;
         }
 
-        // Render alternating showcase rows
-        const rowsEl = document.getElementById('rows');
-        rowsEl.innerHTML = proj.rows.map(r => `
-            <article class="row">
-                <div class="row-copy">
-                    <h3>${r.title}</h3>
-                    <p>${r.text}</p>
-                    <ul class="row-tags">${r.tags.map(t => `<li>${t}</li>`).join('')}</ul>
-                </div>
-                <div class="row-media">
-                    <img src="${r.image}" alt="${r.title}" loading="lazy" decoding="async">
-                </div>
-            </article>
-        `).join('');
+        // Render optional key features grid
+        const featEl = document.getElementById('proj-features');
+        if (featEl && proj.features && proj.features.length) {
+            featEl.innerHTML = `
+                <div class="wrap">
+                    <h2 class="sec-title">${proj.featuresTitle || 'Key Capabilities'}</h2>
+                    <div class="features-grid">
+                        ${proj.features.map(f => `<div class="feat-card"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><p>${f}</p></div>`).join('')}
+                    </div>
+                </div>`;
+            featEl.hidden = false;
+        }
 
-        // Render other 2 projects
+        // Render optional stats strip
+        const statsEl = document.getElementById('proj-stats');
+        if (statsEl && proj.stats && proj.stats.length) {
+            statsEl.innerHTML = `
+                <div class="wrap">
+                    <div class="stats-grid">
+                        ${proj.stats.map(st => `<div class="stat-card"><strong>${st.value}</strong><span>${st.label}</span></div>`).join('')}
+                    </div>
+                </div>`;
+            statsEl.hidden = false;
+        }
+
+        // Render alternating showcase rows (only when screenshots exist)
+        const showcaseEl = document.getElementById('proj-showcase');
+        const rowsEl = document.getElementById('rows');
+        if (proj.rows && proj.rows.length) {
+            rowsEl.innerHTML = proj.rows.map(r => `
+                <article class="row">
+                    <div class="row-copy">
+                        <h3>${r.title}</h3>
+                        <p>${r.text}</p>
+                        <ul class="row-tags">${r.tags.map(t => `<li>${t}</li>`).join('')}</ul>
+                    </div>
+                    <div class="row-media">
+                        <img src="${r.image}" alt="${r.title}" loading="lazy" decoding="async">
+                    </div>
+                </article>
+            `).join('');
+            showcaseEl.hidden = false;
+        } else if (showcaseEl) {
+            showcaseEl.hidden = true;
+        }
+
+        // Render 2 other projects & products
         const otherEl = document.getElementById('other-grid');
-        const others = Object.values(PROJECTS).filter(p => p.id !== proj.id);
+        const others = Object.values(PROJECTS).filter(p => p.id !== proj.id).slice(0, 2);
         otherEl.innerHTML = others.map(p => `
-            <article class="work ${p.themeClass}">
-                <div class="work-media" aria-hidden="true">
-                    <img src="${p.cover}" loading="lazy" decoding="async" alt="">
-                </div>
+            <article class="work ${p.themeClass}${p.cover ? '' : ' no-media'}">
+                ${p.cover ? `<div class="work-media" aria-hidden="true"><img src="${p.cover}" loading="lazy" decoding="async" alt=""></div>` : ''}
                 <h3>${p.title}</h3>
                 <p class="sub">${p.sub}</p>
                 <p class="desc">${p.shortDesc}</p>
@@ -1446,8 +1660,8 @@
                     <img src="${p.clientLogo}" alt="${p.clientName} logo">
                     <div><small>${p.clientLabel}</small><strong>${p.clientName}</strong></div>
                 </div>
-                <span class="work-more" aria-hidden="true">View Case Study</span>
-                <a class="go" href="project.html?id=${p.id}" aria-label="View ${p.title} case study">
+                <span class="work-more" aria-hidden="true">View Details</span>
+                <a class="go" href="project.html?id=${p.id}" aria-label="View details for ${p.title}">
                     <span class="go-ico">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 16V7h9" /></svg>
                     </span>

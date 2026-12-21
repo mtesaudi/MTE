@@ -3,12 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>أعمالنا — تمكين التقنيات الحديثة (MTE)</title>
-    <meta name="description" content="استعرض أبرز الأعمال والمنصات الرقمية التي صممتها وطوّرتها تمكين التقنيات الحديثة (MTE) لجهات ومؤسسات رائدة.">
+    <title>أعمالنا ومنتجاتنا — تمكين التقنيات الحديثة (MTE)</title>
+    <meta name="description" content="استعرض أبرز الأعمال والمنصات والمنتجات الرقمية التي صممتها وطوّرتها تمكين التقنيات الحديثة (MTE) لجهات ومؤسسات رائدة.">
     <link rel="alternate" hreflang="en" href="en/work.html">
     <link rel="preload" as="image" href="assets/bg/hero-work.jpg" fetchpriority="high">
     <link rel="stylesheet" href="assets/shared/page.css">
     <link rel="stylesheet" href="assets/footer/footer.css">
+    <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 </head>
 <body data-page="work">
     <div id="mte-header"></div>
@@ -32,7 +34,7 @@
             <p>شاركنا أهدافك وسنعمل معك على تصميم وتنفيذ تجربة رقمية متكاملة ترتقي بأعمالك.</p>
             <div class="cta-actions">
                 <a class="btn" href="index.html#contact">ابدأ مشروعك معنا ←</a>
-                <a class="btn-outline" href="products.html">استكشف منتجاتنا</a>
+                <a class="btn-outline" href="partners.html">تعرّف على شركائنا</a>
             </div>
         </div>
     </section>
@@ -47,7 +49,7 @@
             if (!grid) return;
             grid.innerHTML = list.map(p => `
                 <article class="work-card ${p.palette}${p.featured ? ' is-featured' : ''}">
-                    <div class="work-card-media" aria-hidden="true"><img src="${p.image}" alt="" loading="lazy" decoding="async"></div>
+                    ${p.image ? `<div class="work-card-media" aria-hidden="true"><img src="${p.image}" alt="" loading="lazy" decoding="async"></div>` : ''}
                     <div class="work-card-body">
                         <div class="work-card-meta">${p.award ? `<span class="work-tag work-tag--silver"><img src="assets/projects/saif-medal-silver.png" width="18" height="18" alt="" aria-hidden="true">${p.award}</span>` : ''}${p.tags.map(t => `<span class="work-tag">${t}</span>`).join('')}</div>
                         <h3>${p.title}</h3>
