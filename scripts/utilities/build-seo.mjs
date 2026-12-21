@@ -432,6 +432,12 @@ function buildHomepage(lang) {
             .skip-link:focus, .skip-link:focus-visible { transform: translateY(0); outline: 2px solid #fff; outline-offset: 2px; }
             #work, #how, #news { content-visibility: auto; contain-intrinsic-size: auto 680px; }`;
     }
+    if (!mainCss.includes('scrollbar-width: none')) {
+        mainCss += `
+            html { scrollbar-width: none; -ms-overflow-style: none; }
+            html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+            body { margin: 0; }`;
+    }
 
     // Extract the sections from <section class="cover" id="top"> through the end of <section class="band" id="contact">...</section>
     const secStart = raw.indexOf('<section class="cover" id="top">');
