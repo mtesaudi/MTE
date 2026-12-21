@@ -90,6 +90,7 @@ function baseGraphNodes(lang) {
         email: SITE.email,
         telephone: SITE.phone,
         taxID: SITE.vatNumber,
+        vatID: SITE.vatNumber,
         identifier: [
             {
                 '@type': 'PropertyValue',
@@ -1620,6 +1621,36 @@ function buildCaseStudies(lang) {
                         </a>
                     </article>`).join('');
 
+        const methodologyHtml = isEn
+            ? `
+        <section class="sec sec--tint">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div class="sec-kicker">How We Deliver</div>
+                    <h2 class="sec-title">Implementation Methodology</h2>
+                </div>
+                <div class="vmv-grid">
+                    <article class="vmv-card"><div class="vmv-body"><h3>1. Discovery &amp; Architecture</h3><p>We align on operational goals, technical constraints, and integration points before writing code.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>2. Iterative Engineering</h3><p>We build in transparent milestones with continuous testing, security hardening, and stakeholder review.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>3. Launch &amp; Sustained Operations</h3><p>We monitor live performance, optimize cloud reliability, and evolve the platform as your organization grows.</p></div></article>
+                </div>
+            </div>
+        </section>`
+            : `
+        <section class="sec sec--tint">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div class="sec-kicker">منهجية التنفيذ</div>
+                    <h2 class="sec-title">كيف ننفّذ مشاريعك في هذا المجال</h2>
+                </div>
+                <div class="vmv-grid">
+                    <article class="vmv-card"><div class="vmv-body"><h3>1. التحليل وتصميم المعمارية</h3><p>نفهم أهداف العمل والأنظمة القائمة ونضع خارطة طريق واضحة قبل بدء التطوير.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>2. التطوير المرحلي والاختبار</h3><p>نبني الحل على دفعات مترابطة مع مراجعة مستمرة وتحصين أمني واختبارات جودة شاملة.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>3. الإطلاق والتشغيل المستدام</h3><p>نتابع الأداء الفعلي بعد الإطلاق ونضمن استقرار المنصة وتطويرها مع نمو أعمالك.</p></div></article>
+                </div>
+            </div>
+        </section>`;
+
         const out = `<!doctype html>
 <html lang="${isEn ? 'en' : 'ar'}" dir="${isEn ? 'ltr' : 'rtl'}" data-mode="light">
 <head>
@@ -1808,6 +1839,36 @@ function buildServicePages(lang) {
         </section>` : '';
 
         const checkSvg = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>';
+        const methodologyHtml = isEn
+            ? `
+        <section class="sec sec--tint">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div class="sec-kicker">How We Deliver</div>
+                    <h2 class="sec-title">Implementation Methodology</h2>
+                </div>
+                <div class="vmv-grid">
+                    <article class="vmv-card"><div class="vmv-body"><h3>1. Discovery &amp; Architecture</h3><p>We align on operational goals, technical constraints, and integration points before writing code.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>2. Iterative Engineering</h3><p>We build in transparent milestones with continuous testing, security hardening, and stakeholder review.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>3. Launch &amp; Sustained Operations</h3><p>We monitor live performance, optimize cloud reliability, and evolve the platform as your organization grows.</p></div></article>
+                </div>
+            </div>
+        </section>`
+            : `
+        <section class="sec sec--tint">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div class="sec-kicker">منهجية التنفيذ</div>
+                    <h2 class="sec-title">كيف ننفّذ مشاريعك في هذا المجال</h2>
+                </div>
+                <div class="vmv-grid">
+                    <article class="vmv-card"><div class="vmv-body"><h3>1. التحليل وتصميم المعمارية</h3><p>نفهم أهداف العمل والأنظمة القائمة ونضع خارطة طريق واضحة قبل بدء التطوير.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>2. التطوير المرحلي والاختبار</h3><p>نبني الحل على دفعات مترابطة مع مراجعة مستمرة وتحصين أمني واختبارات جودة شاملة.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>3. الإطلاق والتشغيل المستدام</h3><p>نتابع الأداء الفعلي بعد الإطلاق ونضمن استقرار المنصة وتطويرها مع نمو أعمالك.</p></div></article>
+                </div>
+            </div>
+        </section>`;
+
         const out = `<!doctype html>
 <html lang="${isEn ? 'en' : 'ar'}" dir="${isEn ? 'ltr' : 'rtl'}" data-mode="light">
 <head>
@@ -1832,7 +1893,7 @@ ${renderSubpageHeader(lang, 'about', `${altPrefix}${svc.slug}`)}
                 </div>
                 <ul class="svc-points">${svc.bullets.map(b => `<li><span class="svc-point-ico" aria-hidden="true">${checkSvg}</span><span>${esc(b)}</span></li>`).join('')}</ul>
             </div>
-        </section>${relatedHtml}${faqsHtml}
+        </section>${methodologyHtml}${relatedHtml}${faqsHtml}
 
         <section class="cta-band">
             <div class="wrap">
@@ -1946,6 +2007,36 @@ function build404Pages() {
         });
 
         const altHref = isEn ? '/' : '/en/';
+        const methodologyHtml = isEn
+            ? `
+        <section class="sec sec--tint">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div class="sec-kicker">How We Deliver</div>
+                    <h2 class="sec-title">Implementation Methodology</h2>
+                </div>
+                <div class="vmv-grid">
+                    <article class="vmv-card"><div class="vmv-body"><h3>1. Discovery &amp; Architecture</h3><p>We align on operational goals, technical constraints, and integration points before writing code.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>2. Iterative Engineering</h3><p>We build in transparent milestones with continuous testing, security hardening, and stakeholder review.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>3. Launch &amp; Sustained Operations</h3><p>We monitor live performance, optimize cloud reliability, and evolve the platform as your organization grows.</p></div></article>
+                </div>
+            </div>
+        </section>`
+            : `
+        <section class="sec sec--tint">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div class="sec-kicker">منهجية التنفيذ</div>
+                    <h2 class="sec-title">كيف ننفّذ مشاريعك في هذا المجال</h2>
+                </div>
+                <div class="vmv-grid">
+                    <article class="vmv-card"><div class="vmv-body"><h3>1. التحليل وتصميم المعمارية</h3><p>نفهم أهداف العمل والأنظمة القائمة ونضع خارطة طريق واضحة قبل بدء التطوير.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>2. التطوير المرحلي والاختبار</h3><p>نبني الحل على دفعات مترابطة مع مراجعة مستمرة وتحصين أمني واختبارات جودة شاملة.</p></div></article>
+                    <article class="vmv-card"><div class="vmv-body"><h3>3. الإطلاق والتشغيل المستدام</h3><p>نتابع الأداء الفعلي بعد الإطلاق ونضمن استقرار المنصة وتطويرها مع نمو أعمالك.</p></div></article>
+                </div>
+            </div>
+        </section>`;
+
         const out = `<!doctype html>
 <html lang="${isEn ? 'en' : 'ar'}" dir="${isEn ? 'ltr' : 'rtl'}" data-mode="light">
 <head>
