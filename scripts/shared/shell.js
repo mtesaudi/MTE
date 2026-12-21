@@ -66,11 +66,25 @@
     const footSlot = document.getElementById('mte-footer');
     if (footSlot) {
         const services = isEn
-            ? ['Custom Software', 'IT Solutions', 'Tech Consulting', 'Cloud Services', 'Artificial Intelligence', 'Cyber Security']
-            : ['تطوير البرمجيات', 'حلول تقنية المعلومات', 'الاستشارات التقنية', 'الخدمات السحابية', 'الذكاء الاصطناعي', 'الأمن السيبراني'];
+            ? [
+                { label: 'Custom Software', slug: 'software-development' },
+                { label: 'IT Solutions', slug: 'it-solutions' },
+                { label: 'Tech Consulting', slug: 'technology-consulting' },
+                { label: 'Cloud Services', slug: 'cloud-services' },
+                { label: 'Artificial Intelligence', slug: 'ai-solutions' },
+                { label: 'Cyber Security', slug: 'cybersecurity' }
+            ]
+            : [
+                { label: 'تطوير البرمجيات', slug: 'software-development' },
+                { label: 'حلول تقنية المعلومات', slug: 'it-solutions' },
+                { label: 'الاستشارات التقنية', slug: 'technology-consulting' },
+                { label: 'الخدمات السحابية', slug: 'cloud-services' },
+                { label: 'الذكاء الاصطناعي', slug: 'ai-solutions' },
+                { label: 'الأمن السيبراني', slug: 'cybersecurity' }
+            ];
         const quickLinks = FOOTER_NAV.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join('');
         const footLogoPaths = LOGO_PATHS.replace(/class="a"/g, 'class="la"').replace(/class="b"/g, 'class="lb"');
-        const servicesHref = isEn ? '/en/about#about-services' : '/ar/about#about-services';
+        const svcBase = isEn ? '/en/services/' : '/ar/services/';
         footSlot.outerHTML = `
         <footer class="site-foot">
             <div class="foot-wrap">
@@ -93,7 +107,7 @@
                     </div>
                     <div class="foot-col" role="navigation" aria-label="${isEn ? 'Services' : 'خدماتنا'}">
                         <h2>${isEn ? 'Services' : 'خدماتنا'}</h2>
-                        <ul>${services.map(s => `<li><a href="${servicesHref}">${s}</a></li>`).join('')}</ul>
+                        <ul>${services.map(s => `<li><a href="${svcBase}${s.slug}">${s.label}</a></li>`).join('')}</ul>
                     </div>
                     <div class="foot-col foot-cta">
                         <h2>${isEn ? 'Start Your Project' : 'لنبدأ مشروعك'}</h2>

@@ -141,4 +141,88 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/projects/language"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/projects/language"/>
   </url>
+  <url>
+    <loc>https://mtesaudi.com/ar/services/software-development</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/software-development"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/software-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/software-development"/>
+  </url>
+  <url>
+    <loc>https://mtesaudi.com/en/services/software-development</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/software-development"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/software-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/software-development"/>
+  </url>
+  <url>
+    <loc>https://mtesaudi.com/ar/services/it-solutions</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/it-solutions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/it-solutions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/it-solutions"/>
+  </url>
+  <url>
+    <loc>https://mtesaudi.com/en/services/it-solutions</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/it-solutions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/it-solutions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/it-solutions"/>
+  </url>
+  <url>
+    <loc>https://mtesaudi.com/ar/services/technology-consulting</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/technology-consulting"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/technology-consulting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/technology-consulting"/>
+  </url>
+  <url>
+    <loc>https://mtesaudi.com/en/services/technology-consulting</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/technology-consulting"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/technology-consulting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/technology-consulting"/>
+  </url>
+  <url>
+    <loc>https://mtesaudi.com/ar/services/cloud-services</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/cloud-services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/cloud-services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/cloud-services"/>
+  </url>
+  <url>
+    <loc>https://mtesaudi.com/en/services/cloud-services</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/cloud-services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/cloud-services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/cloud-services"/>
+  </url>
+  <url>
+    <loc>https://mtesaudi.com/ar/services/ai-solutions</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/ai-solutions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/ai-solutions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/ai-solutions"/>
+  </url>
+  <url>
+    <loc>https://mtesaudi.com/en/services/ai-solutions</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/ai-solutions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/ai-solutions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/ai-solutions"/>
+  </url>
+  <url>
+    <loc>https://mtesaudi.com/ar/services/cybersecurity</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/cybersecurity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/cybersecurity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/cybersecurity"/>
+  </url>
+  <url>
+    <loc>https://mtesaudi.com/en/services/cybersecurity</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mtesaudi.com/ar/services/cybersecurity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mtesaudi.com/en/services/cybersecurity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mtesaudi.com/ar/services/cybersecurity"/>
+  </url>
 </urlset>

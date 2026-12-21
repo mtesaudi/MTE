@@ -30,45 +30,88 @@
             services: [
                 {
                     id: 'software',
+                    slug: 'software-development',
                     title: 'تطوير البرمجيات المخصصة',
                     shortTitle: 'تطوير البرمجيات',
+                    seoTitle: 'شركة تطوير برمجيات مخصصة في السعودية — تمكين التقنيات الحديثة (MTE)',
+                    seoDesc: 'نصمم ونطور أنظمة وبوابات ويب وتطبيقات أعمال مخصصة للشركات والجهات في السعودية بتكامل كامل وقابلية توسع عالية.',
                     desc: 'نصمم ونبني منصات ويب وتطبيقات أعمال مخصصة تناسب طبيعة عملياتك وتتكامل مع أنظمتك الحالية.',
-                    bullets: ['منصات مؤسسية وتطبيقات ويب متكاملة', 'بوابات مستفيدين ولوحات تحكم لحظية', 'تجربة مستخدم مصممة للوضوح والسرعة', 'قابلية توسع وصيانة طويلة الأمد']
+                    bullets: ['منصات مؤسسية وتطبيقات ويب متكاملة', 'بوابات مستفيدين ولوحات تحكم لحظية', 'تجربة مستخدم مصممة للوضوح والسرعة', 'قابلية توسع وصيانة طويلة الأمد'],
+                    relatedProjects: ['qimam-alharamain', 'zomala', 'fleet'],
+                    faqs: [
+                        { q: 'ما نوع الأنظمة التي تطورها MTE؟', a: 'تطور MTE منصات ويب مؤسسية، بوابات مستفيدين، أنظمة إدارة عمليات، ولوحات تحكم مخصصة مصممة وفق متطلبات كل جهة في السعودية.' },
+                        { q: 'هل تدعم البرمجيات المخصصة الربط مع الأنظمة القائمة؟', a: 'نعم، نصمم واجهات ربط برمجية (APIs) آمنة لربط المنصات الجديدة بأنظمة الموارد البشرية والمالية والخدمات الحكومية والمنصات الداخلية.' }
+                    ]
                 },
                 {
                     id: 'it',
+                    slug: 'it-solutions',
                     title: 'حلول ومنتجات تقنية المعلومات',
                     shortTitle: 'حلول تقنية المعلومات',
+                    seoTitle: 'حلول تقنية المعلومات للشركات في السعودية — تمكين التقنيات الحديثة (MTE)',
+                    seoDesc: 'حلول تقنية معلومات متكاملة للشركات في السعودية: تكامل الأنظمة، تجهيز البنية التحتية، أتمتة البيانات، ودعم استمرارية الأعمال.',
                     desc: 'نوفّر البنية التحتية الرقمية ونربط أنظمتك المتفرقة لتعمل كمنظومة واحدة آمنة ومستقرة.',
-                    bullets: ['تكامل الأنظمة وواجهات الربط البرمجي (APIs)', 'تجهيز البنية التحتية والشبكات المؤسسية', 'أتمتة تدفق البيانات بين الإدارات', 'دعم تشغيلي ومراقبة استمرارية الأعمال']
+                    bullets: ['تكامل الأنظمة وواجهات الربط البرمجي (APIs)', 'تجهيز البنية التحتية والشبكات المؤسسية', 'أتمتة تدفق البيانات بين الإدارات', 'دعم تشغيلي ومراقبة استمرارية الأعمال'],
+                    relatedProjects: ['fleet', 'qimam-academy'],
+                    faqs: [
+                        { q: 'كيف تساعد حلول تقنية المعلومات من MTE في توحيد الأنظمة؟', a: 'نربط الأنظمة المتفرقة عبر واجهات APIs موحدة ونبني بنية تحتية مستقرة تمنع تكرار البيانات وتسرّع العمليات اليومية.' }
+                    ]
                 },
                 {
                     id: 'consulting',
+                    slug: 'technology-consulting',
                     title: 'الاستشارات التقنية والتحول الرقمي',
                     shortTitle: 'الاستشارات التقنية',
+                    seoTitle: 'استشارات تقنية والتحول الرقمي في السعودية — تمكين التقنيات الحديثة (MTE)',
+                    seoDesc: 'استشارات تقنية متخصصة للشركات والجهات في السعودية: تحليل الوضع الراهن، تصميم المعمارية الرقمية، وخارطة طريق التحول الرقمي.',
                     desc: 'نشاركك التخطيط قبل التنفيذ لتحويل التحديات والأفكار إلى خارطة طريق عملية وميزانية واضحة.',
-                    bullets: ['تحليل الوضع الراهن وتحديد الفجوات التقنية', 'تصميم المعمارية الرقمية واختيار الحل الأنسب', 'إعداد نطاق العمل وخطة الإطلاق المرحلي', 'حوكمة المشاريع وضمان جودة التنفيذ']
+                    bullets: ['تحليل الوضع الراهن وتحديد الفجوات التقنية', 'تصميم المعمارية الرقمية واختيار الحل الأنسب', 'إعداد نطاق العمل وخطة الإطلاق المرحلي', 'حوكمة المشاريع وضمان جودة التنفيذ'],
+                    relatedProjects: ['qimam-alharamain', 'language'],
+                    faqs: [
+                        { q: 'متى تحتاج المنشأة إلى استشارات تقنية قبل التطوير؟', a: 'عند التخطيط لمنصة جديدة أو تحديث أنظمة قائمة، تساعد الاستشارة المبكرة على اختيار التقنية المناسبة وتفادي التكاليف غير المتوقعة.' }
+                    ]
                 },
                 {
                     id: 'cloud',
+                    slug: 'cloud-services',
                     title: 'الخدمات السحابية',
                     shortTitle: 'الخدمات السحابية',
+                    seoTitle: 'خدمات الحوسبة السحابية للشركات في السعودية — تمكين التقنيات الحديثة (MTE)',
+                    seoDesc: 'خدمات سحابية متكاملة في السعودية: ترحيل الأنظمة للسحابة، معمارية مرنة، نسخ احتياطي واستعادة كوارث، وتحسين التكلفة السحابية.',
                     desc: 'ننقل أنظمتك إلى بيئة سحابية مرنة تتحمل ذروات الطلب وتخفض تكاليف التشغيل والتوقف.',
-                    bullets: ['ترحيل الأنظمة والبيانات إلى السحابة بأمان', 'معمارية مرنة تتوسع تلقائياً مع النمو', 'نسخ احتياطي واستعادة سريعة للكوارث', 'تحسين الأداء وإدارة التكلفة السحابية']
+                    bullets: ['ترحيل الأنظمة والبيانات إلى السحابة بأمان', 'معمارية مرنة تتوسع تلقائياً مع النمو', 'نسخ احتياطي واستعادة سريعة للكوارث', 'تحسين الأداء وإدارة التكلفة السحابية'],
+                    relatedProjects: ['qimam-alharamain', 'zomala'],
+                    faqs: [
+                        { q: 'هل يتم ترحيل الأنظمة إلى السحابة دون توقف الأعمال؟', a: 'نخطط الترحيل على مراحل مدروسة مع بيئات اختبار متطابقة ونسخ احتياطي كامل لضمان استمرارية الخدمة بأقل توقف ممكن.' }
+                    ]
                 },
                 {
                     id: 'ai',
+                    slug: 'ai-solutions',
                     title: 'الذكاء الاصطناعي والأتمتة',
                     shortTitle: 'الذكاء الاصطناعي',
+                    seoTitle: 'شركة ذكاء اصطناعي وأتمتة الأعمال في السعودية — تمكين التقنيات الحديثة (MTE)',
+                    seoDesc: 'حلول ذكاء اصطناعي عملية للشركات في السعودية: مساعدون أذكياء عبر واتساب، أتمتة المهام، وتحليل البيانات لدعم القرار.',
                     desc: 'نطبّق حلول الذكاء الاصطناعي العملية لأتمتة المهام اليومية واستخلاص رؤى فورية من بياناتك.',
-                    bullets: ['مساعدون أذكياء عبر واتساب والقنوات الرقمية', 'أتمتة المهام المتكررة وتقارير الأداء الذكية', 'تحليل البيانات لدعم اتخاذ القرار', 'دمج نماذج الذكاء الاصطناعي داخل أنظمتك']
+                    bullets: ['مساعدون أذكياء عبر واتساب والقنوات الرقمية', 'أتمتة المهام المتكررة وتقارير الأداء الذكية', 'تحليل البيانات لدعم اتخاذ القرار', 'دمج نماذج الذكاء الاصطناعي داخل أنظمتك'],
+                    relatedProjects: ['zomala', 'language'],
+                    faqs: [
+                        { q: 'كيف تستفيد الشركات من حلول الذكاء الاصطناعي من MTE؟', a: 'من خلال أتمتة خدمة العملاء عبر واتساب، تلخيص التقارير التشغيلية، وتحويل البيانات المتراكمة إلى مؤشرات قرار فورية.' }
+                    ]
                 },
                 {
                     id: 'cyber',
+                    slug: 'cybersecurity',
                     title: 'الأمن السيبراني',
                     shortTitle: 'الأمن السيبراني',
+                    seoTitle: 'خدمات الأمن السيبراني للشركات في السعودية — تمكين التقنيات الحديثة (MTE)',
+                    seoDesc: 'خدمات أمن سيبراني للشركات في السعودية: تقييم الثغرات، تحصين التطبيقات والخوادم، إدارة الصلاحيات، والمواءمة مع الضوابط الوطنية.',
                     desc: 'نقيّم أنظمتك ونحصّنها ونراقبها باستمرار لحماية بياناتك وموثوقية منصاتك أمام التهديدات المتجددة.',
-                    bullets: ['تقييم الثغرات وتحصين التطبيقات والخوادم', 'حماية البيانات وإدارة الصلاحيات والوصول', 'مراقبة أمنية واستجابة سريعة للحوادث', 'المواءمة مع ضوابط الأمن السيبراني الوطنية']
+                    bullets: ['تقييم الثغرات وتحصين التطبيقات والخوادم', 'حماية البيانات وإدارة الصلاحيات والوصول', 'مراقبة أمنية واستجابة سريعة للحوادث', 'المواءمة مع ضوابط الأمن السيبراني الوطنية'],
+                    relatedProjects: ['fleet', 'qimam-academy'],
+                    faqs: [
+                        { q: 'هل تشمل خدمات الأمن السيبراني المواءمة مع الضوابط الوطنية؟', a: 'نعم، نصمم ضوابط الحماية وإدارة الصلاحيات وتحصين التطبيقات بما يتوافق مع متطلبات الأمن السيبراني المعتمدة في المملكة.' }
+                    ]
                 }
             ],
             projects: [
@@ -521,45 +564,88 @@
             services: [
                 {
                     id: 'software',
+                    slug: 'software-development',
                     title: 'Custom Software Engineering',
                     shortTitle: 'Custom Software',
+                    seoTitle: 'Custom Software Development Company in Saudi Arabia — MTE',
+                    seoDesc: 'Custom software development, enterprise web portals, and tailored business applications engineered in Saudi Arabia by Modern Technologies Empowerment (MTE).',
                     desc: 'We architect and build tailored web platforms and business applications engineered around your workflows.',
-                    bullets: ['Enterprise web platforms and operational portals', 'Real-time management dashboards and reporting', 'Clean UX engineered for clarity and speed', 'Maintainable, scalable long-term architecture']
+                    bullets: ['Enterprise web platforms and operational portals', 'Real-time management dashboards and reporting', 'Clean UX engineered for clarity and speed', 'Maintainable, scalable long-term architecture'],
+                    relatedProjects: ['qimam-alharamain', 'zomala', 'fleet'],
+                    faqs: [
+                        { q: 'What custom software does MTE build?', a: 'MTE engineers enterprise web platforms, bilingual beneficiary portals, operational management systems, and real-time dashboards tailored to Saudi organizations.' },
+                        { q: 'Can custom software integrate with existing enterprise systems?', a: 'Yes, we design secure APIs to connect new platforms with existing ERP, HR, finance, and government services.' }
+                    ]
                 },
                 {
                     id: 'it',
+                    slug: 'it-solutions',
                     title: 'IT Solutions & Integration',
                     shortTitle: 'IT Solutions',
+                    seoTitle: 'Enterprise IT Solutions & Systems Integration in Saudi Arabia — MTE',
+                    seoDesc: 'Enterprise IT solutions, API integration, infrastructure setup, and operational reliability services for Saudi businesses by MTE.',
                     desc: 'We connect fragmented tools and supply dependable digital infrastructure so your systems work as one.',
-                    bullets: ['System integration and reliable API gateways', 'Enterprise infrastructure and network setup', 'Automated cross-department data flow', 'Ongoing operations and reliability support']
+                    bullets: ['System integration and reliable API gateways', 'Enterprise infrastructure and network setup', 'Automated cross-department data flow', 'Ongoing operations and reliability support'],
+                    relatedProjects: ['fleet', 'qimam-academy'],
+                    faqs: [
+                        { q: 'How does MTE unify disconnected business systems?', a: 'We build reliable API gateways and automated data pipelines that eliminate manual silos and keep operations synchronized.' }
+                    ]
                 },
                 {
                     id: 'consulting',
+                    slug: 'technology-consulting',
                     title: 'Technology Consulting',
                     shortTitle: 'Tech Consulting',
+                    seoTitle: 'Technology & Digital Transformation Consulting in Saudi Arabia — MTE',
+                    seoDesc: 'Technology consulting, solution architecture, and digital transformation roadmaps for Saudi enterprises and public-sector initiatives by MTE.',
                     desc: 'We partner with you before a single line of code is written to turn goals into a clear, practical roadmap.',
-                    bullets: ['Current-state assessment and gap analysis', 'Solution architecture and technology selection', 'Clear scope definition and phased delivery plans', 'Technical governance and quality assurance']
+                    bullets: ['Current-state assessment and gap analysis', 'Solution architecture and technology selection', 'Clear scope definition and phased delivery plans', 'Technical governance and quality assurance'],
+                    relatedProjects: ['qimam-alharamain', 'language'],
+                    faqs: [
+                        { q: 'When should an organization engage MTE for technology consulting?', a: 'Before starting a major platform build or legacy modernization, early consulting aligns architecture, scope, and budget.' }
+                    ]
                 },
                 {
                     id: 'cloud',
+                    slug: 'cloud-services',
                     title: 'Cloud Services',
                     shortTitle: 'Cloud Services',
+                    seoTitle: 'Cloud Computing & Migration Services in Saudi Arabia — MTE',
+                    seoDesc: 'Secure cloud migration, auto-scaling cloud architecture, disaster recovery, and cloud cost optimization for Saudi organizations by MTE.',
                     desc: 'We migrate and operate your platforms on elastic cloud infrastructure built to handle growth smoothly.',
-                    bullets: ['Secure cloud migration with minimal downtime', 'Auto-scaling architecture for peak traffic', 'Automated backups and disaster recovery', 'Performance tuning and cloud cost optimization']
+                    bullets: ['Secure cloud migration with minimal downtime', 'Auto-scaling architecture for peak traffic', 'Automated backups and disaster recovery', 'Performance tuning and cloud cost optimization'],
+                    relatedProjects: ['qimam-alharamain', 'zomala'],
+                    faqs: [
+                        { q: 'Can MTE migrate systems to the cloud without disrupting operations?', a: 'Yes, we execute phased migrations with staging parity and automated backups to minimize downtime.' }
+                    ]
                 },
                 {
                     id: 'ai',
+                    slug: 'ai-solutions',
                     title: 'Artificial Intelligence & Automation',
                     shortTitle: 'Artificial Intelligence',
+                    seoTitle: 'AI Solutions & Business Automation Company in Saudi Arabia — MTE',
+                    seoDesc: 'Applied AI solutions, intelligent WhatsApp assistants, workflow automation, and decision analytics for Saudi businesses by MTE.',
                     desc: 'We deploy practical AI capabilities to automate repetitive workflows and turn data into instant insight.',
-                    bullets: ['Intelligent WhatsApp and digital assistants', 'Workflow automation and smart reporting', 'Actionable analytics for faster decisions', 'Seamless AI integration inside existing tools']
+                    bullets: ['Intelligent WhatsApp and digital assistants', 'Workflow automation and smart reporting', 'Actionable analytics for faster decisions', 'Seamless AI integration inside existing tools'],
+                    relatedProjects: ['zomala', 'language'],
+                    faqs: [
+                        { q: 'How can businesses apply MTE AI solutions practically?', a: 'Through automated WhatsApp customer assistants, smart operational reporting, and AI-assisted data workflows.' }
+                    ]
                 },
                 {
                     id: 'cyber',
+                    slug: 'cybersecurity',
                     title: 'Cyber Security',
                     shortTitle: 'Cyber Security',
+                    seoTitle: 'Cybersecurity Services & Application Hardening in Saudi Arabia — MTE',
+                    seoDesc: 'Cybersecurity assessments, application hardening, access governance, and national compliance alignment in Saudi Arabia by MTE.',
                     desc: 'We assess, harden, and monitor your systems continuously to safeguard data and platform uptime.',
-                    bullets: ['Vulnerability assessments and application hardening', 'Data protection and access control governance', 'Security monitoring and rapid incident response', 'Alignment with national cybersecurity standards']
+                    bullets: ['Vulnerability assessments and application hardening', 'Data protection and access control governance', 'Security monitoring and rapid incident response', 'Alignment with national cybersecurity standards'],
+                    relatedProjects: ['fleet', 'qimam-academy'],
+                    faqs: [
+                        { q: 'Do MTE cybersecurity services align with Saudi national standards?', a: 'Yes, we design access controls, application hardening, and monitoring aligned with national cybersecurity frameworks.' }
+                    ]
                 }
             ],
             projects: [

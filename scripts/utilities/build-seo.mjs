@@ -452,7 +452,7 @@ function renderFooter(lang, isHome = false) {
                 </div>
                 <div class="foot-col" role="navigation" aria-label="${isEn ? 'Services' : 'خدماتنا'}">
                     <h2>${isEn ? 'Services' : 'خدماتنا'}</h2>
-                    <ul>${services.map(s => `<li><a href="${servicesHref}">${esc(s.shortTitle || s.title)}</a></li>`).join('')}</ul>
+                    <ul>${services.map(s => `<li><a href="${subBase}/services/${esc(s.slug)}">${esc(s.shortTitle || s.title)}</a></li>`).join('')}</ul>
                 </div>
                 <div class="foot-col foot-cta">
                     <h2>${isEn ? 'Start Your Project' : 'لنبدأ مشروعك'}</h2>
@@ -1694,6 +1694,167 @@ ${renderFooter(lang)}
     }
 }
 
+/* ───────────────────────── 3b. Pre-Render 12 Static Service Pages ───────────────────────── */
+
+function buildServicePages(lang) {
+    const isEn = lang === 'en';
+    const outDir = path.join(ROOT, isEn ? 'en/services' : 'ar/services');
+    fs.mkdirSync(outDir, { recursive: true });
+
+    const services = MTE_DATA[lang].services;
+    const allProjects = MTE_DATA[lang].projects;
+    const projPrefix = isEn ? '/en/projects/' : '/ar/projects/';
+    const altPrefix = isEn ? '/ar/services/' : '/en/services/';
+    const goArrowPath = isEn ? 'M7 17L17 7M8 7h9v9' : 'M17 17L7 7M7 16V7h9';
+
+    for (const svc of services) {
+        const arPath = `/ar/services/${svc.slug}`;
+        const enPath = `/en/services/${svc.slug}`;
+        const canonicalPath = isEn ? enPath : arPath;
+        const canonicalUrl = absUrl(canonicalPath);
+
+        const jsonLdGraph = [
+            ...baseGraphNodes(lang),
+            {
+                '@type': 'WebPage',
+                '@id': `${canonicalUrl}#webpage`,
+                url: canonicalUrl,
+                name: svc.seoTitle,
+                description: svc.seoDesc,
+                inLanguage: isEn ? 'en' : 'ar-SA',
+                isPartOf: { '@id': `${ORIGIN}/#website` },
+                breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+                mainEntity: { '@id': `${canonicalUrl}#service` }
+            },
+            breadcrumbNode(canonicalUrl, [
+                { name: isEn ? 'Home' : 'الرئيسية', url: isEn ? '/en/' : '/' },
+                { name: isEn ? 'About & Services' : 'من نحن والخدمات', url: isEn ? '/en/about' : '/ar/about' },
+                { name: svc.title }
+            ]),
+            {
+                '@type': 'Service',
+                '@id': `${canonicalUrl}#service`,
+                name: svc.title,
+                description: svc.desc,
+                url: canonicalUrl,
+                provider: { '@id': `${ORIGIN}/#organization` },
+                areaServed: { '@type': 'Country', name: isEn ? 'Saudi Arabia' : 'المملكة العربية السعودية' }
+            },
+            ...(svc.faqs && svc.faqs.length ? [{
+                '@type': 'FAQPage',
+                '@id': `${canonicalUrl}#faq`,
+                inLanguage: isEn ? 'en' : 'ar-SA',
+                mainEntity: svc.faqs.map(f => ({
+                    '@type': 'Question',
+                    name: f.q,
+                    acceptedAnswer: { '@type': 'Answer', text: f.a }
+                }))
+            }] : [])
+        ];
+
+        const headHtml = renderSeoHead({
+            lang,
+            title: svc.seoTitle,
+            description: svc.seoDesc,
+            canonicalPath,
+            arPath,
+            enPath,
+            preloadImage: '/assets/images/pages/hero-about.jpg',
+            stylesheets: ['/assets/styles/page.css', '/assets/styles/footer.css'],
+            jsonLdGraph
+        });
+
+        const related = (svc.relatedProjects || [])
+            .map(id => allProjects.find(p => p.id === id))
+            .filter(Boolean);
+
+        const relatedHtml = related.length ? `
+        <section class="sec sec--tint">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div class="sec-kicker">${isEn ? 'Proven Delivery' : 'نماذج من أعمالنا'}</div>
+                    <h2 class="sec-title">${isEn ? 'Related Case Studies' : 'مشاريع ذات صلة'}</h2>
+                </div>
+                <div class="works">${related.map(p => `
+                    <article id="work-${esc(p.id)}" data-project-id="${esc(p.id)}" class="work ${esc(p.themeClass)}${p.image ? '' : ' no-media'}">
+                        ${p.image ? `<div class="work-media" aria-hidden="true"><img src="${esc(p.image)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async" alt=""></div>` : ''}
+                        <h3>${esc(p.title)}</h3>
+                        <p class="sub">${esc(p.sub)}</p>
+                        <p class="desc">${esc(p.shortDesc)}</p>
+                        <div class="client">
+                            <img src="${esc(p.logo)}" width="${p.logoWidth}" height="${p.logoHeight}" alt="${esc(isEn ? `${p.clientName} logo` : `شعار ${p.clientName}`)}" loading="lazy" decoding="async">
+                            <div><small>${esc(p.clientLabel)}</small><strong>${esc(p.clientName)}</strong></div>
+                        </div>
+                        <span class="work-more" aria-hidden="true">${isEn ? 'View Details' : 'عرض التفاصيل'}</span>
+                        <a class="go" href="${projPrefix}${esc(p.id)}" aria-label="${esc(isEn ? `View details for ${p.title}` : `عرض تفاصيل ${p.title}`)}">
+                            <span class="go-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${goArrowPath}"/></svg></span>
+                        </a>
+                    </article>`).join('')}
+                </div>
+            </div>
+        </section>` : '';
+
+        const faqsHtml = (svc.faqs && svc.faqs.length) ? `
+        <section class="sec">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div class="sec-kicker">${isEn ? 'FAQ' : 'أسئلة شائعة'}</div>
+                    <h2 class="sec-title">${isEn ? 'Frequently Asked Questions' : 'الأسئلة المتكررة'}</h2>
+                </div>
+                <div class="vmv-grid">
+                    ${svc.faqs.map(f => `<article class="vmv-card"><div class="vmv-body"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></div></article>`).join('')}
+                </div>
+            </div>
+        </section>` : '';
+
+        const checkSvg = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>';
+        const out = `<!doctype html>
+<html lang="${isEn ? 'en' : 'ar'}" dir="${isEn ? 'ltr' : 'rtl'}" data-mode="light">
+<head>
+${headHtml}
+</head>
+<body data-page="about" data-alt-href="${altPrefix}${esc(svc.slug)}">
+    ${renderSkipLink(lang)}
+${renderSubpageHeader(lang, 'about', `${altPrefix}${svc.slug}`)}
+    <main id="main-content">
+        <section class="sub-hero">
+            <div class="wrap">
+                <h1>${esc(svc.title)}</h1>
+                <p class="lead">${esc(svc.desc)}</p>
+            </div>
+        </section>
+
+        <section class="sec">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div class="sec-kicker">${isEn ? 'Capabilities' : 'نطاق الخدمة'}</div>
+                    <h2 class="sec-title">${isEn ? 'What We Deliver' : 'ما نقدمه في هذا المجال'}</h2>
+                </div>
+                <ul class="svc-points">${svc.bullets.map(b => `<li><span class="svc-point-ico" aria-hidden="true">${checkSvg}</span><span>${esc(b)}</span></li>`).join('')}</ul>
+            </div>
+        </section>${relatedHtml}${faqsHtml}
+
+        <section class="cta-band">
+            <div class="wrap">
+                <h2>${isEn ? 'Ready to Start Your Project?' : 'جاهز لبدء مشروعك؟'}</h2>
+                <p>${isEn ? 'Speak with MTE specialists to align on scope, architecture, and timeline.' : 'تواصل مع فريق تمكين التقنيات الحديثة لمناقشة نطاق العمل والخطة التنفيذية.'}</p>
+                <div class="cta-actions">
+                    <a class="btn" href="${isEn ? '/en/#contact' : '/#contact'}">${isEn ? 'Contact Us →' : 'تواصل معنا ←'}</a>
+                    <a class="btn-outline" href="${isEn ? '/en/work' : '/ar/work'}">${isEn ? 'Explore Our Work' : 'استعرض أعمالنا'}</a>
+                </div>
+            </div>
+        </section>
+    </main>
+${renderFooter(lang)}
+    <script src="/scripts/shared/data.js"></script>
+    <script src="/scripts/shared/shell.js"></script>
+</body>
+</html>
+`;
+        fs.writeFileSync(path.join(outDir, `${svc.slug}.html`), out, 'utf8');
+    }
+}
+
 /* ───────────────────────── 4. Legacy Redirect Bridges & 404 Pages ───────────────────────── */
 
 function buildLegacyRedirectBridges() {
@@ -1834,6 +1995,10 @@ function buildCrawlAndPlatformFiles() {
         ...MTE_DATA.ar.projects.map(p => ({
             ar: `/ar/projects/${p.id}`,
             en: `/en/projects/${p.id}`
+        })),
+        ...MTE_DATA.ar.services.map(s => ({
+            ar: `/ar/services/${s.slug}`,
+            en: `/en/services/${s.slug}`
         }))
     ];
 
@@ -2066,6 +2231,8 @@ buildNewsPage('ar');
 buildNewsPage('en');
 buildCaseStudies('ar');
 buildCaseStudies('en');
+buildServicePages('ar');
+buildServicePages('en');
 buildLegacyRedirectBridges();
 build404Pages();
 buildCrawlAndPlatformFiles();

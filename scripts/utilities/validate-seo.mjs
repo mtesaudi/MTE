@@ -20,6 +20,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const ORIGIN = 'https://mtesaudi.com';
 
 const PUBLIC_SLUGS = ['qimam-alharamain', 'zomala', 'qimam-academy', 'fleet', 'language'];
+const SERVICE_SLUGS = ['software-development', 'it-solutions', 'technology-consulting', 'cloud-services', 'ai-solutions', 'cybersecurity'];
 
 const PUBLIC_PAGES = [
     { rel: 'index.html', lang: 'ar', dir: 'rtl', route: '/', altRoute: '/en/', schemaTypes: ['Organization', 'WebSite', 'WebPage', 'ItemList'] },
@@ -35,6 +36,10 @@ const PUBLIC_PAGES = [
     ...PUBLIC_SLUGS.flatMap(slug => [
         { rel: `ar/projects/${slug}.html`, lang: 'ar', dir: 'rtl', route: `/ar/projects/${slug}`, altRoute: `/en/projects/${slug}`, schemaTypes: ['Organization', 'WebSite', 'ItemPage', 'BreadcrumbList', 'CreativeWork'] },
         { rel: `en/projects/${slug}.html`, lang: 'en', dir: 'ltr', route: `/en/projects/${slug}`, altRoute: `/ar/projects/${slug}`, schemaTypes: ['Organization', 'WebSite', 'ItemPage', 'BreadcrumbList', 'CreativeWork'] }
+    ]),
+    ...SERVICE_SLUGS.flatMap(slug => [
+        { rel: `ar/services/${slug}.html`, lang: 'ar', dir: 'rtl', route: `/ar/services/${slug}`, altRoute: `/en/services/${slug}`, schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'Service', 'FAQPage'] },
+        { rel: `en/services/${slug}.html`, lang: 'en', dir: 'ltr', route: `/en/services/${slug}`, altRoute: `/ar/services/${slug}`, schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'Service', 'FAQPage'] }
     ])
 ];
 
