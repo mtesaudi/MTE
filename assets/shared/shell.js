@@ -16,19 +16,19 @@
 
     const NAV = isEn ? [
         { id: 'about', label: 'About', href: 'about.html' },
-        { id: 'work', label: 'Work & Products', href: 'work.html' },
         { id: 'partners', label: 'Partners', href: 'partners.html' },
+        { id: 'work', label: 'Work & Products', href: 'work.html' },
         { id: 'news', label: 'News', href: 'news.html' }
     ] : [
         { id: 'about', label: 'من نحن', href: 'about.html' },
-        { id: 'work', label: 'أعمالنا ومنتجاتنا', href: 'work.html' },
         { id: 'partners', label: 'شركاؤنا', href: 'partners.html' },
+        { id: 'work', label: 'أعمالنا ومنتجاتنا', href: 'work.html' },
         { id: 'news', label: 'أخبارنا', href: 'news.html' }
     ];
     const FOOTER_NAV = [
-        ...NAV.slice(0, 2),
+        ...NAV.slice(0, 3),
         { id: 'how', label: isEn ? 'Process' : 'كيف نعمل', href: 'index.html#how' },
-        ...NAV.slice(2)
+        ...NAV.slice(3)
     ];
 
     const navLinksHtml = NAV.map(n => `<a href="${n.href}"${n.id === page ? ' class="active" aria-current="page"' : ''}>${n.label}</a>`).join('');
@@ -114,7 +114,11 @@
         </footer>`;
     }
 
-    document.querySelectorAll('.foot-social a[href="#"], .social-pill[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+    if (window.MTE_INIT_SOCIALS) {
+        window.MTE_INIT_SOCIALS();
+    } else {
+        document.querySelectorAll('.foot-social a[href="#"], .social-pill[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+    }
 
     const hdr = document.getElementById('site-header');
     const navToggle = document.getElementById('nav-toggle');

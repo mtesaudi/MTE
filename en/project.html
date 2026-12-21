@@ -16,6 +16,7 @@
         }
 
         :root {
+            --in-oklab: ;
             --bg: #0a112e;
             --glow: #162a7a;
             --fg: #eef2ff;
@@ -37,15 +38,15 @@
         }
 
         :root[data-mode="light"] {
-            --bg: #ffffff;
-            --glow: #eaf1ff;
+            --bg: #f6f8fd;
+            --glow: #e4eeff;
             --fg: #101c4a;
             --muted: #4c5678;
             --card: #ffffff;
-            --line: #e1e7f5;
+            --line: #dce5f4;
             --cyan: #0b7fae;
             --bar: rgb(255 255 255/.92);
-            --band: #f7f9fe;
+            --band: #eaf0fa;
             --btn: #233d91;
             --btn-fg: #ffffff;
             --logo-a: #233d91;
@@ -850,16 +851,32 @@
             margin-top: 32px;
         }
 
+        @supports (background: linear-gradient(in oklab, white, black)) {
+            :root { --in-oklab: in oklab; }
+        }
+
         .work {
             --tint: #111a42;
             position: relative;
             overflow: hidden;
             isolation: isolate;
             background: var(--tint);
-            border: 1px solid var(--line);
+            border: 1px solid var(--card-border, var(--line));
             border-radius: 20px;
             padding: 32px 24px 88px;
+            box-shadow: var(--card-shadow, none);
             transition: transform .3s, box-shadow .3s, border-color .3s;
+        }
+
+        .work::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            inset-inline: 0;
+            height: 4px;
+            z-index: 3;
+            background: var(--card-bar, transparent);
+            pointer-events: none;
         }
 
         .work.star {
@@ -891,31 +908,78 @@
             stroke: #08102c;
         }
 
-        .work.mint {
-            --tint: linear-gradient(145deg, #0f1f4a 0%, #152d68 100%);
+        .work.sky {
+            --tint: linear-gradient(145deg, #0b2242 0%, #11355c 100%);
         }
 
+        .work.mint {
+            --tint: linear-gradient(145deg, #0c2636 0%, #113b4a 100%);
+        }
+
+        .work.indigo,
         .work.sand {
-            --tint: linear-gradient(145deg, #0c2438 0%, #11354f 100%);
+            --tint: linear-gradient(145deg, #131948 0%, #1e276b 100%);
+        }
+
+        .work.ice {
+            --tint: linear-gradient(145deg, #0d1c47 0%, #153070 100%);
         }
 
         :root[data-mode="light"] .work {
             --tint: #ffffff;
-            border-color: var(--line);
-            box-shadow: 0 8px 24px rgb(10 17 46/.05);
+            --card-border: var(--line);
+            --card-shadow: 0 8px 24px rgb(10 17 46/.05);
         }
 
         :root[data-mode="light"] .work.star {
-            --tint: linear-gradient(155deg, #0b1644 0%, #162e7a 100%);
-            border-color: rgb(22 46 122/.35);
-            box-shadow: 0 18px 40px rgb(11 22 68/.18);
+            --tint: linear-gradient(155deg var(--in-oklab), #0b1644 0%, #162e7a 100%);
+            --card-border: rgb(22 46 122/.35);
+            --card-shadow: 0 18px 40px rgb(11 22 68/.18);
         }
 
-        :root[data-mode="light"] .work.mint,
+        :root[data-mode="light"] .work.sky {
+            --tint: radial-gradient(125% 95% at 100% 0%, rgb(14 165 233/.16) 0%, transparent 58%), linear-gradient(150deg var(--in-oklab), #f3fbff 0%, #dff3fb 56%, #d0ecf8 100%);
+            --card-border: #a6d7f2;
+            --card-bar: linear-gradient(90deg, #0284c7 0%, #22d3ee 100%);
+            --card-accent: #0b6b8a;
+            --card-btn: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+            --card-divider: rgb(3 105 161/.15);
+            --card-muted: #38496a;
+            --card-shadow: 0 12px 28px rgb(3 105 161/.09), 0 2px 6px rgb(10 17 46/.04);
+        }
+
+        :root[data-mode="light"] .work.indigo,
         :root[data-mode="light"] .work.sand {
-            --tint: #ffffff;
-            border-color: var(--line);
-            box-shadow: 0 8px 24px rgb(10 17 46/.05);
+            --tint: radial-gradient(125% 95% at 100% 0%, rgb(99 102 241/.15) 0%, transparent 58%), linear-gradient(150deg var(--in-oklab), #f7f6ff 0%, #ebe9fe 56%, #dfdcfc 100%);
+            --card-border: #c1c0f5;
+            --card-bar: linear-gradient(90deg, #3730a3 0%, #6366f1 100%);
+            --card-accent: #3b369c;
+            --card-btn: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+            --card-divider: rgb(55 48 163/.14);
+            --card-muted: #3b4468;
+            --card-shadow: 0 12px 28px rgb(55 48 163/.09), 0 2px 6px rgb(10 17 46/.04);
+        }
+
+        :root[data-mode="light"] .work.ice {
+            --tint: radial-gradient(125% 95% at 100% 0%, rgb(35 61 145/.15) 0%, transparent 58%), linear-gradient(150deg var(--in-oklab), #f3f7ff 0%, #e1ebfd 56%, #d2e1fa 100%);
+            --card-border: #b1c7f2;
+            --card-bar: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 100%);
+            --card-accent: #1d3b8b;
+            --card-btn: linear-gradient(135deg, #1e3a8a 0%, #2548a8 100%);
+            --card-divider: rgb(30 58 138/.15);
+            --card-muted: #39466a;
+            --card-shadow: 0 12px 28px rgb(30 58 138/.09), 0 2px 6px rgb(10 17 46/.04);
+        }
+
+        :root[data-mode="light"] .work.mint {
+            --tint: radial-gradient(125% 95% at 100% 0%, rgb(13 148 136/.15) 0%, transparent 58%), linear-gradient(150deg var(--in-oklab), #f2fcf8 0%, #ddf6eb 56%, #cdeee0 100%);
+            --card-border: #a5ddc7;
+            --card-bar: linear-gradient(90deg, #0f766e 0%, #14b8a6 100%);
+            --card-accent: #0d6b58;
+            --card-btn: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+            --card-divider: rgb(15 118 110/.15);
+            --card-muted: #354b5e;
+            --card-shadow: 0 12px 28px rgb(15 118 110/.09), 0 2px 6px rgb(10 17 46/.04);
         }
 
         .work:hover,
@@ -986,7 +1050,7 @@
 
         .work .sub {
             margin: 2px 0 0;
-            color: var(--cyan);
+            color: var(--card-accent, var(--cyan));
             font-weight: 600;
             font-size: .92rem;
         }
@@ -994,8 +1058,8 @@
         .work .desc {
             margin: 12px 0 20px;
             padding-bottom: 18px;
-            border-bottom: 1px solid var(--line);
-            color: var(--muted);
+            border-bottom: 1px solid var(--card-divider, var(--line));
+            color: var(--card-muted, var(--muted));
             font-size: .95rem;
         }
 
@@ -1010,14 +1074,16 @@
             height: 56px;
             object-fit: contain;
             background: #fff;
+            border: 1px solid var(--card-divider, transparent);
             border-radius: 12px;
             padding: 6px;
             flex: none;
+            box-shadow: 0 4px 12px rgb(16 28 74/.06);
         }
 
         .client small {
             display: block;
-            color: var(--muted);
+            color: var(--card-muted, var(--muted));
             font-size: .78rem;
         }
 
@@ -1089,8 +1155,9 @@
             border-radius: 50%;
             display: grid;
             place-items: center;
-            background: var(--btn);
-            transition: transform .22s ease, background-color .25s ease;
+            background: var(--card-btn, var(--btn));
+            box-shadow: 0 6px 16px rgb(16 28 74/.16);
+            transition: transform .22s ease, background .25s ease, box-shadow .25s ease;
             z-index: 3;
         }
 
@@ -1103,10 +1170,31 @@
             stroke-linejoin: round;
         }
 
+        .work::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: auto 0 0 0;
+            height: 55%;
+            opacity: .21;
+            -webkit-mask: linear-gradient(to top right, #000, transparent 72%);
+            mask: linear-gradient(to top right, #000, transparent 72%);
+        }
+        .work.star::after { background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGE3OGM4IiBzdHJva2Utd2lkdGg9IjEuMiI+PHBhdGggZD0iTTIwIDIwaDQwdjQwaC00MHpNNDAgMTJsMjggMjhsLTI4IDI4bC0yOC0yOHpNMCA0MGgxMk02OCA0MGgxMk00MCAwdjEyTTQwIDY4djEyTTAgMGwyMCAyME04MCAwbC0yMCAyME0wIDgwbDIwLTIwTTgwIDgwbC0yMC0yMCIvPjwvc3ZnPg=="); }
+        .work.net::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='60' fill='none' stroke='%230284c7' stroke-width='1.25'%3E%3Cpath d='M10 60V30l12-12V4M34 60V42h16V14M58 60V24l-10-10'/%3E%3Ccircle cx='22' cy='3' r='2.5'/%3E%3Ccircle cx='50' cy='11' r='2.5'/%3E%3Ccircle cx='34' cy='42' r='2.5'/%3E%3Ccircle cx='10' cy='30' r='2.5'/%3E%3C/svg%3E"); }
+        .work.dots::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='44' fill='none' stroke='%234f46e5' stroke-width='1.25'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='36' cy='32' r='4'/%3E%3Cpath d='M15 15l18 14M36 28V6M8 12H0M40 32h8M12 16v24'/%3E%3C/svg%3E"); }
+        .work.route::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23233d91' stroke-width='1.25'%3E%3Cpath d='M0 16h24l16 16h24M0 48h20l12-12M32 0v20M48 32v32'/%3E%3Ccircle cx='24' cy='16' r='3'/%3E%3Ccircle cx='40' cy='32' r='3'/%3E%3Crect x='17' y='45' width='6' height='6' rx='1.5'/%3E%3C/svg%3E"); }
+        .work.waves::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%230d9488' stroke-width='1.25'%3E%3Cpath d='M0 42c7.5-10 22.5-10 30 0s22.5 10 30 0M0 22c7.5-10 22.5-10 30 0s22.5 10 30 0'/%3E%3Ccircle cx='15' cy='34.5' r='2.5'/%3E%3Ccircle cx='45' cy='29.5' r='2.5'/%3E%3C/svg%3E"); }
+
+        @media (forced-colors: active) {
+            .work > .go .go-ico { border: 1px solid ButtonText; }
+        }
+
         .work:hover > .go .go-ico,
         .work:focus-within > .go .go-ico {
             transform: scale(1.08);
             background: var(--cyan);
+            box-shadow: 0 8px 20px rgb(34 211 238/.34);
         }
 
         .work:hover > .go svg,
@@ -1179,8 +1267,8 @@
             </a>
             <nav aria-label="Main Navigation">
                 <a href="about.html">About</a>
-                <a href="work.html" class="active">Work &amp; Products</a>
                 <a href="partners.html">Partners</a>
+                <a href="work.html" class="active">Work &amp; Products</a>
                 <a href="news.html">News</a>
             </nav>
             <div class="bar-actions">
@@ -1192,8 +1280,8 @@
         </div>
         <div class="mobile-nav" id="mobile-nav" hidden>
             <a href="about.html">About</a>
-            <a href="work.html" class="active">Work &amp; Products</a>
             <a href="partners.html">Partners</a>
+            <a href="work.html" class="active">Work &amp; Products</a>
             <a href="news.html">News</a>
             <a id="lang-ar-mobile" href="../project.html" lang="ar">النسخة العربية (AR)</a>
             <a class="mobile-cta" href="index.html#contact">Contact Us</a>
@@ -1266,7 +1354,7 @@
 <p class="foot-about">End-to-end technology solutions, from consulting to operations.</p>
 <ul class="foot-social" aria-label="Social Media"><li><a href="https://x.com/MTESaudi" target="_blank" rel="noopener noreferrer" data-social="x" aria-label="X" title="X"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a></li><li><a href="https://www.linkedin.com/company/modern-technologies-empowerment/" target="_blank" rel="noopener noreferrer" data-social="linkedin" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a></li><li><a href="https://www.instagram.com/mtesaudi/" target="_blank" rel="noopener noreferrer" data-social="instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li><li><a href="#" data-social="tiktok" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a></li><li><a href="https://wa.me/966501457671" target="_blank" rel="noopener noreferrer" data-social="whatsapp" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></a></li></ul>
 <a class="foot-email" href="mailto:info@mtesaudi.com" dir="ltr">info@mtesaudi.com</a></div>
-<div class="foot-col" role="navigation" aria-label="Quick Links"><h2>Quick Links</h2><ul><li><a href="about.html">About</a></li><li><a href="work.html">Work &amp; Products</a></li><li><a href="index.html#how">Process</a></li><li><a href="partners.html">Partners</a></li><li><a href="news.html">News</a></li></ul></div><div class="foot-col" role="navigation" aria-label="Services"><h2>Services</h2><ul><li><a href="index.html#contact">Custom Software</a></li><li><a href="index.html#contact">IT Solutions</a></li><li><a href="index.html#contact">Tech Consulting</a></li><li><a href="index.html#contact">Cloud Services</a></li><li><a href="index.html#contact">Artificial Intelligence</a></li></ul></div>
+<div class="foot-col" role="navigation" aria-label="Quick Links"><h2>Quick Links</h2><ul><li><a href="about.html">About</a></li><li><a href="partners.html">Partners</a></li><li><a href="work.html">Work &amp; Products</a></li><li><a href="index.html#how">Process</a></li><li><a href="news.html">News</a></li></ul></div><div class="foot-col" role="navigation" aria-label="Services"><h2>Services</h2><ul><li><a href="index.html#contact">Custom Software</a></li><li><a href="index.html#contact">IT Solutions</a></li><li><a href="index.html#contact">Tech Consulting</a></li><li><a href="index.html#contact">Cloud Services</a></li><li><a href="index.html#contact">Artificial Intelligence</a></li></ul></div>
 <div class="foot-col foot-cta"><h2>Start Your Project</h2><p>Tell us what you need and our team will reach out.</p><a class="foot-btn" href="index.html#contact">Contact Us</a></div>
 </div>
 <div class="foot-strip">
@@ -1285,6 +1373,7 @@
 <script>document.querySelectorAll('.foot-social a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()))</script>
 </footer>
 
+    <script src="../assets/shared/data.js"></script>
     <script>
         const PROJECTS = {
             'qimam-alharamain': {
@@ -1338,7 +1427,7 @@
                 clientName: 'Qimam Al-Uloom Language Institute',
                 clientLogo: '../assets/projects/logo-qimam.png',
                 type: 'Educational Institute & Cohort Platform',
-                themeClass: 'mint net',
+                themeClass: 'sky net',
                 cover: '../assets/projects/qimam-academy.jpg',
                 rows: [
                     {
@@ -1384,7 +1473,7 @@
                 clientName: 'Zomala',
                 clientLogo: '../assets/projects/logo-zomala.png',
                 type: 'Peer Learning Community Platform',
-                themeClass: 'sand dots',
+                themeClass: 'indigo dots',
                 cover: '../assets/projects/zomala.jpg',
                 award: {
                     kicker: 'Global Recognition',
@@ -1439,7 +1528,7 @@
                 clientName: 'Fleet Management',
                 clientLogo: '../assets/projects/logo-fleet.png',
                 type: 'Fleet Operations Platform',
-                themeClass: 'ice net',
+                themeClass: 'ice route',
                 cover: '../assets/projects/fleet-dashboard.jpg',
                 rows: [
                     {
@@ -1479,7 +1568,7 @@
                 clientName: 'Tamkeen Language',
                 clientLogo: '../assets/projects/logo-tamkeen.png',
                 type: 'Language Empowerment Platform',
-                themeClass: 'mint dots',
+                themeClass: 'mint waves',
                 cover: '../assets/projects/tamkeen-hero.jpg',
                 stats: [
                     { value: '153', label: 'Registered Trainees' },
@@ -1651,7 +1740,7 @@
         const otherEl = document.getElementById('other-grid');
         const others = Object.values(PROJECTS).filter(p => p.id !== proj.id).slice(0, 2);
         otherEl.innerHTML = others.map(p => `
-            <article class="work ${p.themeClass}${p.cover ? '' : ' no-media'}">
+            <article id="work-${p.id}" data-project-id="${p.id}" class="work ${p.themeClass}${p.cover ? '' : ' no-media'}">
                 ${p.cover ? `<div class="work-media" aria-hidden="true"><img src="${p.cover}" loading="lazy" decoding="async" alt=""></div>` : ''}
                 <h3>${p.title}</h3>
                 <p class="sub">${p.sub}</p>

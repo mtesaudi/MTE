@@ -42,7 +42,7 @@ window.MTE_DATA = {
         projects: [
             {
                 id: 'qimam-alharamain',
-                palette: 'w-ice',
+                palette: 'w-star',
                 cardTheme: 'star',
                 pattern: 'star',
                 featured: true,
@@ -57,8 +57,8 @@ window.MTE_DATA = {
             },
             {
                 id: 'qimam-academy',
-                palette: 'w-mint',
-                cardTheme: 'mint',
+                palette: 'w-sky',
+                cardTheme: 'sky',
                 pattern: 'net',
                 title: 'منصة قمم العلوم',
                 sub: 'معهد قمم العلوم للغات',
@@ -71,8 +71,8 @@ window.MTE_DATA = {
             },
             {
                 id: 'zomala',
-                palette: 'w-sand',
-                cardTheme: 'sand',
+                palette: 'w-indigo',
+                cardTheme: 'indigo',
                 pattern: 'dots',
                 title: 'زملاء',
                 sub: 'مجتمع معرفي تفاعلي',
@@ -91,7 +91,7 @@ window.MTE_DATA = {
                 id: 'fleet',
                 palette: 'w-ice',
                 cardTheme: 'ice',
-                pattern: 'net',
+                pattern: 'route',
                 title: 'نظام إدارة الأسطول المتكامل',
                 sub: 'منظومة تشغيل وتتبع ميداني',
                 desc: 'منظومة رقمية شاملة تمنحك رؤية لحظية كاملة لمركباتك وسائقيك وعملياتك الميدانية، لرفع الكفاءة وتقليل التكاليف التشغيلية وتفادي الأعطال المفاجئة.',
@@ -111,7 +111,7 @@ window.MTE_DATA = {
                 id: 'language',
                 palette: 'w-mint',
                 cardTheme: 'mint',
-                pattern: 'dots',
+                pattern: 'waves',
                 title: 'مبادرة التمكين اللغوي',
                 sub: 'برنامج تدريبي رقمي تفاعلي',
                 desc: 'برنامج ومنصة رقمية متخصصة لتطوير المهارات اللغوية والتواصل العملي للجهات والأفراد، عبر مسارات تدريبية تفاعلية مرنة وتقييم مستمر للأثر.',
@@ -240,7 +240,7 @@ window.MTE_DATA = {
         projects: [
             {
                 id: 'qimam-alharamain',
-                palette: 'w-ice',
+                palette: 'w-star',
                 cardTheme: 'star',
                 pattern: 'star',
                 featured: true,
@@ -255,8 +255,8 @@ window.MTE_DATA = {
             },
             {
                 id: 'qimam-academy',
-                palette: 'w-mint',
-                cardTheme: 'mint',
+                palette: 'w-sky',
+                cardTheme: 'sky',
                 pattern: 'net',
                 title: 'Qimam Al-Ulum Platform',
                 sub: 'Qimam Al-Ulum Languages Institute',
@@ -269,8 +269,8 @@ window.MTE_DATA = {
             },
             {
                 id: 'zomala',
-                palette: 'w-sand',
-                cardTheme: 'sand',
+                palette: 'w-indigo',
+                cardTheme: 'indigo',
                 pattern: 'dots',
                 title: 'Zomala',
                 sub: 'Interactive Peer Learning Community',
@@ -289,7 +289,7 @@ window.MTE_DATA = {
                 id: 'fleet',
                 palette: 'w-ice',
                 cardTheme: 'ice',
-                pattern: 'net',
+                pattern: 'route',
                 title: 'Integrated Fleet Management System',
                 sub: 'Operations & Field Tracking Suite',
                 desc: 'An end-to-end operational platform giving you real-time visibility over vehicles, drivers, routes, and maintenance schedules to raise efficiency and cut operating costs.',
@@ -309,7 +309,7 @@ window.MTE_DATA = {
                 id: 'language',
                 palette: 'w-mint',
                 cardTheme: 'mint',
-                pattern: 'dots',
+                pattern: 'waves',
                 title: 'Linguistic Empowerment Initiative',
                 sub: 'Interactive Digital Language Program',
                 desc: 'A specialized digital program designed to elevate practical language and communication skills for organizations and individuals through flexible interactive tracks.',
@@ -397,4 +397,84 @@ window.MTE_DATA = {
         ]
     }
 };
+
+/* Centralized Official Social Accounts & Universal Cross-OS / Cross-Browser Router
+   Ensures direct native-app Universal Links / App Links on iOS, iPadOS & Android,
+   WebView intent breakout on Android embedded browsers, and safe new-tab HTTPS navigation on Windows, macOS & Linux. */
+window.MTE_SOCIALS = {
+    x: {
+        web: 'https://x.com/MTESaudi',
+        androidIntent: 'intent://x.com/MTESaudi#Intent;scheme=https;package=com.twitter.android;S.browser_fallback_url=https%3A%2F%2Fx.com%2FMTESaudi;end'
+    },
+    linkedin: {
+        web: 'https://www.linkedin.com/company/modern-technologies-empowerment/',
+        androidIntent: 'intent://www.linkedin.com/company/modern-technologies-empowerment/#Intent;scheme=https;package=com.linkedin.android;S.browser_fallback_url=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fmodern-technologies-empowerment%2F;end'
+    },
+    instagram: {
+        web: 'https://www.instagram.com/mtesaudi/',
+        androidIntent: 'intent://www.instagram.com/_u/mtesaudi/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2Fmtesaudi%2F;end'
+    },
+    whatsapp: {
+        /* wa.me works universally across WhatsApp & WhatsApp Business on iOS/Android, plus WhatsApp Desktop & Web on Mac/Windows */
+        web: 'https://wa.me/966501457671'
+    },
+    tiktok: {
+        web: ''
+    }
+};
+
+window.MTE_INIT_SOCIALS = function (root) {
+    const scope = root || document;
+    const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+    const maxTouch = (typeof navigator !== 'undefined' && navigator.maxTouchPoints) || 0;
+    const isIOS = /iPhone|iPod|iPad/i.test(ua) || (/Macintosh/i.test(ua) && maxTouch > 1);
+    const isAndroid = /Android/i.test(ua);
+    const isMobileOS = isIOS || isAndroid;
+    const isAndroidInAppWebView = isAndroid && /\bwv\b/i.test(ua) && /(FBAN|FBAV|Instagram|LinkedInApp|TwitterAndroid|TikTok|BytedanceWebview|Line\/)/i.test(ua);
+
+    scope.querySelectorAll('a[data-social]').forEach(a => {
+        const key = (a.getAttribute('data-social') || '').toLowerCase();
+        const entry = window.MTE_SOCIALS && window.MTE_SOCIALS[key];
+        const webUrl = entry && entry.web ? entry.web : '';
+
+        if (!webUrl) {
+            a.setAttribute('href', '#');
+            a.removeAttribute('target');
+            a.removeAttribute('rel');
+            a.setAttribute('aria-disabled', 'true');
+            if (!a.dataset.socialBound) {
+                a.dataset.socialBound = '1';
+                a.addEventListener('click', e => e.preventDefault());
+            }
+            return;
+        }
+
+        a.removeAttribute('aria-disabled');
+        if (isAndroidInAppWebView && entry.androidIntent) {
+            a.setAttribute('href', entry.androidIntent);
+            a.removeAttribute('target');
+            a.setAttribute('rel', 'noopener noreferrer');
+        } else if (isMobileOS) {
+            /* Direct un-intercepted HTTPS navigation without target="_blank" allows iOS Safari Universal Links
+               and Android App Links to launch the native app if installed, or fall back cleanly to mobile web. */
+            a.setAttribute('href', webUrl);
+            a.removeAttribute('target');
+            a.setAttribute('rel', 'noopener noreferrer');
+        } else {
+            /* Desktop (Windows, macOS, Linux, ChromeOS): open canonical HTTPS profile in a new tab */
+            a.setAttribute('href', webUrl);
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener noreferrer');
+        }
+    });
+};
+
+if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => window.MTE_INIT_SOCIALS());
+    } else {
+        window.MTE_INIT_SOCIALS();
+    }
+}
+
 

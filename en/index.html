@@ -417,21 +417,21 @@
             }
 
             :root[data-mode="light"] {
-                --bg: #ffffff;
-                --glow: #eaf1ff;
+                --bg: #f6f8fd;
+                --glow: #e4eeff;
                 --grid: rgba(35, 61, 145, .09);
                 --fg: #101c4a;
                 --muted: #4c5678;
                 --card: #ffffff;
-                --line: #e1e7f5;
+                --line: #dce5f4;
                 --cyan: #0b7fae;
                 --top: #ffffff;
                 --sideL: #dde5f8;
                 --sideR: #c2cdee;
                 --bar: rgb(255 255 255/.88);
-                --band: #f4f7fc;
+                --band: #eaf0fa;
                 --card-r: 20px;
-                --card-sh: 0 8px 24px rgb(10 17 46/.05);
+                --card-sh: 0 10px 26px rgb(16 28 74/.065), 0 2px 6px rgb(16 28 74/.03);
                 --card-sh-hover: 0 18px 36px rgb(10 17 46/.12);
                 --plinth: #eef3ff;
                 --pill: #ffffff;
@@ -2357,10 +2357,23 @@
                 overflow: hidden;
                 isolation: isolate;
                 background: var(--tint);
-                border: 1px solid var(--line);
+                border: 1px solid var(--card-border, var(--line));
                 border-radius: 20px;
                 padding: 32px 24px 88px;
-                transition: transform .3s, box-shadow .3s
+                box-shadow: var(--card-shadow, none);
+                scroll-margin-top: 104px;
+                transition: transform .3s, box-shadow .3s, border-color .3s
+            }
+
+            .work::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                inset-inline: 0;
+                height: 4px;
+                z-index: 3;
+                background: var(--card-bar, transparent);
+                pointer-events: none
             }
 
             .work.big {
@@ -2397,12 +2410,17 @@
                 stroke: #08102c
             }
 
-            .work.mint {
-                --tint: linear-gradient(145deg, #0f1f4a 0%, #152d68 100%)
+            .work.sky {
+                --tint: linear-gradient(145deg, #0b2242 0%, #11355c 100%)
             }
 
+            .work.mint {
+                --tint: linear-gradient(145deg, #0c2636 0%, #113b4a 100%)
+            }
+
+            .work.indigo,
             .work.sand {
-                --tint: linear-gradient(145deg, #0c2438 0%, #11354f 100%)
+                --tint: linear-gradient(145deg, #131948 0%, #1e276b 100%)
             }
 
             :root[data-mode="light"] .work.no-media:hover h3,
@@ -2413,14 +2431,14 @@
             }
             :root[data-mode="light"] .work.no-media:hover .sub,
             :root[data-mode="light"] .work.no-media:focus-within .sub {
-                color: var(--cyan)
+                color: var(--card-accent, var(--cyan))
             }
             :root[data-mode="light"] .work.no-media:hover .desc,
             :root[data-mode="light"] .work.no-media:focus-within .desc,
             :root[data-mode="light"] .work.no-media:hover .client small,
             :root[data-mode="light"] .work.no-media:focus-within .client small {
-                color: var(--muted);
-                border-bottom-color: var(--line)
+                color: var(--card-muted, var(--muted));
+                border-bottom-color: var(--card-divider, var(--line))
             }
             :root[data-mode="light"] .work.no-media:hover .work-more,
             :root[data-mode="light"] .work.no-media:focus-within .work-more {
@@ -2435,24 +2453,71 @@
                 --tint: linear-gradient(145deg, #0d1c47 0%, #153070 100%)
             }
 
+            :root {
+                --in-oklab: ;
+            }
+
+            @supports (background: linear-gradient(in oklab, white, black)) {
+                :root {
+                    --in-oklab: in oklab;
+                }
+            }
+
             :root[data-mode="light"] .work {
                 --tint: #ffffff;
-                border-color: var(--line);
-                box-shadow: var(--card-sh, 0 8px 24px rgb(10 17 46/.05))
+                --card-border: var(--line);
+                --card-shadow: var(--card-sh, 0 8px 24px rgb(10 17 46/.05))
             }
 
             :root[data-mode="light"] .work.star {
-                --tint: linear-gradient(155deg, #0b1644 0%, #162e7a 100%);
-                border-color: rgb(22 46 122/.35);
-                box-shadow: 0 18px 40px rgb(11 22 68/.18)
+                --tint: linear-gradient(155deg var(--in-oklab), #0b1644 0%, #162e7a 100%);
+                --card-border: rgb(22 46 122/.35);
+                --card-shadow: 0 18px 40px rgb(11 22 68/.18)
             }
 
-            :root[data-mode="light"] .work.mint,
-            :root[data-mode="light"] .work.sand,
+            :root[data-mode="light"] .work.sky {
+                --tint: radial-gradient(125% 95% at 100% 0%, rgb(14 165 233/.16) 0%, transparent 58%), linear-gradient(150deg var(--in-oklab), #f3fbff 0%, #dff3fb 56%, #d0ecf8 100%);
+                --card-border: #a6d7f2;
+                --card-bar: linear-gradient(90deg, #0284c7 0%, #22d3ee 100%);
+                --card-accent: #0b6b8a;
+                --card-btn: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+                --card-divider: rgb(3 105 161/.15);
+                --card-muted: #38496a;
+                --card-shadow: 0 12px 28px rgb(3 105 161/.09), 0 2px 6px rgb(10 17 46/.04)
+            }
+
+            :root[data-mode="light"] .work.indigo,
+            :root[data-mode="light"] .work.sand {
+                --tint: radial-gradient(125% 95% at 100% 0%, rgb(99 102 241/.15) 0%, transparent 58%), linear-gradient(150deg var(--in-oklab), #f7f6ff 0%, #ebe9fe 56%, #dfdcfc 100%);
+                --card-border: #c1c0f5;
+                --card-bar: linear-gradient(90deg, #3730a3 0%, #6366f1 100%);
+                --card-accent: #3b369c;
+                --card-btn: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+                --card-divider: rgb(55 48 163/.14);
+                --card-muted: #3b4468;
+                --card-shadow: 0 12px 28px rgb(55 48 163/.09), 0 2px 6px rgb(10 17 46/.04)
+            }
+
             :root[data-mode="light"] .work.ice {
-                --tint: #ffffff;
-                border-color: var(--line);
-                box-shadow: var(--card-sh, 0 8px 24px rgb(10 17 46/.05))
+                --tint: radial-gradient(125% 95% at 100% 0%, rgb(35 61 145/.15) 0%, transparent 58%), linear-gradient(150deg var(--in-oklab), #f3f7ff 0%, #e1ebfd 56%, #d2e1fa 100%);
+                --card-border: #b1c7f2;
+                --card-bar: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 100%);
+                --card-accent: #1d3b8b;
+                --card-btn: linear-gradient(135deg, #1e3a8a 0%, #2548a8 100%);
+                --card-divider: rgb(30 58 138/.15);
+                --card-muted: #39466a;
+                --card-shadow: 0 12px 28px rgb(30 58 138/.09), 0 2px 6px rgb(10 17 46/.04)
+            }
+
+            :root[data-mode="light"] .work.mint {
+                --tint: radial-gradient(125% 95% at 100% 0%, rgb(13 148 136/.15) 0%, transparent 58%), linear-gradient(150deg var(--in-oklab), #f2fcf8 0%, #ddf6eb 56%, #cdeee0 100%);
+                --card-border: #a5ddc7;
+                --card-bar: linear-gradient(90deg, #0f766e 0%, #14b8a6 100%);
+                --card-accent: #0d6b58;
+                --card-btn: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+                --card-divider: rgb(15 118 110/.15);
+                --card-muted: #354b5e;
+                --card-shadow: 0 12px 28px rgb(15 118 110/.09), 0 2px 6px rgb(10 17 46/.04)
             }
 
             @media (prefers-reduced-motion: no-preference) {
@@ -2569,9 +2634,9 @@
                 z-index: -1;
                 inset: auto 0 0 0;
                 height: 55%;
-                opacity: .16;
-                -webkit-mask: linear-gradient(to top right, #000, transparent 70%);
-                mask: linear-gradient(to top right, #000, transparent 70%)
+                opacity: .21;
+                -webkit-mask: linear-gradient(to top right, #000, transparent 72%);
+                mask: linear-gradient(to top right, #000, transparent 72%)
             }
 
             .work.star::after {
@@ -2579,11 +2644,19 @@
             }
 
             .work.net::after {
-                background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGE3OGM4IiBzdHJva2Utd2lkdGg9IjEuMiI+PHBhdGggZD0iTTEwIDYwVjMwbDEyLTEyVjRNMzQgNjBWNDJoMTZWMTRNNTggNjBWMjRsLTEwLTEwIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSIzIiByPSIyLjUiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjExIiByPSIyLjUiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjQyIiByPSIyLjUiLz48Y2lyY2xlIGN4PSIxMCIgY3k9IjMwIiByPSIyLjUiLz48L3N2Zz4=")
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='60' fill='none' stroke='%230284c7' stroke-width='1.25'%3E%3Cpath d='M10 60V30l12-12V4M34 60V42h16V14M58 60V24l-10-10'/%3E%3Ccircle cx='22' cy='3' r='2.5'/%3E%3Ccircle cx='50' cy='11' r='2.5'/%3E%3Ccircle cx='34' cy='42' r='2.5'/%3E%3Ccircle cx='10' cy='30' r='2.5'/%3E%3C/svg%3E")
             }
 
             .work.dots::after {
-                background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGE3OGM4IiBzdHJva2Utd2lkdGg9IjEuMiI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iNCIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iMzIiIHI9IjQiLz48cGF0aCBkPSJNMTUgMTVsMTggMTRNMzYgMjhWNk04IDEySDBNNDAgMzJoOE0xMiAxNnYyNCIvPjwvc3ZnPg==")
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='44' fill='none' stroke='%234f46e5' stroke-width='1.25'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='36' cy='32' r='4'/%3E%3Cpath d='M15 15l18 14M36 28V6M8 12H0M40 32h8M12 16v24'/%3E%3C/svg%3E")
+            }
+
+            .work.route::after {
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23233d91' stroke-width='1.25'%3E%3Cpath d='M0 16h24l16 16h24M0 48h20l12-12M32 0v20M48 32v32'/%3E%3Ccircle cx='24' cy='16' r='3'/%3E%3Ccircle cx='40' cy='32' r='3'/%3E%3Crect x='17' y='45' width='6' height='6' rx='1.5'/%3E%3C/svg%3E")
+            }
+
+            .work.waves::after {
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%230d9488' stroke-width='1.25'%3E%3Cpath d='M0 42c7.5-10 22.5-10 30 0s22.5 10 30 0M0 22c7.5-10 22.5-10 30 0s22.5 10 30 0'/%3E%3Ccircle cx='15' cy='34.5' r='2.5'/%3E%3Ccircle cx='45' cy='29.5' r='2.5'/%3E%3C/svg%3E")
             }
 
             .work h3 {
@@ -2732,15 +2805,15 @@
 
             .work .sub {
                 margin: 2px 0 0;
-                color: var(--cyan);
+                color: var(--card-accent, var(--cyan));
                 font-weight: 600
             }
 
             .work .desc {
                 margin: 12px 0 20px;
                 padding-bottom: 20px;
-                border-bottom: 1px solid var(--line);
-                color: var(--muted)
+                border-bottom: 1px solid var(--card-divider, var(--line));
+                color: var(--card-muted, var(--muted))
             }
 
             .client {
@@ -2756,13 +2829,15 @@
                 box-sizing: border-box;
                 object-fit: contain;
                 background: #fff;
+                border: 1px solid var(--card-divider, transparent);
                 border-radius: 12px;
-                padding: 6px
+                padding: 6px;
+                box-shadow: 0 4px 12px rgb(16 28 74/.06)
             }
 
             .client small {
                 display: block;
-                color: var(--muted);
+                color: var(--card-muted, var(--muted));
                 font-size: .78rem
             }
 
@@ -2797,15 +2872,23 @@
                 border-radius: 50%;
                 display: grid;
                 place-items: center;
-                background: var(--btn);
-                transition: transform .22s ease, background-color .25s ease;
+                background: var(--card-btn, var(--btn));
+                box-shadow: 0 6px 16px rgb(16 28 74/.16);
+                transition: transform .22s ease, background .25s ease, box-shadow .25s ease;
                 z-index: 3;
+            }
+
+            @media (forced-colors: active) {
+                .go .go-ico {
+                    border: 1px solid ButtonText;
+                }
             }
 
             .work:hover .go .go-ico,
             .work:focus-within .go .go-ico {
                 transform: scale(1.08);
                 background: var(--cyan);
+                box-shadow: 0 8px 20px rgb(34 211 238/.34);
             }
 
             .work:hover .go svg,
@@ -3413,7 +3496,6 @@
             }
             /* News Section (أخبارنا — ported from SectorExperience layered deck + autoplay) */
             #news {
-                border-top: 1px solid var(--line);
                 overflow-x: hidden;
                 overflow-x: clip
             }
@@ -3602,16 +3684,16 @@
 
             :root[data-mode="light"] .news-panel {
                 background:
-                    radial-gradient(ellipse 72% 62% at 88% 0%, rgb(34 211 238/.13), transparent 64%),
-                    linear-gradient(155deg, #edf3fc 0%, #dee9f9 100%);
-                border-color: #c4d5ef;
-                box-shadow: 0 22px 44px -26px rgb(16 28 74/.24), inset 0 1px 0 rgb(255 255 255/.78)
+                    radial-gradient(ellipse 72% 58% at 88% 0%, rgb(34 211 238/.09), transparent 62%),
+                    #ffffff;
+                border-color: #c5d5ee;
+                box-shadow: 0 20px 42px -24px rgb(16 28 74/.20), 0 2px 8px rgb(16 28 74/.05)
             }
 
             :root[data-mode="light"] .news-panel .news-arrow {
-                background: #ffffff;
-                border-color: #c4d4ee;
-                box-shadow: 0 2px 8px rgb(16 28 74/.08)
+                background: #eef3fb;
+                border-color: #cad8ef;
+                box-shadow: 0 2px 6px rgb(16 28 74/.05)
             }
 
             :root[data-mode="light"] .news-panel .news-arrow:hover {
@@ -3819,7 +3901,7 @@
             <header id="site-header" class="scrolled">
                 <div class="bar"><a class="brand-link" href="#top" aria-label="Modern Technologies Empowerment"><svg
                             class="logo" viewBox="45 525 1845 880"></svg></a>
-                    <nav aria-label="Main Navigation"><a href="#about">About</a><a href="#work">Work &amp; Products</a><a href="#partners">Partners</a><a href="#news">News</a>
+                    <nav aria-label="Main Navigation"><a href="#about">About</a><a href="#partners">Partners</a><a href="#work">Work &amp; Products</a><a href="#news">News</a>
                     </nav>
                     <div class="bar-actions"><button id="mode" type="button" hidden>☾ Dark</button><a
                             class="lang-switch" href="../index.html" lang="ar" aria-label="النسخة العربية">عربي</a><a
@@ -3830,8 +3912,7 @@
                             </svg></button></div>
                 </div>
                 <div class="mobile-nav" id="mobile-nav" hidden>
-                    <a href="#about">About</a><a href="#work">Work &amp; Products</a><a
-                        href="#partners">Partners</a><a href="#news">News</a><a href="../index.html" lang="ar">النسخة
+                    <a href="#about">About</a><a href="#partners">Partners</a><a href="#work">Work &amp; Products</a><a href="#news">News</a><a href="../index.html" lang="ar">النسخة
                         العربية (AR)</a><a class="mobile-cta" href="#contact">Contact Us</a>
                 </div>
             </header>
@@ -3848,17 +3929,6 @@
                     <a class="btn" href="#contact">Contact Us</a>
                 </div>
                 <button id="pause" type="button" hidden>Pause Motion</button>
-            </section>
-            <section id="partners">
-                <div class="wrap">
-                    <h2 class="title partners-title">Our Partners</h2>
-                    <p class="muted partners-lead">Trusted by leading public and private organizations across Saudi
-                        Arabia</p>
-                </div>
-                <div class="partners-marquee" dir="ltr" aria-label="Success Partners">
-                    <div class="partners-track" id="partners-track"></div>
-                </div>
-                <div class="sec-footer sec-footer--marquee"><a class="sec-more" href="partners.html"><span>View All Partners</span><span class="sec-arrow" aria-hidden="true">→</span></a></div>
             </section>
             <section id="about">
                 <div class="wrap about">
@@ -3877,6 +3947,17 @@
                     <div class="about-pills" id="about-pills" role="group" aria-label="MTE practices"></div>
                 </div>
                 <div class="sec-footer sec-footer--about"><a class="sec-more" href="about.html"><span>Learn More About MTE</span><span class="sec-arrow" aria-hidden="true">→</span></a></div>
+            </section>
+            <section id="partners">
+                <div class="wrap">
+                    <h2 class="title partners-title">Our Partners</h2>
+                    <p class="muted partners-lead">Trusted by leading public and private organizations across Saudi
+                        Arabia</p>
+                </div>
+                <div class="partners-marquee" dir="ltr" aria-label="Success Partners">
+                    <div class="partners-track" id="partners-track"></div>
+                </div>
+                <div class="sec-footer sec-footer--marquee"><a class="sec-more" href="partners.html"><span>View All Partners</span><span class="sec-arrow" aria-hidden="true">→</span></a></div>
             </section>
             <section class="band">
                 <div class="wrap">
@@ -4158,9 +4239,9 @@
                             <h2>Quick Links</h2>
                             <ul>
                                 <li><a href="about.html">About</a></li>
+                                <li><a href="partners.html">Partners</a></li>
                                 <li><a href="work.html">Work &amp; Products</a></li>
                                 <li><a href="#how">Process</a></li>
-                                <li><a href="partners.html">Partners</a></li>
                                 <li><a href="news.html">News</a></li>
                             </ul>
                         </div>
@@ -4560,7 +4641,7 @@
                 updateHdr();
 
                 if ('IntersectionObserver' in window) {
-                    const tracked = ['about', 'work', 'products', 'partners', 'news']
+                    const tracked = ['about', 'partners', 'work', 'news']
                         .map(id => document.getElementById(id)).filter(Boolean);
                     const spy = new IntersectionObserver(entries => {
                         entries.forEach(en => {
@@ -5062,7 +5143,7 @@
                         const cls = ['work', p.featured ? 'big' : '', p.cardTheme || '', p.pattern || 'dots', p.image ? '' : 'no-media'].filter(Boolean).join(' ');
                         const media = p.image ? '<div class="work-media" aria-hidden="true"><img src="' + p.image + '" loading="lazy" decoding="async" alt=""></div>' : '';
                         const medal = p.awardBadge ? '<a class="award-medal-link" href="' + (p.awardHref || 'https://saifair.sa/') + '" target="_blank" rel="noopener noreferrer" aria-label="' + (p.awardTooltip || p.awardBadge) + '"><img class="award-medal" src="../assets/projects/saif-medal-silver.png" width="72" height="72" alt="' + p.awardBadge + '" loading="lazy" decoding="async"><span class="award-tooltip" role="tooltip"><span>' + (p.awardTooltip || '') + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></a><span class="award-badge">' + p.awardBadge + '</span>' : '';
-                        return '<article class="' + cls + '">' +
+                        return '<article id="work-' + p.id + '" data-project-id="' + p.id + '" class="' + cls + '">' +
                             media +
                             medal +
                             '<h3>' + p.title + '</h3>' +

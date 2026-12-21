@@ -48,7 +48,7 @@
             const list = (window.MTE_DATA && window.MTE_DATA.en.projects) || [];
             if (!grid) return;
             grid.innerHTML = list.map(p => `
-                <article class="work-card ${p.palette}${p.featured ? ' is-featured' : ''}">
+                <article id="work-${p.id}" data-project-id="${p.id}" class="work-card ${p.palette}${p.featured ? ' is-featured' : ''}">
                     ${p.image ? `<div class="work-card-media" aria-hidden="true"><img src="${p.image}" alt="" loading="lazy" decoding="async"></div>` : ''}
                     <div class="work-card-body">
                         <div class="work-card-meta">${p.award ? `<span class="work-tag work-tag--silver"><img src="../assets/projects/saif-medal-silver.png" width="18" height="18" alt="" aria-hidden="true">${p.award}</span>` : ''}${p.tags.map(t => `<span class="work-tag">${t}</span>`).join('')}</div>
