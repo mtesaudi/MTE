@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /ar/project
+Disallow: /ar/project.html
+Disallow: /en/project
+Disallow: /en/project.html
+Disallow: /ar/products
+Disallow: /ar/products.html
+Disallow: /en/products
+Disallow: /en/products.html
+Disallow: /scripts/utilities/
+Disallow: /docs/
+
+Sitemap: https://mtesaudi.com/sitemap.xml

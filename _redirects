@@ -1,0 +1,26 @@
+# Permanent 301 redirects for symmetrical /ar/* & /en/* architecture (Cloudflare Pages)
+# 1. Consolidate /ar/ homepage alias onto canonical root /
+/ar / 301
+/ar/ / 301
+/ar/index.html / 301
+
+# 2. Preserve all previous root Arabic subpage & case-study URLs
+/about /ar/about 301
+/about.html /ar/about 301
+/work /ar/work 301
+/work.html /ar/work 301
+/partners /ar/partners 301
+/partners.html /ar/partners 301
+/news /ar/news 301
+/news.html /ar/news 301
+/project /ar/project.html 301
+/project.html /ar/project.html 301
+/projects/:slug /ar/projects/:slug 301
+
+# 3. Consolidated legacy /products routes
+/products /ar/work 301
+/products.html /ar/work 301
+/ar/products /ar/work 301
+/ar/products.html /ar/work 301
+/en/products /en/work 301
+/en/products.html /en/work 301
