@@ -11,4 +11,26 @@ Disallow: /en/products.html
 Disallow: /scripts/utilities/
 Disallow: /docs/
 
+# Explicit AI Search & LLM Crawler Allowances
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://mtesaudi.com/sitemap.xml

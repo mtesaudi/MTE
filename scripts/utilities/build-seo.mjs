@@ -55,8 +55,25 @@ function baseGraphNodes(lang) {
         '@id': `${ORIGIN}/#organization`,
         name: isEn ? SITE.brandEn : SITE.brandAr,
         alternateName: isEn
-            ? ['MTE', SITE.brandFullEn, SITE.brandAr, SITE.brandFullAr]
-            : ['MTE', SITE.brandFullAr, SITE.brandEn, SITE.brandFullEn],
+            ? ['MTE', SITE.brandFullEn, SITE.brandAr, SITE.brandFullAr, 'ام تي اي']
+            : ['MTE', 'ام تي اي', SITE.brandFullAr, SITE.brandEn, SITE.brandFullEn],
+        knowsAbout: isEn
+            ? [
+                'Custom Software Development',
+                'IT Solutions & Systems Integration',
+                'Technology Consulting & Digital Transformation',
+                'Cloud Computing Services',
+                'Artificial Intelligence Solutions',
+                'Cybersecurity'
+            ]
+            : [
+                'تطوير البرمجيات المخصصة',
+                'حلول تقنية المعلومات',
+                'الاستشارات التقنية والتحول الرقمي',
+                'الخدمات السحابية',
+                'حلول الذكاء الاصطناعي',
+                'الأمن السيبراني'
+            ],
         url: `${ORIGIN}/`,
         logo: {
             '@type': 'ImageObject',
@@ -150,6 +167,61 @@ function servicesItemListNode(lang, canonicalUrl) {
                 description: s.desc,
                 provider: { '@id': `${ORIGIN}/#organization` },
                 areaServed: { '@type': 'Country', name: isEn ? 'Saudi Arabia' : 'المملكة العربية السعودية' }
+            }
+        }))
+    };
+}
+
+function faqPageNode(lang, canonicalUrl) {
+    const isEn = lang === 'en';
+    const faqs = isEn
+        ? [
+            {
+                q: 'Who is Modern Technologies Empowerment (MTE)?',
+                a: 'Modern Technologies Empowerment (MTE — تمكين التقنيات الحديثة) is a Saudi technology solutions and services company (CR: 7053292673, VAT: 314544268700003) that partners with organizations and individuals from consulting and software engineering through live operations.'
+            },
+            {
+                q: 'What technology services does MTE provide in Saudi Arabia?',
+                a: 'MTE delivers six integrated practice areas: Custom Software Development, IT Solutions & Systems Integration, Technology Consulting, Cloud Services, Applied Artificial Intelligence (AI) Solutions, and Cybersecurity.'
+            },
+            {
+                q: 'What notable platforms has MTE built?',
+                a: 'MTE has engineered national, institutional, and enterprise platforms including Qimam AlHaramain (qimam-alharamain), Qimam AlUlum Academy (qimam-academy), Zomala (silver medal winner at SAIF), Fleet Management, and the Language Immersion Platform.'
+            },
+            {
+                q: 'How can organizations contact MTE to start a project?',
+                a: 'Organizations can submit a project inquiry on https://mtesaudi.com/en/#contact, email info@mtesaudi.com, or reach MTE via phone/WhatsApp at +966501457671.'
+            }
+        ]
+        : [
+            {
+                q: 'من هي شركة تمكين التقنيات الحديثة (MTE / ام تي اي)؟',
+                a: 'تمكين التقنيات الحديثة (MTE) شركة حلول وخدمات تقنية سعودية (السجل التجاري: 7053292673، الرقم الضريبي: 314544268700003) تعمل مع المنشآت والأفراد من الاستشارة والتصميم حتى التطوير والتشغيل المستدام.'
+            },
+            {
+                q: 'ما الخدمات التقنية التي تقدمها MTE في السعودية؟',
+                a: 'تقدم MTE ستة مجالات مترابطة: تطوير البرمجيات المخصصة، حلول تقنية المعلومات، الاستشارات التقنية والتحول الرقمي، الخدمات السحابية، حلول الذكاء الاصطناعي، والأمن السيبراني.'
+            },
+            {
+                q: 'ما أبرز المنصات والمشاريع التي طورتها تمكين التقنيات الحديثة؟',
+                a: 'طورت MTE منصات وطنية ومؤسسية أبرزها: قمم الحرمين، أكاديمية قمم العلوم، منصة زملاء (الحائزة على الميدالية الفضية في منتدى سيف)، نظام إدارة الأسطول، ومنصة الانغماس اللغوي.'
+            },
+            {
+                q: 'كيف يمكن التواصل مع MTE لبدء مشروع تقني؟',
+                a: 'يمكن إرسال طلب مشروع عبر https://mtesaudi.com/#contact أو مراسلة البريد info@mtesaudi.com أو التواصل عبر الهاتف وواتساب على 966501457671+.'
+            }
+        ];
+
+    return {
+        '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
+        inLanguage: isEn ? 'en' : 'ar-SA',
+        mainEntity: faqs.map(item => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.a
             }
         }))
     };
@@ -590,7 +662,8 @@ function buildHomepage(lang) {
             isPartOf: { '@id': `${ORIGIN}/#website` },
             about: { '@id': `${ORIGIN}/#organization` }
         },
-        servicesItemListNode(lang, canonicalUrl)
+        servicesItemListNode(lang, canonicalUrl),
+        faqPageNode(lang, canonicalUrl)
     ];
 
     const headHtml = renderSeoHead({
@@ -704,7 +777,8 @@ function buildAboutPage(lang) {
             { name: isEn ? 'Home' : 'الرئيسية', url: isEn ? '/en/' : '/' },
             { name: isEn ? 'About Us' : 'من نحن' }
         ]),
-        servicesItemListNode(lang, canonicalUrl)
+        servicesItemListNode(lang, canonicalUrl),
+        faqPageNode(lang, canonicalUrl)
     ];
 
     const headHtml = renderSeoHead({
@@ -1799,9 +1873,105 @@ Disallow: /en/products.html
 Disallow: /scripts/utilities/
 Disallow: /docs/
 
+# Explicit AI Search & LLM Crawler Allowances
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: ${ORIGIN}/sitemap.xml
 `;
     fs.writeFileSync(path.join(ROOT, 'robots.txt'), robotsTxt, 'utf8');
+
+    // Generate /llms.txt & /llms-full.txt for AI agents and answer engines
+    const llmsTxt = `# ${SITE.brandFullEn} | ${SITE.brandFullAr}
+
+> Saudi technology solutions and services company delivering custom software engineering, IT integration, cloud services, applied AI, technology consulting, and cybersecurity — from consulting through live operations.
+
+## Company Identity
+- **Official Name (EN):** ${SITE.brandFullEn}
+- **Official Name (AR):** ${SITE.brandFullAr} (ام تي اي)
+- **Website:** ${ORIGIN}/
+- **Country / Market:** Saudi Arabia (المملكة العربية السعودية)
+- **Saudi CR:** ${SITE.crNumber} | **VAT:** ${SITE.vatNumber}
+- **Contact:** ${SITE.email} | ${SITE.phone} | ${SITE.whatsappUrl}
+- **Official Profiles:** ${SITE.sameAs.join(' | ')}
+
+## Core Pages
+- [Arabic Homepage](${ORIGIN}/)
+- [English Homepage](${ORIGIN}/en/)
+- [About Us (AR)](${ORIGIN}/ar/about) | [About Us (EN)](${ORIGIN}/en/about)
+- [Work & Products (AR)](${ORIGIN}/ar/work) | [Work & Products (EN)](${ORIGIN}/en/work)
+- [Partners (AR)](${ORIGIN}/ar/partners) | [Partners (EN)](${ORIGIN}/en/partners)
+- [News & Updates (AR)](${ORIGIN}/ar/news) | [News & Updates (EN)](${ORIGIN}/en/news)
+- [Full AI Knowledge Base](${ORIGIN}/llms-full.txt)
+
+## Six Integrated Practice Areas
+${MTE_DATA.en.services.map((s, i) => `- **${s.title}** (${MTE_DATA.ar.services[i].title}): ${s.desc}`).join('\n')}
+
+## Featured Case Studies
+${MTE_DATA.en.projects.map((p, i) => `- [${p.title} (${MTE_DATA.ar.projects[i].title})](${ORIGIN}/en/projects/${p.id}): ${p.summary}`).join('\n')}
+`;
+    fs.writeFileSync(path.join(ROOT, 'llms.txt'), llmsTxt, 'utf8');
+
+    const llmsFullTxt = `# ${SITE.brandFullEn} (${SITE.brandFullAr}) — Full Knowledge Base
+
+> Last updated: ${LASTMOD} | Canonical Origin: ${ORIGIN}/
+
+## 1. Organization Overview
+- **English Name:** ${SITE.brandFullEn}
+- **Arabic Name:** ${SITE.brandFullAr} (also searched as: ام تي اي، تمكين التقنيات، تمكين)
+- **Commercial Registration (CR):** ${SITE.crNumber}
+- **VAT Registration Number:** ${SITE.vatNumber}
+- **Email:** ${SITE.email}
+- **Phone / WhatsApp:** ${SITE.phone} (${SITE.whatsappUrl})
+- **Social:** ${SITE.sameAs.join(', ')}
+
+## 2. Services (English & Arabic)
+${MTE_DATA.en.services.map((s, i) => {
+    const ar = MTE_DATA.ar.services[i];
+    return `### ${s.title} | ${ar.title}
+- **EN:** ${s.desc}
+  - ${s.bullets.join('\n  - ')}
+- **AR:** ${ar.desc}
+  - ${ar.bullets.join('\n  - ')}`;
+}).join('\n\n')}
+
+## 3. Case Studies & Platforms
+${MTE_DATA.en.projects.map((p, i) => {
+    const ar = MTE_DATA.ar.projects[i];
+    return `### ${p.title} | ${ar.title}
+- **URL (EN):** ${ORIGIN}/en/projects/${p.id}
+- **URL (AR):** ${ORIGIN}/ar/projects/${p.id}
+- **Client:** ${p.clientName} (${ar.clientName})
+- **Type:** ${p.type} (${ar.type})${p.liveUrl ? `\n- **Live Platform:** ${p.liveUrl}` : ''}
+- **Summary (EN):** ${p.summary}
+- **Summary (AR):** ${ar.summary}`;
+}).join('\n\n')}
+
+## 4. Recent News & Announcements
+${MTE_DATA.en.news.map((n, i) => {
+    const ar = MTE_DATA.ar.news[i];
+    return `- **${n.date}** — **${n.title}** (${ar.title}): ${n.summary}`;
+}).join('\n')}
+`;
+    fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), llmsFullTxt, 'utf8');
 
     const redirectsTxt = `# Permanent 301 redirects for symmetrical /ar/* & /en/* architecture (Cloudflare Pages)
 # 1. Consolidate /ar/ homepage alias onto canonical root /
@@ -1870,6 +2040,14 @@ Sitemap: ${ORIGIN}/sitemap.xml
 
 /robots.txt
   Cache-Control: public, max-age=3600, must-revalidate
+
+/llms.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: text/plain; charset=utf-8
 `;
     fs.writeFileSync(path.join(ROOT, '_headers'), headersTxt, 'utf8');
 }

@@ -1,0 +1,36 @@
+# Modern Technologies Empowerment (MTE) | تمكين التقنيات الحديثة (MTE)
+
+> Saudi technology solutions and services company delivering custom software engineering, IT integration, cloud services, applied AI, technology consulting, and cybersecurity — from consulting through live operations.
+
+## Company Identity
+- **Official Name (EN):** Modern Technologies Empowerment (MTE)
+- **Official Name (AR):** تمكين التقنيات الحديثة (MTE) (ام تي اي)
+- **Website:** https://mtesaudi.com/
+- **Country / Market:** Saudi Arabia (المملكة العربية السعودية)
+- **Saudi CR:** 7053292673 | **VAT:** 314544268700003
+- **Contact:** info@mtesaudi.com | +966501457671 | https://wa.me/966501457671
+- **Official Profiles:** https://x.com/MTESaudi | https://www.linkedin.com/company/modern-technologies-empowerment/ | https://www.instagram.com/mtesaudi/
+
+## Core Pages
+- [Arabic Homepage](https://mtesaudi.com/)
+- [English Homepage](https://mtesaudi.com/en/)
+- [About Us (AR)](https://mtesaudi.com/ar/about) | [About Us (EN)](https://mtesaudi.com/en/about)
+- [Work & Products (AR)](https://mtesaudi.com/ar/work) | [Work & Products (EN)](https://mtesaudi.com/en/work)
+- [Partners (AR)](https://mtesaudi.com/ar/partners) | [Partners (EN)](https://mtesaudi.com/en/partners)
+- [News & Updates (AR)](https://mtesaudi.com/ar/news) | [News & Updates (EN)](https://mtesaudi.com/en/news)
+- [Full AI Knowledge Base](https://mtesaudi.com/llms-full.txt)
+
+## Six Integrated Practice Areas
+- **Custom Software Engineering** (تطوير البرمجيات المخصصة): We architect and build tailored web platforms and business applications engineered around your workflows.
+- **IT Solutions & Integration** (حلول ومنتجات تقنية المعلومات): We connect fragmented tools and supply dependable digital infrastructure so your systems work as one.
+- **Technology Consulting** (الاستشارات التقنية والتحول الرقمي): We partner with you before a single line of code is written to turn goals into a clear, practical roadmap.
+- **Cloud Services** (الخدمات السحابية): We migrate and operate your platforms on elastic cloud infrastructure built to handle growth smoothly.
+- **Artificial Intelligence & Automation** (الذكاء الاصطناعي والأتمتة): We deploy practical AI capabilities to automate repetitive workflows and turn data into instant insight.
+- **Cyber Security** (الأمن السيبراني): We assess, harden, and monitor your systems continuously to safeguard data and platform uptime.
+
+## Featured Case Studies
+- [Qimam Al-Haramain Platform (منصة قمم الحرمين)](https://mtesaudi.com/en/projects/qimam-alharamain): An integrated language-training platform built for staff at the General Authority for the Care of the Affairs of the Grand Mosque and the Prophet’s Mosque, delivering interactive text, dialogue, audio, and video lessons to elevate service to pilgrims.
+- [Qimam Al-Ulum Platform (منصة قمم العلوم)](https://mtesaudi.com/en/projects/qimam-academy): An end-to-end digital platform for Qimam Al-Ulum Languages Institute enabling learners to explore programs, upcoming cohorts, and register effortlessly for on-campus or online learning—from foundations through STEP and IELTS prep.
+- [Zomala (زملاء)](https://mtesaudi.com/en/projects/zomala): A peer-to-peer educational community connecting students to exchange knowledge, study summaries, competitions, opportunities, and success stories inside a safe, structured environment.
+- [Integrated Fleet Management System (نظام إدارة الأسطول المتكامل)](https://mtesaudi.com/en/projects/fleet): An end-to-end digital operations suite bringing fleet management together in one place—combining an executive live dashboard, real-time vehicle map, driver, fuel, insurance & maintenance modules, client requests, and a smart official letters engine.
+- [Linguistic Empowerment Initiative (مبادرة التمكين اللغوي)](https://mtesaudi.com/en/projects/language): An integrated digital initiative elevating practical communication skills for frontline staff serving pilgrims—combining interactive text, audio, and video lessons with AI pronunciation analysis and live impact tracking.

@@ -1,0 +1,136 @@
+# Modern Technologies Empowerment (MTE) (تمكين التقنيات الحديثة (MTE)) — Full Knowledge Base
+
+> Last updated: 2026-12-21 | Canonical Origin: https://mtesaudi.com/
+
+## 1. Organization Overview
+- **English Name:** Modern Technologies Empowerment (MTE)
+- **Arabic Name:** تمكين التقنيات الحديثة (MTE) (also searched as: ام تي اي، تمكين التقنيات، تمكين)
+- **Commercial Registration (CR):** 7053292673
+- **VAT Registration Number:** 314544268700003
+- **Email:** info@mtesaudi.com
+- **Phone / WhatsApp:** +966501457671 (https://wa.me/966501457671)
+- **Social:** https://x.com/MTESaudi, https://www.linkedin.com/company/modern-technologies-empowerment/, https://www.instagram.com/mtesaudi/
+
+## 2. Services (English & Arabic)
+### Custom Software Engineering | تطوير البرمجيات المخصصة
+- **EN:** We architect and build tailored web platforms and business applications engineered around your workflows.
+  - Enterprise web platforms and operational portals
+  - Real-time management dashboards and reporting
+  - Clean UX engineered for clarity and speed
+  - Maintainable, scalable long-term architecture
+- **AR:** نصمم ونبني منصات ويب وتطبيقات أعمال مخصصة تناسب طبيعة عملياتك وتتكامل مع أنظمتك الحالية.
+  - منصات مؤسسية وتطبيقات ويب متكاملة
+  - بوابات مستفيدين ولوحات تحكم لحظية
+  - تجربة مستخدم مصممة للوضوح والسرعة
+  - قابلية توسع وصيانة طويلة الأمد
+
+### IT Solutions & Integration | حلول ومنتجات تقنية المعلومات
+- **EN:** We connect fragmented tools and supply dependable digital infrastructure so your systems work as one.
+  - System integration and reliable API gateways
+  - Enterprise infrastructure and network setup
+  - Automated cross-department data flow
+  - Ongoing operations and reliability support
+- **AR:** نوفّر البنية التحتية الرقمية ونربط أنظمتك المتفرقة لتعمل كمنظومة واحدة آمنة ومستقرة.
+  - تكامل الأنظمة وواجهات الربط البرمجي (APIs)
+  - تجهيز البنية التحتية والشبكات المؤسسية
+  - أتمتة تدفق البيانات بين الإدارات
+  - دعم تشغيلي ومراقبة استمرارية الأعمال
+
+### Technology Consulting | الاستشارات التقنية والتحول الرقمي
+- **EN:** We partner with you before a single line of code is written to turn goals into a clear, practical roadmap.
+  - Current-state assessment and gap analysis
+  - Solution architecture and technology selection
+  - Clear scope definition and phased delivery plans
+  - Technical governance and quality assurance
+- **AR:** نشاركك التخطيط قبل التنفيذ لتحويل التحديات والأفكار إلى خارطة طريق عملية وميزانية واضحة.
+  - تحليل الوضع الراهن وتحديد الفجوات التقنية
+  - تصميم المعمارية الرقمية واختيار الحل الأنسب
+  - إعداد نطاق العمل وخطة الإطلاق المرحلي
+  - حوكمة المشاريع وضمان جودة التنفيذ
+
+### Cloud Services | الخدمات السحابية
+- **EN:** We migrate and operate your platforms on elastic cloud infrastructure built to handle growth smoothly.
+  - Secure cloud migration with minimal downtime
+  - Auto-scaling architecture for peak traffic
+  - Automated backups and disaster recovery
+  - Performance tuning and cloud cost optimization
+- **AR:** ننقل أنظمتك إلى بيئة سحابية مرنة تتحمل ذروات الطلب وتخفض تكاليف التشغيل والتوقف.
+  - ترحيل الأنظمة والبيانات إلى السحابة بأمان
+  - معمارية مرنة تتوسع تلقائياً مع النمو
+  - نسخ احتياطي واستعادة سريعة للكوارث
+  - تحسين الأداء وإدارة التكلفة السحابية
+
+### Artificial Intelligence & Automation | الذكاء الاصطناعي والأتمتة
+- **EN:** We deploy practical AI capabilities to automate repetitive workflows and turn data into instant insight.
+  - Intelligent WhatsApp and digital assistants
+  - Workflow automation and smart reporting
+  - Actionable analytics for faster decisions
+  - Seamless AI integration inside existing tools
+- **AR:** نطبّق حلول الذكاء الاصطناعي العملية لأتمتة المهام اليومية واستخلاص رؤى فورية من بياناتك.
+  - مساعدون أذكياء عبر واتساب والقنوات الرقمية
+  - أتمتة المهام المتكررة وتقارير الأداء الذكية
+  - تحليل البيانات لدعم اتخاذ القرار
+  - دمج نماذج الذكاء الاصطناعي داخل أنظمتك
+
+### Cyber Security | الأمن السيبراني
+- **EN:** We assess, harden, and monitor your systems continuously to safeguard data and platform uptime.
+  - Vulnerability assessments and application hardening
+  - Data protection and access control governance
+  - Security monitoring and rapid incident response
+  - Alignment with national cybersecurity standards
+- **AR:** نقيّم أنظمتك ونحصّنها ونراقبها باستمرار لحماية بياناتك وموثوقية منصاتك أمام التهديدات المتجددة.
+  - تقييم الثغرات وتحصين التطبيقات والخوادم
+  - حماية البيانات وإدارة الصلاحيات والوصول
+  - مراقبة أمنية واستجابة سريعة للحوادث
+  - المواءمة مع ضوابط الأمن السيبراني الوطنية
+
+## 3. Case Studies & Platforms
+### Qimam Al-Haramain Platform | منصة قمم الحرمين
+- **URL (EN):** https://mtesaudi.com/en/projects/qimam-alharamain
+- **URL (AR):** https://mtesaudi.com/ar/projects/qimam-alharamain
+- **Client:** General Authority for the Care of the Two Holy Mosques (الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي)
+- **Type:** Enterprise Language Training Platform (منصة تدريب لغوي متكاملة)
+- **Live Platform:** https://qimamalharamain.com/
+- **Summary (EN):** An integrated language-training platform built for staff at the General Authority for the Care of the Affairs of the Grand Mosque and the Prophet’s Mosque, delivering interactive text, dialogue, audio, and video lessons to elevate service to pilgrims.
+- **Summary (AR):** منصة تدريب لغوي متكاملة للعاملين في الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي، تقدم تدريبات تفاعلية تشمل النصوص والمحادثات والمقاطع الصوتية والمرئية لتحسين المهارة اللغوية والارتقاء بتجربة ضيوف الرحمن.
+
+### Qimam Al-Ulum Platform | منصة قمم العلوم
+- **URL (EN):** https://mtesaudi.com/en/projects/qimam-academy
+- **URL (AR):** https://mtesaudi.com/ar/projects/qimam-academy
+- **Client:** Qimam Al-Ulum Languages Institute (معهد قمم العلوم للغات)
+- **Type:** Educational Institute & Cohort Platform (منصة معهد وبرامج تدريبية)
+- **Live Platform:** https://qimam.academy/
+- **Summary (EN):** An end-to-end digital platform for Qimam Al-Ulum Languages Institute enabling learners to explore programs, upcoming cohorts, and register effortlessly for on-campus or online learning—from foundations through STEP and IELTS prep.
+- **Summary (AR):** منصة رقمية متكاملة لمعهد قمم العلوم للغات تتيح للمتعلمين استعراض البرامج التدريبية والدفعات القادمة والتسجيل بسهولة، حضورياً في الفروع أو عن بُعد، ضمن مسار تعليمي واضح يمتد من التأسيس وحتى اختبارات IELTS وSTEP.
+
+### Zomala | زملاء
+- **URL (EN):** https://mtesaudi.com/en/projects/zomala
+- **URL (AR):** https://mtesaudi.com/ar/projects/zomala
+- **Client:** Zomala (زملاء)
+- **Type:** Peer Learning Community Platform (منصة مجتمع تعليمي)
+- **Live Platform:** https://zomala.net/
+- **Summary (EN):** A peer-to-peer educational community connecting students to exchange knowledge, study summaries, competitions, opportunities, and success stories inside a safe, structured environment.
+- **Summary (AR):** منصة تعليمية تربط الزملاء ببعضهم لمشاركة المعرفة والملخصات وطلب الدعم وصناعة أثر تعليمي حقيقي داخل مجتمع آمن ومنظم يضم مسابقات وفرصاً وقصص نجاح.
+
+### Integrated Fleet Management System | نظام إدارة الأسطول المتكامل
+- **URL (EN):** https://mtesaudi.com/en/projects/fleet
+- **URL (AR):** https://mtesaudi.com/ar/projects/fleet
+- **Client:** Fleet Management (نظام إدارة الأسطول)
+- **Type:** Fleet Operations Platform (نظام تشغيل وإدارة أساطيل)
+- **Summary (EN):** An end-to-end digital operations suite bringing fleet management together in one place—combining an executive live dashboard, real-time vehicle map, driver, fuel, insurance & maintenance modules, client requests, and a smart official letters engine.
+- **Summary (AR):** منظومة رقمية شاملة لإدارة الأساطيل والعمليات الميدانية في مكان واحد؛ تجمع بين لوحة القيادة اللحظية، الخريطة التفاعلية للمركبات، إدارة السائقين والصيانة والوقود، والعملاء ومحرك الخطابات الرسمية.
+
+### Linguistic Empowerment Initiative | مبادرة التمكين اللغوي
+- **URL (EN):** https://mtesaudi.com/en/projects/language
+- **URL (AR):** https://mtesaudi.com/ar/projects/language
+- **Client:** Tamkeen Language (مبادرة التمكين اللغوي)
+- **Type:** Language Empowerment Platform (منصة تدريب وتمكين لغوي)
+- **Live Platform:** https://1tamkeen.qimam.academy/
+- **Summary (EN):** An integrated digital initiative elevating practical communication skills for frontline staff serving pilgrims—combining interactive text, audio, and video lessons with AI pronunciation analysis and live impact tracking.
+- **Summary (AR):** مبادرة ومنصة رقمية متكاملة لرفع كفاءة التواصل اللغوي للعاملين في خدمة ضيوف الرحمن، تضم محتوى تفاعلياً متنوّعاً من نصوص وصوتيات وفيديو، وتحليل نطق ذكي ومؤشرات أداء حية لقياس الأثر.
+
+## 4. Recent News & Announcements
+- **2026** — **Building Integrated Digital Platforms for Modern Organizations** (تطوير منظومات ومنصات رقمية متكاملة لتمكين الجهات): MTE continues to engineer tailored web platforms and operational portals that unify everyday workflows with real-time dashboards and seamless user experiences.
+- **2026** — **Expanding Cloud Modernization & Enterprise Integration Capabilities** (توسيع قدرات البنية السحابية والتكامل التقني للمنشآت): Elastic cloud architectures and connected infrastructure helping organizations handle peak demand smoothly with continuous backups and optimized operating costs.
+- **2026** — **Applying Practical AI & Smart Automation Across Operations** (توظيف الذكاء الاصطناعي والأتمتة الذكية في خدمة الأعمال والأفراد): Aligned with the Year of AI 2026, MTE builds conversational WhatsApp assistants and workflow automation solutions that accelerate execution and sharpen decision-making.
+- **2026** — **End-to-End Tech Consulting & Security-First Engineering** (منهجية متكاملة للاستشارات التقنية والأمن السيبراني منذ اليوم الأول): We partner with organizations from current-state assessment and digital roadmaps through application hardening and alignment with national cybersecurity standards.

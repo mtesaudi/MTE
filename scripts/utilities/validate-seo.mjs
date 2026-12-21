@@ -129,6 +129,8 @@ const REQUIRED_FILES = [
     'site.webmanifest',
     'robots.txt',
     'sitemap.xml',
+    'llms.txt',
+    'llms-full.txt',
     '_headers',
     '_redirects',
     'assets/icons/favicon.svg',
@@ -529,6 +531,13 @@ check(/Sitemap:\s*https:\/\/mtesaudi\.com\/sitemap\.xml/.test(robotsRaw), 'robot
 for (const dis of ['/ar/project.html', '/en/project.html', '/ar/products.html', '/en/products.html']) {
     check(robotsRaw.includes(`Disallow: ${dis}`), `robots.txt missing Disallow: ${dis}`);
 }
+for (const aiBot of ['OAI-SearchBot', 'GPTBot', 'Google-Extended', 'PerplexityBot', 'ClaudeBot']) {
+    check(robotsRaw.includes(`User-agent: ${aiBot}`), `robots.txt missing AI crawler allowance: ${aiBot}`);
+}
+const llmsTxt = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
+const llmsFullTxt = fs.readFileSync(path.join(ROOT, 'llms-full.txt'), 'utf8');
+check(llmsTxt.includes('https://mtesaudi.com/') && llmsTxt.includes('7053292673'), 'llms.txt missing canonical identity');
+check(llmsFullTxt.includes('qimam-alharamain') && llmsFullTxt.includes('zomala'), 'llms-full.txt missing case study details');
 
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.webmanifest'), 'utf8'));
 check(Array.isArray(manifest.icons) && manifest.icons.length >= 2, 'site.webmanifest missing icons array');
