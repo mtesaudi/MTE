@@ -551,7 +551,7 @@ function buildHomepage(lang) {
     const preRenderedWorks = MTE_DATA[lang].projects.map(p => {
         const cls = ['work', p.featured ? 'big' : '', p.cardTheme || '', p.pattern || 'dots', p.image ? '' : 'no-media'].filter(Boolean).join(' ');
         const media = p.image
-            ? `<div class="work-media" aria-hidden="true"><img src="${esc(p.image)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async" alt=""></div>`
+            ? `<div class="work-media" aria-hidden="true"><img src="${esc(p.image)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async" alt="${esc(`${p.title} — ${p.clientName}`)}"></div>`
             : '';
         const medal = p.awardBadge
             ? `<a class="award-medal-link" href="${esc(p.awardHref || 'https://saifair.sa/')}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.awardTooltip || p.awardBadge)}"><img class="award-medal" src="/assets/images/projects/zomala/saif-silver-medal.png" width="72" height="72" alt="${esc(p.awardBadge)}" loading="lazy" decoding="async"><span class="award-tooltip" role="tooltip"><span>${esc(p.awardTooltip || '')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${arrowPath}"/></svg></span></a><span class="award-badge">${esc(p.awardBadge)}</span>`
@@ -645,8 +645,8 @@ function buildHomepage(lang) {
     const canonicalPath = isEn ? '/en/' : '/';
     const canonicalUrl = absUrl(canonicalPath);
     const title = isEn
-        ? 'MTE — Modern Technologies Empowerment | Custom Software, Cloud & AI in Saudi Arabia'
-        : 'تمكين التقنيات الحديثة | MTE — حلول البرمجيات المخصصة والسحابة والذكاء الاصطناعي';
+        ? 'MTE — Modern Technologies Empowerment | Software, Cloud & AI'
+        : 'تمكين التقنيات الحديثة | MTE — برمجيات وسحابة وذكاء اصطناعي';
     const description = isEn
         ? 'Saudi technology solutions partner delivering custom software engineering, IT integration, cloud services, applied AI, tech consulting, and cybersecurity.'
         : 'شركة تمكين التقنيات الحديثة (MTE): شريكك التقني في السعودية لتطوير البرمجيات المخصصة، الخدمات السحابية، الذكاء الاصطناعي، الاستشارات، والأمن السيبراني.';
@@ -1057,9 +1057,9 @@ function buildWorkPage(lang) {
 
     const cardsHtml = projects.map(p => `
                     <article id="work-${esc(p.id)}" data-project-id="${esc(p.id)}" class="work-card ${esc(p.palette)}${p.featured ? ' is-featured' : ''}">
-                        ${p.image ? `<div class="work-card-media" aria-hidden="true"><img src="${esc(p.image)}" width="${p.imageWidth}" height="${p.imageHeight}" alt="" loading="lazy" decoding="async"></div>` : ''}
+                        ${p.image ? `<div class="work-card-media" aria-hidden="true"><img src="${esc(p.image)}" width="${p.imageWidth}" height="${p.imageHeight}" alt="${esc(`${p.title} — ${p.clientName}`)}" loading="lazy" decoding="async"></div>` : ''}
                         <div class="work-card-body">
-                            <div class="work-card-meta">${p.award ? `<span class="work-tag work-tag--silver"><img src="/assets/images/projects/zomala/saif-silver-medal.png" width="18" height="18" alt="" aria-hidden="true">${esc(p.award)}</span>` : ''}${p.tags.map(t => `<span class="work-tag">${esc(t)}</span>`).join('')}</div>
+                            <div class="work-card-meta">${p.award ? `<span class="work-tag work-tag--silver"><img src="/assets/images/projects/zomala/saif-silver-medal.png" width="18" height="18" alt="${esc(p.award)}" aria-hidden="true">${esc(p.award)}</span>` : ''}${p.tags.map(t => `<span class="work-tag">${esc(t)}</span>`).join('')}</div>
                             <h3>${esc(p.title)}</h3>
                             <p class="sub">${esc(p.sub)}</p>
                             <p class="desc">${esc(p.desc)}</p>
@@ -1362,7 +1362,7 @@ ${renderSubpageHeader(lang, 'news', isEn ? '/ar/news' : '/en/news')}
         <dialog class="article-modal" id="article-modal" closedby="any" aria-labelledby="modal-title">
             <div class="modal-scroll">
                 <div class="modal-cover">
-                    <img id="modal-img" src="/assets/images/pages/news-platforms.jpg" width="1344" height="756" alt="">
+                    <img id="modal-img" src="/assets/images/pages/news-platforms.jpg" width="1344" height="756" alt="${isEn ? 'MTE news article cover' : 'صورة خبر تمكين التقنيات الحديثة'}">
                     <button type="button" class="modal-close" id="modal-close" aria-label="${isEn ? 'Close' : 'إغلاق'}">×</button>
                 </div>
                 <div class="modal-body">
@@ -1606,7 +1606,7 @@ function buildCaseStudies(lang) {
         const others = projects.filter(p => p.id !== proj.id).slice(0, 2);
         const othersHtml = others.map(p => `
                     <article id="work-${esc(p.id)}" data-project-id="${esc(p.id)}" class="work ${esc(p.themeClass)}${p.image ? '' : ' no-media'}">
-                        ${p.image ? `<div class="work-media" aria-hidden="true"><img src="${esc(p.image)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async" alt=""></div>` : ''}
+                        ${p.image ? `<div class="work-media" aria-hidden="true"><img src="${esc(p.image)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async" alt="${esc(`${p.title} — ${p.clientName}`)}"></div>` : ''}
                         <h3>${esc(p.title)}</h3>
                         <p class="sub">${esc(p.sub)}</p>
                         <p class="desc">${esc(p.shortDesc)}</p>
@@ -1687,7 +1687,7 @@ ${headHtml}
 ${renderSubpageHeader(lang, 'work', `${altPrefix}${proj.id}`)}
     <main id="main-content">
         <section class="proj-hero">
-            <img class="proj-hero-bg" src="${esc(proj.image)}" width="${proj.imageWidth}" height="${proj.imageHeight}" alt="" fetchpriority="high" decoding="async">
+            <img class="proj-hero-bg" src="${esc(proj.image)}" width="${proj.imageWidth}" height="${proj.imageHeight}" alt="${esc(`${proj.title} — ${proj.clientName}`)}" fetchpriority="high" decoding="async">
             <div class="wrap">
                 <nav class="crumb" aria-label="${isEn ? 'Breadcrumb' : 'مسار التنقل'}">
                     <ol class="crumb-list">
@@ -1834,7 +1834,7 @@ function buildServicePages(lang) {
                 </div>
                 <div class="works">${related.map(p => `
                     <article id="work-${esc(p.id)}" data-project-id="${esc(p.id)}" class="work ${esc(p.themeClass)}${p.image ? '' : ' no-media'}">
-                        ${p.image ? `<div class="work-media" aria-hidden="true"><img src="${esc(p.image)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async" alt=""></div>` : ''}
+                        ${p.image ? `<div class="work-media" aria-hidden="true"><img src="${esc(p.image)}" width="${p.imageWidth}" height="${p.imageHeight}" loading="lazy" decoding="async" alt="${esc(`${p.title} — ${p.clientName}`)}"></div>` : ''}
                         <h3>${esc(p.title)}</h3>
                         <p class="sub">${esc(p.sub)}</p>
                         <p class="desc">${esc(p.shortDesc)}</p>
@@ -1953,8 +1953,8 @@ function buildProductPages() {
         const canonicalPath = isEn ? '/en/products/ai-assistant' : '/ar/products/ai-assistant';
         const canonicalUrl = absUrl(canonicalPath);
         const title = isEn
-            ? 'Al-Musaed Al-Raheeb — Intelligent WhatsApp AI Assistant by MTE'
-            : 'المساعد الرهيب — المساعد الذكي عبر واتساب من تمكين التقنيات الحديثة (MTE)';
+            ? 'Al-Musaed Al-Raheeb — WhatsApp AI Assistant by MTE'
+            : 'المساعد الرهيب — مساعد واتساب الذكي من تمكين التقنيات الحديثة (MTE)';
         const description = isEn
             ? 'Al-Musaed Al-Raheeb by Modern Technologies Empowerment (MTE): an enterprise WhatsApp AI assistant automating customer inquiries, bookings, and support in Saudi Arabia.'
             : 'المساعد الرهيب من تمكين التقنيات الحديثة (MTE): مساعد ذكاء اصطناعي عبر واتساب لأتمتة خدمة العملاء والردود الذكية والحجوزات للشركات في السعودية.';

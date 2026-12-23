@@ -280,6 +280,9 @@ for (const page of ALL_PAGES) {
     const titleMatch = head.match(/<title>([\s\S]*?)<\/title>/i);
     const title = titleMatch ? unescapeAttr(titleMatch[1].trim()) : '';
     check(Boolean(title), `[${page.rel}] Missing or empty <title> in <head>`);
+    if (page.kind === 'public') {
+        check(title.length <= 70, `[${page.rel}] <title> length ${title.length} exceeds 70 chars: "${title}"`);
+    }
 
     const metaTags = head.match(/<meta\b[^>]*>/gi) || [];
     const metasByName = new Map();
@@ -423,8 +426,9 @@ for (const page of ALL_PAGES) {
         const src = getAttr(img, 'src');
         const w = getAttr(img, 'width');
         const h = getAttr(img, 'height');
+        const alt = getAttr(img, 'alt');
         check(Boolean(src), `[${page.rel}] <img> with missing or empty src: ${img}`);
-        check(hasAttr(img, 'alt'), `[${page.rel}] <img> missing alt attribute: ${img}`);
+        check(hasAttr(img, 'alt') && alt !== null && alt.trim().length > 0, `[${page.rel}] <img> missing non-empty alt attribute: ${img}`);
         check(/^\d+$/.test(w || '') && Number(w) > 0, `[${page.rel}] <img> missing numeric width: ${img}`);
         check(/^\d+$/.test(h || '') && Number(h) > 0, `[${page.rel}] <img> missing numeric height: ${img}`);
         if (src) {
