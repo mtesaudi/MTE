@@ -645,7 +645,7 @@ function buildHomepage(lang) {
     const canonicalPath = isEn ? '/en/' : '/';
     const canonicalUrl = absUrl(canonicalPath);
     const title = isEn
-        ? 'Modern Technologies Empowerment (MTE) | Custom Software, Cloud & AI Solutions in Saudi Arabia'
+        ? 'MTE — Modern Technologies Empowerment | Custom Software, Cloud & AI in Saudi Arabia'
         : 'تمكين التقنيات الحديثة | MTE — حلول البرمجيات المخصصة والسحابة والذكاء الاصطناعي';
     const description = isEn
         ? 'Saudi technology solutions partner delivering custom software engineering, IT integration, cloud services, applied AI, tech consulting, and cybersecurity.'
