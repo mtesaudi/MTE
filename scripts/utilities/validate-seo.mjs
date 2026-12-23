@@ -40,7 +40,11 @@ const PUBLIC_PAGES = [
     ...SERVICE_SLUGS.flatMap(slug => [
         { rel: `ar/services/${slug}.html`, lang: 'ar', dir: 'rtl', route: `/ar/services/${slug}`, altRoute: `/en/services/${slug}`, schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'Service', 'FAQPage'] },
         { rel: `en/services/${slug}.html`, lang: 'en', dir: 'ltr', route: `/en/services/${slug}`, altRoute: `/ar/services/${slug}`, schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'Service', 'FAQPage'] }
-    ])
+    ]),
+    { rel: 'ar/products/ai-assistant.html', lang: 'ar', dir: 'rtl', route: '/ar/products/ai-assistant', altRoute: '/en/products/ai-assistant', schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'SoftwareApplication', 'FAQPage'] },
+    { rel: 'en/products/ai-assistant.html', lang: 'en', dir: 'ltr', route: '/en/products/ai-assistant', altRoute: '/ar/products/ai-assistant', schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'SoftwareApplication', 'FAQPage'] },
+    { rel: 'ar/privacy.html', lang: 'ar', dir: 'rtl', route: '/ar/privacy', altRoute: '/en/privacy', schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList'] },
+    { rel: 'en/privacy.html', lang: 'en', dir: 'ltr', route: '/en/privacy', altRoute: '/ar/privacy', schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList'] }
 ];
 
 const MIRROR_PAGES = [
@@ -509,6 +513,8 @@ for (const page of PUBLIC_PAGES) {
 const sitemapRaw = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 check(sitemapRaw.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'), 'sitemap.xml missing standard sitemaps namespace');
 check(sitemapRaw.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'), 'sitemap.xml missing xhtml namespace');
+check(sitemapRaw.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'), 'sitemap.xml missing image sitemap namespace');
+check(sitemapRaw.includes('<image:loc>'), 'sitemap.xml missing <image:loc> entries');
 
 const urlBlocks = [...sitemapRaw.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1]);
 const expectedSitemapLocs = new Set(PUBLIC_PAGES.map(p => `${ORIGIN}${p.route}`));

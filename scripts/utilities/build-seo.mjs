@@ -472,8 +472,8 @@ function renderFooter(lang, isHome = false) {
                 </div>
             </div>
             <div class="foot-bottom">${isEn
-                ? '<span>All rights reserved to Modern Technologies Empowerment (MTE) © 2026</span>'
-                : '<span dir="rtl">جميع الحقوق محفوظة لتمكين التقنيات الحديثة (<bdi dir="ltr">MTE</bdi>) © 2026</span>'}</div>
+                ? '<span>All rights reserved to Modern Technologies Empowerment (MTE) © 2026</span> · <a href="/en/privacy" style="color:inherit;text-decoration:underline">Privacy Policy</a>'
+                : '<span dir="rtl">جميع الحقوق محفوظة لتمكين التقنيات الحديثة (<bdi dir="ltr">MTE</bdi>) © 2026</span> · <a href="/ar/privacy" style="color:inherit;text-decoration:underline">سياسة الخصوصية</a>'}</div>
         </div>
     </footer>`;
 }
@@ -743,6 +743,7 @@ function renderServicesPreHtml(lang) {
                             <ul class="svc-points">${s.bullets.map(b => `<li><span class="svc-point-ico" aria-hidden="true">${checkSvg}</span><span>${esc(b)}</span></li>`).join('')}</ul>
                             <div class="svc-detail-foot">
                                 <a class="btn" href="${ctaHref}">${esc(ctaLabel)}</a>
+                                <a class="btn-outline" href="${isEn ? '/en/services/' : '/ar/services/'}${esc(s.slug)}">${isEn ? 'Service Details' : 'تفاصيل الخدمة'}</a>
                             </div>
                         </div>
                     </div>
@@ -1651,6 +1652,31 @@ function buildCaseStudies(lang) {
             </div>
         </section>`;
 
+        const briefHtml = (proj.challenge && proj.solution && proj.scope) ? `
+        <section class="features-sec">
+            <div class="wrap">
+                <h2 class="sec-title">${isEn ? 'Project Brief: Challenge, Solution &amp; Scope' : 'ملخص المشروع: التحدي والحل ونطاق العمل'}</h2>
+                <div class="features-grid">
+                    <div class="feat-card"><p><strong>${isEn ? 'Challenge:' : 'التحدي:'}</strong> ${esc(proj.challenge)}</p></div>
+                    <div class="feat-card"><p><strong>${isEn ? 'Solution:' : 'الحل:'}</strong> ${esc(proj.solution)}</p></div>
+                    <div class="feat-card"><p><strong>${isEn ? 'Scope of Work:' : 'نطاق العمل:'}</strong> ${esc(proj.scope)}</p></div>
+                </div>
+            </div>
+        </section>` : '';
+
+        const relatedSvcList = (proj.relatedServices || [])
+            .map(slug => MTE_DATA[lang].services.find(s => s.slug === slug))
+            .filter(Boolean);
+        const relatedSvcsHtml = relatedSvcList.length ? `
+        <section class="features-sec">
+            <div class="wrap">
+                <h2 class="sec-title">${isEn ? 'Related Services' : 'الخدمات ذات الصلة'}</h2>
+                <div class="hero-ctas">
+                    ${relatedSvcList.map(s => `<a class="btn btn-ghost" href="${isEn ? '/en/services/' : '/ar/services/'}${esc(s.slug)}">${esc(s.title)}</a>`).join('')}
+                </div>
+            </div>
+        </section>` : '';
+
         const out = `<!doctype html>
 <html lang="${isEn ? 'en' : 'ar'}" dir="${isEn ? 'ltr' : 'rtl'}" data-mode="light">
 <head>
@@ -1694,7 +1720,7 @@ ${renderSubpageHeader(lang, 'work', `${altPrefix}${proj.id}`)}
                     </div>
                 </div>
             </div>
-        </section>${awardHtml}${statsHtml}${featuresHtml}
+        </section>${awardHtml}${statsHtml}${briefHtml}${featuresHtml}
 
         <section class="showcase">
             <div class="wrap">
@@ -1705,7 +1731,7 @@ ${renderSubpageHeader(lang, 'work', `${altPrefix}${proj.id}`)}
                 <div class="rows">${rowsHtml}
                 </div>
             </div>
-        </section>
+        </section>${relatedSvcsHtml}
 
         <section class="other">
             <div class="wrap">
@@ -1916,6 +1942,220 @@ ${renderFooter(lang)}
     }
 }
 
+/* ───────────────────────── 3c. Dedicated Product & Privacy Pages ───────────────────────── */
+
+function buildProductPages() {
+    for (const lang of ['ar', 'en']) {
+        const isEn = lang === 'en';
+        const outDir = path.join(ROOT, isEn ? 'en/products' : 'ar/products');
+        fs.mkdirSync(outDir, { recursive: true });
+
+        const canonicalPath = isEn ? '/en/products/ai-assistant' : '/ar/products/ai-assistant';
+        const canonicalUrl = absUrl(canonicalPath);
+        const title = isEn
+            ? 'Al-Musaed Al-Raheeb — Intelligent WhatsApp AI Assistant by MTE'
+            : 'المساعد الرهيب — المساعد الذكي عبر واتساب من تمكين التقنيات الحديثة (MTE)';
+        const description = isEn
+            ? 'Al-Musaed Al-Raheeb by Modern Technologies Empowerment (MTE): an enterprise WhatsApp AI assistant automating customer inquiries, bookings, and support in Saudi Arabia.'
+            : 'المساعد الرهيب من تمكين التقنيات الحديثة (MTE): مساعد ذكاء اصطناعي عبر واتساب لأتمتة خدمة العملاء والردود الذكية والحجوزات للشركات في السعودية.';
+
+        const jsonLdGraph = [
+            ...baseGraphNodes(lang),
+            {
+                '@type': 'WebPage',
+                '@id': `${canonicalUrl}#webpage`,
+                url: canonicalUrl,
+                name: title,
+                description,
+                inLanguage: isEn ? 'en' : 'ar-SA',
+                isPartOf: { '@id': `${ORIGIN}/#website` },
+                breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+                mainEntity: { '@id': `${canonicalUrl}#software` }
+            },
+            breadcrumbNode(canonicalUrl, [
+                { name: isEn ? 'Home' : 'الرئيسية', url: isEn ? '/en/' : '/' },
+                { name: isEn ? 'Work & Products' : 'أعمالنا ومنتجاتنا', url: isEn ? '/en/work' : '/ar/work' },
+                { name: isEn ? 'WhatsApp AI Assistant' : 'المساعد الرهيب' }
+            ]),
+            {
+                '@type': 'SoftwareApplication',
+                '@id': `${canonicalUrl}#software`,
+                name: isEn ? 'Al-Musaed Al-Raheeb (WhatsApp AI Assistant)' : 'المساعد الرهيب (مساعد واتساب الذكي)',
+                applicationCategory: 'BusinessApplication',
+                operatingSystem: 'Web, WhatsApp Business API',
+                image: absUrl('/assets/images/pages/product-assistant.jpg'),
+                description,
+                publisher: { '@id': `${ORIGIN}/#organization` }
+            },
+            {
+                '@type': 'FAQPage',
+                '@id': `${canonicalUrl}#faq`,
+                inLanguage: isEn ? 'en' : 'ar-SA',
+                mainEntity: [
+                    {
+                        '@type': 'Question',
+                        name: isEn ? 'What does Al-Musaed Al-Raheeb automate?' : 'ماذا يؤتمت المساعد الرهيب؟',
+                        acceptedAnswer: {
+                            '@type': 'Answer',
+                            text: isEn
+                                ? 'It automates bilingual WhatsApp customer replies, lead qualification, appointment routing, and CRM/ERP system lookups 24/7.'
+                                : 'يؤتمت الردود الفورية عبر واتساب باللغتين العربية والإنجليزية، وتأهيل الطلبات، وتوجيه المواعيد، والربط مع أنظمة المنشأة على مدار الساعة.'
+                        }
+                    }
+                ]
+            }
+        ];
+
+        const headHtml = renderSeoHead({
+            lang,
+            title,
+            description,
+            canonicalPath,
+            arPath: '/ar/products/ai-assistant',
+            enPath: '/en/products/ai-assistant',
+            ogImage: '/assets/images/pages/product-assistant.jpg',
+            ogImageWidth: 1600,
+            ogImageHeight: 900,
+            preloadImage: '/assets/images/pages/product-assistant.jpg',
+            stylesheets: ['/assets/styles/page.css', '/assets/styles/footer.css'],
+            jsonLdGraph
+        });
+
+        const checkSvg = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>';
+        const out = `<!doctype html>
+<html lang="${isEn ? 'en' : 'ar'}" dir="${isEn ? 'ltr' : 'rtl'}" data-mode="light">
+<head>
+${headHtml}
+</head>
+<body data-page="work" data-alt-href="${isEn ? '/ar/products/ai-assistant' : '/en/products/ai-assistant'}">
+    ${renderSkipLink(lang)}
+${renderSubpageHeader(lang, 'work', isEn ? '/ar/products/ai-assistant' : '/en/products/ai-assistant')}
+    <main id="main-content">
+        <section class="sub-hero">
+            <div class="wrap">
+                <h1>${isEn ? 'Al-Musaed Al-Raheeb — WhatsApp AI Assistant' : 'المساعد الرهيب — المساعد الذكي عبر واتساب'}</h1>
+                <p class="lead">${esc(description)}</p>
+            </div>
+        </section>
+
+        <section class="sec">
+            <div class="wrap">
+                <div class="story-grid">
+                    <div class="story-box">
+                        <div class="sec-kicker">${isEn ? 'Product Capabilities' : 'قدرات المنتج'}</div>
+                        <h2 class="sec-title">${isEn ? '24/7 Bilingual Customer Automation' : 'أتمتة ذكية لخدمة العملاء على مدار الساعة'}</h2>
+                        <ul class="svc-points">
+                            <li><span class="svc-point-ico" aria-hidden="true">${checkSvg}</span><span>${isEn ? 'Natural Arabic & English WhatsApp conversations' : 'محادثات طبيعية عبر واتساب بالعربية والإنجليزية'}</span></li>
+                            <li><span class="svc-point-ico" aria-hidden="true">${checkSvg}</span><span>${isEn ? 'Direct API integration with CRM, booking, and internal tools' : 'ربط برمجي مباشر مع أنظمة الحجوزات والمبيعات والأنظمة الداخلية'}</span></li>
+                            <li><span class="svc-point-ico" aria-hidden="true">${checkSvg}</span><span>${isEn ? 'Instant escalation to human agents when needed' : 'تحويل سلس إلى الموظف المختص عند الحاجة'}</span></li>
+                        </ul>
+                        <div class="cta-actions" style="margin-top:24px">
+                            <a class="btn" href="${isEn ? '/en/#contact' : '/#contact'}">${isEn ? 'Request a Demo →' : 'اطلب تجربة المنتج ←'}</a>
+                            <a class="btn-outline" href="${isEn ? '/en/services/ai-solutions' : '/ar/services/ai-solutions'}">${isEn ? 'AI Solutions Service' : 'خدمة الذكاء الاصطناعي'}</a>
+                        </div>
+                    </div>
+                    <div class="story-visual">
+                        <img src="/assets/images/pages/product-assistant.jpg" width="1600" height="900" alt="${isEn ? 'Al-Musaed Al-Raheeb WhatsApp AI Assistant by MTE' : 'المساعد الرهيب — مساعد واتساب الذكي من MTE'}" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+${renderFooter(lang)}
+    <script src="/scripts/shared/data.js"></script>
+    <script src="/scripts/shared/shell.js"></script>
+</body>
+</html>
+`;
+        fs.writeFileSync(path.join(outDir, 'ai-assistant.html'), out, 'utf8');
+    }
+}
+
+function buildPrivacyPages() {
+    for (const lang of ['ar', 'en']) {
+        const isEn = lang === 'en';
+        const canonicalPath = isEn ? '/en/privacy' : '/ar/privacy';
+        const canonicalUrl = absUrl(canonicalPath);
+        const title = isEn
+            ? 'Privacy Policy — Modern Technologies Empowerment (MTE)'
+            : 'سياسة الخصوصية — تمكين التقنيات الحديثة (MTE)';
+        const description = isEn
+            ? 'Privacy Policy for Modern Technologies Empowerment (MTE) covering contact inquiries, analytics, and data protection practices in Saudi Arabia.'
+            : 'سياسة الخصوصية لشركة تمكين التقنيات الحديثة (MTE) وتوضيح معالجة بيانات نماذج التواصل والتحليلات وفق نظام حماية البيانات الشخصية في السعودية.';
+
+        const jsonLdGraph = [
+            ...baseGraphNodes(lang),
+            {
+                '@type': 'WebPage',
+                '@id': `${canonicalUrl}#webpage`,
+                url: canonicalUrl,
+                name: title,
+                description,
+                inLanguage: isEn ? 'en' : 'ar-SA',
+                isPartOf: { '@id': `${ORIGIN}/#website` },
+                breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` }
+            },
+            breadcrumbNode(canonicalUrl, [
+                { name: isEn ? 'Home' : 'الرئيسية', url: isEn ? '/en/' : '/' },
+                { name: isEn ? 'Privacy Policy' : 'سياسة الخصوصية' }
+            ])
+        ];
+
+        const headHtml = renderSeoHead({
+            lang,
+            title,
+            description,
+            canonicalPath,
+            arPath: '/ar/privacy',
+            enPath: '/en/privacy',
+            stylesheets: ['/assets/styles/page.css', '/assets/styles/footer.css'],
+            jsonLdGraph
+        });
+
+        const out = `<!doctype html>
+<html lang="${isEn ? 'en' : 'ar'}" dir="${isEn ? 'ltr' : 'rtl'}" data-mode="light">
+<head>
+${headHtml}
+</head>
+<body data-page="privacy" data-alt-href="${isEn ? '/ar/privacy' : '/en/privacy'}">
+    ${renderSkipLink(lang)}
+${renderSubpageHeader(lang, 'privacy', isEn ? '/ar/privacy' : '/en/privacy')}
+    <main id="main-content">
+        <section class="sub-hero">
+            <div class="wrap">
+                <h1>${isEn ? 'Privacy Policy' : 'سياسة الخصوصية'}</h1>
+                <p class="lead">${esc(description)}</p>
+            </div>
+        </section>
+        <section class="sec">
+            <div class="wrap">
+                <div class="vmv-grid">
+                    <article class="vmv-card"><div class="vmv-body">
+                        <h2>${isEn ? '1. Information You Submit' : '1. البيانات التي ترسلها طوعاً'}</h2>
+                        <p>${isEn ? 'When you submit a project inquiry on mtesaudi.com, we collect your name, organization, email, phone number, selected services, and message strictly to respond to your request.' : 'عند إرسال طلب عبر نموذج التواصل في mtesaudi.com، نجمع الاسم والجهة والبريد الإلكتروني ورقم الجوال والخدمات المختارة لغرض الرد على طلبك وتقديم العرض التقني فقط.'}</p>
+                    </div></article>
+                    <article class="vmv-card"><div class="vmv-body">
+                        <h2>${isEn ? '2. Usage Analytics &amp; Masking' : '2. تحليلات الاستخدام وحماية الحقول'}</h2>
+                        <p>${isEn ? 'We use Microsoft Clarity and Cloudflare Web Analytics to understand aggregate site usability and performance. Contact form fields are masked client-side before telemetry transmission.' : 'نستخدم Microsoft Clarity وCloudflare Web Analytics لتحسين تجربة المستخدم والأداء، مع تفعيل إخفاء حقول نموذج التواصل برمجياً قبل إرسال أي بيانات قياس.'}</p>
+                    </div></article>
+                    <article class="vmv-card"><div class="vmv-body">
+                        <h2>${isEn ? '3. Data Inquiries (Saudi PDPL)' : '3. التواصل بشأن البيانات'}</h2>
+                        <p>${isEn ? 'For any privacy or data access request under Saudi PDPL, email info@mtesaudi.com or call +966501457671.' : 'لأي استفسار أو طلب يتعلق ببياناتك وفق نظام حماية البيانات الشخصية في المملكة، تواصل معنا عبر info@mtesaudi.com أو 966501457671+.'}</p>
+                    </div></article>
+                </div>
+            </div>
+        </section>
+    </main>
+${renderFooter(lang)}
+    <script src="/scripts/shared/data.js"></script>
+    <script src="/scripts/shared/shell.js"></script>
+</body>
+</html>
+`;
+        fs.writeFileSync(path.join(ROOT, isEn ? 'en/privacy.html' : 'ar/privacy.html'), out, 'utf8');
+    }
+}
+
 /* ───────────────────────── 4. Legacy Redirect Bridges & 404 Pages ───────────────────────── */
 
 function buildLegacyRedirectBridges() {
@@ -2007,36 +2247,6 @@ function build404Pages() {
         });
 
         const altHref = isEn ? '/' : '/en/';
-        const methodologyHtml = isEn
-            ? `
-        <section class="sec sec--tint">
-            <div class="wrap">
-                <div class="sec-head">
-                    <div class="sec-kicker">How We Deliver</div>
-                    <h2 class="sec-title">Implementation Methodology</h2>
-                </div>
-                <div class="vmv-grid">
-                    <article class="vmv-card"><div class="vmv-body"><h3>1. Discovery &amp; Architecture</h3><p>We align on operational goals, technical constraints, and integration points before writing code.</p></div></article>
-                    <article class="vmv-card"><div class="vmv-body"><h3>2. Iterative Engineering</h3><p>We build in transparent milestones with continuous testing, security hardening, and stakeholder review.</p></div></article>
-                    <article class="vmv-card"><div class="vmv-body"><h3>3. Launch &amp; Sustained Operations</h3><p>We monitor live performance, optimize cloud reliability, and evolve the platform as your organization grows.</p></div></article>
-                </div>
-            </div>
-        </section>`
-            : `
-        <section class="sec sec--tint">
-            <div class="wrap">
-                <div class="sec-head">
-                    <div class="sec-kicker">منهجية التنفيذ</div>
-                    <h2 class="sec-title">كيف ننفّذ مشاريعك في هذا المجال</h2>
-                </div>
-                <div class="vmv-grid">
-                    <article class="vmv-card"><div class="vmv-body"><h3>1. التحليل وتصميم المعمارية</h3><p>نفهم أهداف العمل والأنظمة القائمة ونضع خارطة طريق واضحة قبل بدء التطوير.</p></div></article>
-                    <article class="vmv-card"><div class="vmv-body"><h3>2. التطوير المرحلي والاختبار</h3><p>نبني الحل على دفعات مترابطة مع مراجعة مستمرة وتحصين أمني واختبارات جودة شاملة.</p></div></article>
-                    <article class="vmv-card"><div class="vmv-body"><h3>3. الإطلاق والتشغيل المستدام</h3><p>نتابع الأداء الفعلي بعد الإطلاق ونضمن استقرار المنصة وتطويرها مع نمو أعمالك.</p></div></article>
-                </div>
-            </div>
-        </section>`;
-
         const out = `<!doctype html>
 <html lang="${isEn ? 'en' : 'ar'}" dir="${isEn ? 'ltr' : 'rtl'}" data-mode="light">
 <head>
@@ -2085,32 +2295,37 @@ function buildCrawlAndPlatformFiles() {
         { ar: '/ar/news', en: '/en/news' },
         ...MTE_DATA.ar.projects.map(p => ({
             ar: `/ar/projects/${p.id}`,
-            en: `/en/projects/${p.id}`
+            en: `/en/projects/${p.id}`,
+            image: p.image ? absUrl(p.image) : null
         })),
         ...MTE_DATA.ar.services.map(s => ({
             ar: `/ar/services/${s.slug}`,
             en: `/en/services/${s.slug}`
-        }))
+        })),
+        { ar: '/ar/products/ai-assistant', en: '/en/products/ai-assistant', image: absUrl('/assets/images/pages/product-assistant.jpg') },
+        { ar: '/ar/privacy', en: '/en/privacy' }
     ];
 
     const urlEntries = [];
     for (const pair of pairs) {
         const arAbs = absUrl(pair.ar);
         const enAbs = absUrl(pair.en);
+        const imgTag = pair.image ? `\n    <image:image><image:loc>${escXml(pair.image)}</image:loc></image:image>` : '';
         for (const loc of [arAbs, enAbs]) {
             urlEntries.push(`  <url>
     <loc>${escXml(loc)}</loc>
     <lastmod>${LASTMOD}</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="${escXml(arAbs)}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${escXml(enAbs)}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(arAbs)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(arAbs)}"/>${imgTag}
   </url>`);
         }
     }
 
     const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urlEntries.join('\n')}
 </urlset>
 `;
@@ -2324,6 +2539,8 @@ buildCaseStudies('ar');
 buildCaseStudies('en');
 buildServicePages('ar');
 buildServicePages('en');
+buildProductPages();
+buildPrivacyPages();
 buildLegacyRedirectBridges();
 build404Pages();
 buildCrawlAndPlatformFiles();

@@ -126,8 +126,8 @@
                     </div>
                 </div>
                 <div class="foot-bottom">${isEn
-                    ? '<span>All rights reserved to Modern Technologies Empowerment (MTE) © 2026</span>'
-                    : '<span dir="rtl">جميع الحقوق محفوظة لتمكين التقنيات الحديثة (<bdi dir="ltr">MTE</bdi>) © 2026</span>'}</div>
+                    ? '<span>All rights reserved to Modern Technologies Empowerment (MTE) © 2026</span> · <a href="/en/privacy" style="color:inherit;text-decoration:underline">Privacy Policy</a>'
+                    : '<span dir="rtl">جميع الحقوق محفوظة لتمكين التقنيات الحديثة (<bdi dir="ltr">MTE</bdi>) © 2026</span> · <a href="/ar/privacy" style="color:inherit;text-decoration:underline">سياسة الخصوصية</a>'}</div>
             </div>
         </footer>`;
     }
@@ -277,6 +277,7 @@
                             <ul class="svc-points">${s.bullets.map(b => `<li><span class="svc-point-ico" aria-hidden="true">${checkSvg}</span><span>${b}</span></li>`).join('')}</ul>
                             <div class="svc-detail-foot">
                                 <a class="btn" href="${cfg.ctaHref}">${cfg.ctaLabel}</a>
+                                ${s.slug ? `<a class="btn-outline" href="${isEn ? '/en/services/' : '/ar/services/'}${s.slug}">${isEn ? 'Service Details' : 'تفاصيل الخدمة'}</a>` : ''}
                             </div>
                         </div>
                     </div>
