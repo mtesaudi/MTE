@@ -128,7 +128,7 @@ function baseGraphNodes(lang) {
         '@type': 'WebSite',
         '@id': `${ORIGIN}/#website`,
         url: `${ORIGIN}/`,
-        name: isEn ? SITE.brandFullEn : SITE.brandFullAr,
+        name: isEn ? SITE.brandFullEn : 'تمكين التقنيات الحديثة | MTE',
         inLanguage: ['ar-SA', 'en'],
         publisher: { '@id': `${ORIGIN}/#organization` }
     };
@@ -258,7 +258,7 @@ function renderSeoHead({
     jsonLdGraph = null
 }) {
     const isEn = lang === 'en';
-    const siteName = isEn ? SITE.brandFullEn : SITE.brandFullAr;
+    const siteName = isEn ? SITE.brandFullEn : 'تمكين التقنيات الحديثة | MTE';
     const canonicalUrl = canonicalPath ? absUrl(canonicalPath) : '';
     const resolvedOgImg = absUrl(ogImage || (isEn ? SITE.ogImageEn : SITE.ogImageAr));
     const resolvedOgAlt = ogImageAlt || (isEn
@@ -646,7 +646,7 @@ function buildHomepage(lang) {
     const canonicalUrl = absUrl(canonicalPath);
     const title = isEn
         ? 'Modern Technologies Empowerment (MTE) | Custom Software, Cloud & AI Solutions in Saudi Arabia'
-        : 'تمكين التقنيات الحديثة (MTE) | حلول البرمجيات المخصصة والسحابة والذكاء الاصطناعي';
+        : 'تمكين التقنيات الحديثة | MTE — حلول البرمجيات المخصصة والسحابة والذكاء الاصطناعي';
     const description = isEn
         ? 'Saudi technology solutions partner delivering custom software engineering, IT integration, cloud services, applied AI, tech consulting, and cybersecurity.'
         : 'شركة تمكين التقنيات الحديثة (MTE): شريكك التقني في السعودية لتطوير البرمجيات المخصصة، الخدمات السحابية، الذكاء الاصطناعي، الاستشارات، والأمن السيبراني.';

@@ -25,3 +25,4 @@ const res = await fetch('https://api.indexnow.org/IndexNow', {
 
 console.log(`IndexNow pinged ${urlList.length} URLs -> HTTP ${res.status} ${res.statusText}`);
 if (!res.ok) process.exit(1);
+
