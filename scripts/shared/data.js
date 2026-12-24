@@ -16,7 +16,8 @@
         sameAs: [
             'https://x.com/MTESaudi',
             'https://www.linkedin.com/company/modern-technologies-empowerment/',
-            'https://www.instagram.com/mtesaudi/'
+            'https://www.instagram.com/mtesaudi/',
+            'https://www.tiktok.com/@mtesaudi1'
         ],
         brandAr: 'تمكين التقنيات الحديثة',
         brandFullAr: 'تمكين التقنيات الحديثة (MTE)',
@@ -1153,7 +1154,8 @@
             web: 'https://wa.me/966501457671'
         },
         tiktok: {
-            web: ''
+            web: 'https://www.tiktok.com/@mtesaudi1',
+            androidIntent: 'intent://www.tiktok.com/@mtesaudi1#Intent;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=https%3A%2F%2Fwww.tiktok.com%2F%40mtesaudi1;end'
         }
     };
 
