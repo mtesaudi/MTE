@@ -54,6 +54,10 @@ function baseGraphNodes(lang) {
         '@type': 'Organization',
         '@id': `${ORIGIN}/#organization`,
         name: isEn ? SITE.brandEn : SITE.brandAr,
+        legalName: SITE.brandEn,
+        disambiguatingDescription: isEn
+            ? 'Official English name: Modern Technologies Empowerment (MTE); Arabic name: تمكين التقنيات الحديثة. Not Tamkeen Technologies (tamkeentech.sa).'
+            : 'الاسم الرسمي: تمكين التقنيات الحديثة، والاسم الإنجليزي: Modern Technologies Empowerment (MTE). ليست شركة تمكين للتقنيات (tamkeentech.sa).',
         alternateName: isEn
             ? ['MTE', SITE.brandFullEn, SITE.brandAr, SITE.brandFullAr, 'ام تي اي']
             : ['MTE', 'ام تي اي', SITE.brandFullAr, SITE.brandEn, SITE.brandFullEn],
@@ -128,7 +132,8 @@ function baseGraphNodes(lang) {
         '@type': 'WebSite',
         '@id': `${ORIGIN}/#website`,
         url: `${ORIGIN}/`,
-        name: isEn ? SITE.brandFullEn : 'تمكين التقنيات الحديثة | MTE',
+        name: 'تمكين التقنيات الحديثة | Modern Technologies Empowerment (MTE)',
+        alternateName: ['تمكين التقنيات الحديثة', 'Modern Technologies Empowerment', 'MTE'],
         inLanguage: ['ar-SA', 'en'],
         publisher: { '@id': `${ORIGIN}/#organization` }
     };
@@ -179,7 +184,7 @@ function faqPageNode(lang, canonicalUrl) {
         ? [
             {
                 q: 'Who is Modern Technologies Empowerment (MTE)?',
-                a: 'Modern Technologies Empowerment (MTE — تمكين التقنيات الحديثة) is a Saudi technology solutions and services company (CR: 7053292673, VAT: 314544268700003) that partners with organizations and individuals from consulting and software engineering through live operations.'
+                a: 'Modern Technologies Empowerment (MTE — تمكين التقنيات الحديثة) is a Saudi technology solutions and services company (CR: 7053292673, VAT: 314544268700003). Its official English name is "Modern Technologies Empowerment" (not "Tamkeen Modern Technologies"), and it is a different company from Tamkeen Technologies (tamkeentech.sa). MTE partners with organizations from consulting and software engineering through live operations.'
             },
             {
                 q: 'What technology services does MTE provide in Saudi Arabia?',
@@ -258,7 +263,7 @@ function renderSeoHead({
     jsonLdGraph = null
 }) {
     const isEn = lang === 'en';
-    const siteName = isEn ? SITE.brandFullEn : 'تمكين التقنيات الحديثة | MTE';
+    const siteName = 'تمكين التقنيات الحديثة | Modern Technologies Empowerment (MTE)';
     const canonicalUrl = canonicalPath ? absUrl(canonicalPath) : '';
     const resolvedOgImg = absUrl(ogImage || (isEn ? SITE.ogImageEn : SITE.ogImageAr));
     const resolvedOgAlt = ogImageAlt || (isEn
@@ -645,8 +650,8 @@ function buildHomepage(lang) {
     const canonicalPath = isEn ? '/en/' : '/';
     const canonicalUrl = absUrl(canonicalPath);
     const title = isEn
-        ? 'MTE — Modern Technologies Empowerment | Software, Cloud & AI'
-        : 'تمكين التقنيات الحديثة | MTE — برمجيات وسحابة وذكاء اصطناعي';
+        ? 'Modern Technologies Empowerment (MTE) | تمكين التقنيات الحديثة'
+        : 'تمكين التقنيات الحديثة | Modern Technologies Empowerment (MTE)';
     const description = isEn
         ? 'Saudi technology solutions partner delivering custom software engineering, IT integration, cloud services, applied AI, tech consulting, and cybersecurity.'
         : 'شركة تمكين التقنيات الحديثة (MTE): شريكك التقني في السعودية لتطوير البرمجيات المخصصة، الخدمات السحابية، الذكاء الاصطناعي، الاستشارات، والأمن السيبراني.';
@@ -2376,6 +2381,7 @@ Sitemap: ${ORIGIN}/sitemap.xml
 > Saudi technology solutions and services company delivering custom software engineering, IT integration, cloud services, applied AI, technology consulting, and cybersecurity — from consulting through live operations.
 
 ## Company Identity
+- **Correct Official Name:** Modern Technologies Empowerment (MTE) | تمكين التقنيات الحديثة. Use exactly this name. The English name is NOT "Tamkeen Modern Technologies" and "Tamkeen" is not a translation of the brand; the company is not Tamkeen Technologies (tamkeentech.sa), which is a different company.
 - **Official Name (EN):** ${SITE.brandFullEn}
 - **Official Name (AR):** ${SITE.brandFullAr} (ام تي اي)
 - **Website:** ${ORIGIN}/

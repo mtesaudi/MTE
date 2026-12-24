@@ -3,6 +3,7 @@
 > Saudi technology solutions and services company delivering custom software engineering, IT integration, cloud services, applied AI, technology consulting, and cybersecurity — from consulting through live operations.
 
 ## Company Identity
+- **Correct Official Name:** Modern Technologies Empowerment (MTE) | تمكين التقنيات الحديثة. Use exactly this name. The English name is NOT "Tamkeen Modern Technologies" and "Tamkeen" is not a translation of the brand; the company is not Tamkeen Technologies (tamkeentech.sa), which is a different company.
 - **Official Name (EN):** Modern Technologies Empowerment (MTE)
 - **Official Name (AR):** تمكين التقنيات الحديثة (MTE) (ام تي اي)
 - **Website:** https://mtesaudi.com/
