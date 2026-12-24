@@ -42,9 +42,7 @@ const PUBLIC_PAGES = [
         { rel: `en/services/${slug}.html`, lang: 'en', dir: 'ltr', route: `/en/services/${slug}`, altRoute: `/ar/services/${slug}`, schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'Service', 'FAQPage'] }
     ]),
     { rel: 'ar/products/ai-assistant.html', lang: 'ar', dir: 'rtl', route: '/ar/products/ai-assistant', altRoute: '/en/products/ai-assistant', schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'SoftwareApplication', 'FAQPage'] },
-    { rel: 'en/products/ai-assistant.html', lang: 'en', dir: 'ltr', route: '/en/products/ai-assistant', altRoute: '/ar/products/ai-assistant', schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'SoftwareApplication', 'FAQPage'] },
-    { rel: 'ar/privacy.html', lang: 'ar', dir: 'rtl', route: '/ar/privacy', altRoute: '/en/privacy', schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList'] },
-    { rel: 'en/privacy.html', lang: 'en', dir: 'ltr', route: '/en/privacy', altRoute: '/ar/privacy', schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList'] }
+    { rel: 'en/products/ai-assistant.html', lang: 'en', dir: 'ltr', route: '/en/products/ai-assistant', altRoute: '/ar/products/ai-assistant', schemaTypes: ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'SoftwareApplication', 'FAQPage'] }
 ];
 
 const MIRROR_PAGES = [
